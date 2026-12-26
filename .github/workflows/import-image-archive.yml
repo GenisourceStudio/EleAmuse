@@ -1,0 +1,66 @@
+name: Import image archive
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-image-archive
+  cancel-in-progress: false
+
+jobs:
+  import-images:
+    if: startsWith(github.event.release.tag_name, 'assets-')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pattern "ele-amuse-images.zip" \
+            --dir "${RUNNER_TEMP}"
+
+      - name: Import and validate image files
+        run: |
+          python3 scripts/import-image-assets.py "${RUNNER_TEMP}/ele-amuse-images.zip"
+          test -f public/img/about-factory.png
+          test -f public/img/blog-sea-amusement-cover.png
+
+      - name: Use local assets on the rebuilt site
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("src/data/site.ts")
+          text = path.read_text()
+          text = text.replace('assetBaseUrl:"https://ele-amuse-kd2a31sex-dinghdongs-projects.vercel.app"', 'assetBaseUrl:""')
+          path.write_text(text)
+          PY
+
+      - name: Install, validate and build
+        run: |
+          npm install
+          npm run validate:data
+          npm run build
+
+      - name: Commit imported assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/img src/data/products.json src/data/site.ts
+          if git diff --cached --quiet; then
+            echo "No image changes to commit."
+            exit 0
+          fi
+          git commit -m "assets: import product image archive"
+          git push origin HEAD:main
