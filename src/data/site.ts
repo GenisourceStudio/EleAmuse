@@ -1,0 +1,1 @@
+export const site={name:"Ele-Amuse",url:"https://www.ele-amuse.com",email:"sales@ele-amuse.com",description:"Arcade and amusement equipment for entertainment venues, distributors and project buyers.",nav:[["Home","/"],["Products","/products/"],["Categories","/categories/"],["About Us","/about/"],["Contact","/contact/"]]};
