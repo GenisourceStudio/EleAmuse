@@ -1,7 +1,134 @@
 ---
-import Base from "../layouts/BaseLayout.astro";import products from "../data/products.json";import {site} from "../data/site";
-const active=products.filter(p=>p.status==="active");const cats=[...new Set(active.map(p=>p.category))].sort();const featured=active.slice(0,8);
-const asset=(path:string)=>`${site.assetBaseUrl}${path}`;
-const title=(s:string)=>s.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ");
+import Base from "../layouts/BaseLayout.astro";
+import products from "../data/products.json";
+import { site } from "../data/site";
+
+const active = products.filter((product) => product.status === "active");
+const categories = [...new Set(active.map((product) => product.category))].sort();
+const featured = active.slice(0, 8);
+const asset = (path: string) => `${site.assetBaseUrl}${path}`;
+const label = (value: string) => value.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ");
+const categoryCount = (category: string) => active.filter((product) => product.category === category).length;
+
+const applications = [
+  { number: "01", title: "Family Entertainment Centers", description: "Build a destination for families with a balanced mix of arcade favorites, interactive attractions and memorable experiences." },
+  { number: "02", title: "Arcades & Game Zones", description: "Refresh your floor with engaging machines that give guests more reasons to play, compete and come back." },
+  { number: "03", title: "Distributors & Project Buyers", description: "Explore a broad equipment catalogue for sourcing, venue development and tailored amusement projects." },
+];
 ---
-<Base title="Ele-Amuse | Arcade & Amusement Equipment Manufacturer"><section class="hero"><div class="wrap hero-in"><div><span class="eyebrow">YOUR AMUSEMENT EQUIPMENT PARTNER</span><h1>Make Every Play<br/>Worth Remembering.</h1><p>Discover arcade and amusement machines designed to energize entertainment venues, bring people together and create memorable experiences.</p><div class="actions"><a class="btn lightbtn" href="/products/">Explore Products ↗</a><a class="btn outline" href="/contact/">Talk to Our Team</a></div><div class="stats"><div><strong>{active.length}+</strong><span>Catalogue products</span></div><div><strong>{cats.length}</strong><span>Product categories</span></div></div></div><img src={asset("/img/products/VR-Magic-Spaceship/01.webp")} alt="VR amusement simulator"/></div></section><section class="section"><div class="wrap"><div class="head"><div><span class="eyebrow">FIND YOUR NEXT BESTSELLER</span><h2>Explore Product Categories</h2></div><p>From arcade favorites to immersive simulators, find equipment for family entertainment centers, arcades and amusement parks.</p></div><div class="categories">{cats.slice(0,8).map(c=><a class="category" href={`/categories/${c}/`}><strong>{title(c)}</strong><span>{active.filter(p=>p.category===c).length} products ↗</span></a>)}</div><p><a class="link" href="/categories/">Browse all categories →</a></p></div></section><section class="section soft"><div class="wrap"><div class="head"><div><span class="eyebrow">SELECTED FOR YOU</span><h2>Featured Amusement Machines</h2></div><a class="link" href="/products/">View all products →</a></div><div class="grid">{featured.map(p=><article class="card"><a class="photo" href={`/products/${p.slug}/`}><img src={asset(p.imageCard||p.image)} alt={p.name} loading="lazy"/></a><div class="cardbody"><span class="tag">{title(p.category)}</span><h3><a href={`/products/${p.slug}/`}>{p.name}</a></h3><p>{p.shortDesc}</p><a class="link" href={`/products/${p.slug}/`}>View product ↗</a></div></article>)}</div></div></section><section class="section"><div class="wrap feature"><img src={asset("/img/about-factory.png")} alt="Amusement equipment factory"/><div><span class="eyebrow">MORE THAN MACHINES</span><h2>Equipment That Helps Your Business Grow.</h2><p>Explore a broad catalogue for operators, distributors and project buyers. Find equipment for arcades, family entertainment centers, shopping malls and amusement venues.</p><a class="btn dark" href="/about/">Discover Ele-Amuse ↗</a></div></div></section><section class="section soft"><div class="wrap head"><div><h2>Planning an entertainment project?</h2><p>Tell us about your venue and requirements. Let's find the right machines together.</p></div><a class="btn dark" href="/contact/">Request a Quote ↗</a></div></section></Base>
+
+<Base title="Ele-Amuse | Arcade & Amusement Equipment" description="Explore arcade and amusement equipment for family entertainment centers, arcades, distributors and project buyers.">
+  <section class="home-hero">
+    <div class="home-hero-orbit home-hero-orbit-one"></div>
+    <div class="home-hero-orbit home-hero-orbit-two"></div>
+    <div class="wrap home-hero-grid">
+      <div class="home-hero-copy">
+        <div class="home-kicker"><span></span> AMUSEMENT EQUIPMENT · BUILT FOR BUSINESS</div>
+        <h1>Bring More<br /><em>Play</em> to Every Place.</h1>
+        <p class="home-hero-lead">Discover arcade and amusement machines that help entertainment businesses create engaging spaces, memorable moments and reasons to return.</p>
+        <div class="home-hero-actions">
+          <a class="home-btn home-btn-primary" href="/products/">Explore the Catalogue <span>↗</span></a>
+          <a class="home-btn home-btn-ghost" href="/contact/">Discuss Your Project</a>
+        </div>
+        <div class="home-proof">
+          <div><strong>{active.length}+</strong><span>Catalogue products</span></div>
+          <i></i>
+          <div><strong>{categories.length}</strong><span>Product categories</span></div>
+          <i></i>
+          <div><strong>Global</strong><span>Business enquiries</span></div>
+        </div>
+      </div>
+      <div class="home-hero-visual">
+        <div class="home-visual-glow"></div>
+        <div class="home-visual-frame">
+          <img src={asset("/img/products/VR-Magic-Spaceship/01.webp")} alt="VR Magic Spaceship amusement simulator" fetchpriority="high" />
+        </div>
+        <div class="home-visual-caption"><span class="caption-dot"></span><span><b>Immersive attractions</b><small>Explore the possibilities</small></span><a href="/products/">↗</a></div>
+        <div class="home-visual-index">01 <span>/</span> EXPERIENCE</div>
+      </div>
+    </div>
+    <div class="home-hero-bottom"><div class="wrap"><span>ARCADE</span><b>✳</b><span>SIMULATION</span><b>✳</b><span>INTERACTIVE PLAY</span><b>✳</b><span>AMUSEMENT</span></div></div>
+  </section>
+
+  <section class="home-catalogue section">
+    <div class="wrap">
+      <div class="home-section-heading">
+        <div><span class="home-eyebrow">FIND THE RIGHT ATTRACTION</span><h2>Explore by <em>Category.</em></h2></div>
+        <div class="home-heading-aside"><p>From familiar arcade favorites to immersive experiences, discover equipment for different venues and audiences.</p><a class="home-text-link" href="/categories/">All categories <span>↗</span></a></div>
+      </div>
+      <div class="home-category-grid">
+        {categories.slice(0, 8).map((category, index) => (
+          <a class="home-category-tile" href={`/categories/${category}/`}>
+            <span class="home-category-number">{String(index + 1).padStart(2, "0")}</span>
+            <strong>{label(category)}</strong>
+            <span class="home-category-meta">{categoryCount(category)} products <b>↗</b></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-featured section">
+    <div class="wrap">
+      <div class="home-section-heading">
+        <div><span class="home-eyebrow">A CLOSER LOOK</span><h2>Featured <em>Machines.</em></h2></div>
+        <div class="home-heading-aside"><p>A selection from our catalogue to help you start exploring the right equipment for your business.</p><a class="home-text-link" href="/products/">View all products <span>↗</span></a></div>
+      </div>
+      <div class="home-product-grid">
+        {featured.map((product, index) => (
+          <article class="home-product-card">
+            <a class="home-product-image" href={`/products/${product.slug}/`}>
+              <span class="home-product-index">0{index + 1}</span>
+              <img src={asset(product.imageCard || product.image)} alt={product.name} loading="lazy" />
+              <span class="home-product-arrow">↗</span>
+            </a>
+            <div class="home-product-info">
+              <span class="home-product-category">{label(product.category)}</span>
+              <h3><a href={`/products/${product.slug}/`}>{product.name}</a></h3>
+              <p>{product.shortDesc}</p>
+              <a class="home-product-link" href={`/products/${product.slug}/`}>Explore product <span>→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-business section">
+    <div class="wrap">
+      <div class="home-business-intro"><span class="home-eyebrow">EQUIPMENT FOR YOUR BUSINESS</span><h2>Made for places<br />where people <em>come to play.</em></h2><p>Every venue has a different audience, footprint and business goal. Start with the experience you want to create, then explore equipment that helps bring it to life.</p></div>
+      <div class="home-application-list">
+        {applications.map((item) => (
+          <a class="home-application" href="/contact/">
+            <span class="home-application-number">{item.number}</span>
+            <span class="home-application-copy"><strong>{item.title}</strong><small>{item.description}</small></span>
+            <span class="home-application-arrow">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-partner section">
+    <div class="wrap home-partner-grid">
+      <div class="home-partner-image">
+        <img src={asset("/img/about-factory.png")} alt="Ele-Amuse amusement equipment factory" loading="lazy" />
+        <span>YOUR EQUIPMENT SOURCING PARTNER</span>
+      </div>
+      <div class="home-partner-copy">
+        <span class="home-eyebrow">MORE THAN A PRODUCT LIST</span>
+        <h2>One catalogue.<br /><em>More ways to play.</em></h2>
+        <p>Ele-Amuse brings together amusement equipment for operators, distributors and project buyers. Browse product options, review key information and talk with our team about the requirements of your next project.</p>
+        <div class="home-partner-points"><span><b>01</b> Explore equipment options</span><span><b>02</b> Share your project needs</span><span><b>03</b> Discuss the next steps</span></div>
+        <a class="home-btn home-btn-dark" href="/about/">Get to Know Ele-Amuse <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-cta">
+    <div class="wrap home-cta-inner">
+      <div><span class="home-eyebrow">LET'S MAKE SOMETHING MEMORABLE</span><h2>What are you planning<br />to <em>bring to life?</em></h2><p>Tell us about your venue, product interests or sourcing requirements. Let's start a conversation.</p></div>
+      <a class="home-btn home-btn-primary" href="/contact/">Talk to Our Team <span>↗</span></a>
+    </div>
+  </section>
+</Base>
