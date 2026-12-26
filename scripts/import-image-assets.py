@@ -56,8 +56,8 @@ for product in products:
                 missing.append((product.get("slug"), f"images[{index}]", value))
 
 if missing:
-    preview = "\\n".join(f"{slug} {field}: {path}" for slug, field, path in missing[:30])
-    raise SystemExit(f"{len(missing)} product image references are missing:\\n{preview}")
+    preview = chr(10).join(f"{slug} {field}: {path}" for slug, field, path in missing[:30])
+    raise SystemExit(f"{len(missing)} product image references are missing:" + chr(10) + preview)
 
 PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
 print(f"Imported {copied} image files; validated local image references for {len(products)} products.")
