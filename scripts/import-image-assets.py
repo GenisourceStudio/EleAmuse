@@ -59,5 +59,5 @@ if missing:
     preview = "\\n".join(f"{slug} {field}: {path}" for slug, field, path in missing[:30])
     raise SystemExit(f"{len(missing)} product image references are missing:\\n{preview}")
 
-PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+PRODUCTS.write_text(json.dumps(products, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
 print(f"Imported {copied} image files; validated local image references for {len(products)} products.")
