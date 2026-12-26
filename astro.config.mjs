@@ -1,2 +1,3 @@
 import { defineConfig } from "astro/config";
-export default defineConfig({site:"https://www.ele-amuse.com",output:"static",trailingSlash:"always",build:{format:"directory"}});
+import sitemap from "@astrojs/sitemap";
+export default defineConfig({site:"https://www.ele-amuse.com",output:"static",trailingSlash:"always",integrations:[sitemap()],build:{format:"directory"}});
