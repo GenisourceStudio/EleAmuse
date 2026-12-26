@@ -3,7 +3,7 @@ import Base from "../layouts/BaseLayout.astro";import products from "../data/pro
 const active=products.filter(p=>p.status==="active");
 const cats=[...new Set(active.map(p=>p.category))].sort();
 const label=(s:string)=>s.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ");
-export function getStaticPaths(){const paths:any[]=[{params:{path:"products"},props:{kind:"products"}},{params:{path:"categories"},props:{kind:"categories"}},{params:{path:"about"},props:{kind:"about"}},{params:{path:"contact"},props:{kind:"contact"}}];for(const p of active)paths.push({params:{path:`products/${p.slug}`},props:{kind:"product",product:p}});for(const c of cats)paths.push({params:{path:`categories/${c}`},props:{kind:"category",category:c}});return paths;}
+export function getStaticPaths(){const activeProducts=products.filter(p=>p.status==="active");const categories=[...new Set(activeProducts.map(p=>p.category))].sort();const paths:any[]=[{params:{path:"products"},props:{kind:"products"}},{params:{path:"categories"},props:{kind:"categories"}},{params:{path:"about"},props:{kind:"about"}},{params:{path:"contact"},props:{kind:"contact"}}];for(const p of activeProducts)paths.push({params:{path:`products/${p.slug}`},props:{kind:"product",product:p}});for(const c of categories)paths.push({params:{path:`categories/${c}`},props:{kind:"category",category:c}});return paths;}
 const {kind,product,category}=Astro.props;
 const listing=kind==="category"?active.filter(p=>p.category===category):active;
 const pageTitle=kind==="category"?label(category):kind==="product"?product.name:kind==="products"?"Arcade & Amusement Machines":"Product Categories";
