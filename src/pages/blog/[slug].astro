@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/BaseLayout.astro";
+import posts from "../../data/blog.json";
+export function getStaticPaths(){return posts.map(post=>({params:{slug:post.slug},props:{post}}));}
+const {post}=Astro.props;
+const decode=(s:string)=>s.replaceAll("&amp;","&").replaceAll("&#39;","'").replaceAll("&quot;",'"');
+const title=decode(post.title);
+const description=decode(post.description);
+---
+<Base title={`${title} | Ele-Amuse`} description={description}>
+  <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {title}</div><span class="eyebrow">ELE-AMUSE INSIGHTS · {post.category.replaceAll("-"," ")}</span><h1>{title}</h1><p>{description}</p></div></section>
+  <section class="section"><div class="wrap blog-article">
+    <div class="blog-meta">{post.publishedAt} · Ele-Amuse Team</div>
+    {#if post.cover}<img class="blog-cover" src={post.cover} alt={title}/>{/if}
+    <div class="blog-content" set:html={post.contentHtml}></div>
+    <div class="blog-cta"><h2>Planning an amusement project?</h2><p>Talk with our team about product selection, specifications and shipping.</p><a class="btn dark" href="/contact/">Discuss Your Project ↗</a></div>
+  </div></section>
+</Base>
