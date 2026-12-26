@@ -3943,12 +3943,12 @@
     "priceMin": null,
     "priceMax": null,
     "status": "active",
-    "image": "/img/products/3D-Dynamic-High-definition-Tour/01.webp",
+    "image": "/img/products/3D-dynamic-high-definition-tour/01.webp",
     "images": [
-      "/img/products/3D-Dynamic-High-definition-Tour/01.webp",
-      "/img/products/3D-Dynamic-High-definition-Tour/02.webp",
-      "/img/products/3D-Dynamic-High-definition-Tour/03.webp",
-      "/img/products/3D-Dynamic-High-definition-Tour/04.webp"
+      "/img/products/3D-dynamic-high-definition-tour/01.webp",
+      "/img/products/3D-dynamic-high-definition-tour/02.webp",
+      "/img/products/3D-dynamic-high-definition-tour/03.webp",
+      "/img/products/3D-dynamic-high-definition-tour/04.webp"
     ],
     "shortDesc": "Immerse yourself in the exhilarating world of our 3D Dynamic Racing Arcade Game. This car driving arcade machine brings you a complete set of real racing driving systems, including a steering wheel,…",
     "power": {
@@ -3961,7 +3961,7 @@
         "value": "Quantity (1 sets): 15 days; Quantity (2-5 sets): 25 days; Quantity (6-10 sets): 30 days; Quantity (>10 sets): To be negotiated"
       }
     ],
-    "imageCard": "/img/products/3D-Dynamic-High-definition-Tour/01-card.webp",
+    "imageCard": "/img/products/3D-dynamic-high-definition-tour/01-card.webp",
     "slug": "3d-dynamic-racing-arcade-game-2"
   },
   {
@@ -4533,8 +4533,7 @@
     "images": [
       "/img/products/Rainbow-Castle/01.webp",
       "/img/products/Rainbow-Castle/02.webp",
-      "/img/products/Rainbow-Castle/03.webp",
-      "/img/products/3D-Dynamic-High-definition-Tour/04.webp"
+      "/img/products/Rainbow-Castle/03.webp"
     ],
     "shortDesc": "This coin-operated ticket redemption machine offers a unique gameplay experience. Plastic balls cascade from the top, challenging players to catch and deposit them into two entry points for points.…",
     "power": {
