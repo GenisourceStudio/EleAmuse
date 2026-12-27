@@ -2,6 +2,7 @@
 import Base from "../layouts/BaseLayout.astro";
 import products from "../data/products.json";
 import { site } from "../data/site";
+import { categorySeo } from "../data/category-seo";
 
 const active = products.filter((product) => product.status === "active");
 const asset = (path: string) => `${site.assetBaseUrl}${path}`;
@@ -25,8 +26,11 @@ export function getStaticPaths() {
 const { kind, product, category } = Astro.props;
 const listing = kind === "category" ? active.filter((item) => item.category === category) : active;
 const pageTitle = kind === "category" ? label(category) : kind === "product" ? product.name : kind === "products" ? "Arcade & Amusement Machines" : "Product Categories";
+const categoryContent = kind === "category" ? categorySeo[category] : undefined;
+const categoryKeyword = categoryContent?.keyword || pageTitle.toLowerCase();
+const categoryTitle = kind === "category" ? `${categoryKeyword.replace(/\\b\\w/g, (char) => char.toUpperCase())} for Sale | Commercial Arcade Equipment | Ele-Amuse` : undefined;
 const pageDescription = kind === "category"
-  ? `Explore commercial ${pageTitle.toLowerCase()} for arcades, family entertainment centers and amusement venues. Compare equipment and request a wholesale quote from Ele-Amuse.`
+  ? `${categoryContent?.intro || `Explore commercial ${pageTitle.toLowerCase()} for arcades and family entertainment centers.`} Compare models, review buying considerations and request a wholesale quote from Ele-Amuse.`.slice(0, 158)
   : kind === "categories"
     ? "Browse commercial arcade and amusement equipment by category. Explore machines for family entertainment centers, arcades, shopping malls and distributors."
     : "Explore arcade and amusement machines for commercial venues, family entertainment centers, arcades and distributors. Browse equipment and request a quote.";
@@ -68,7 +72,12 @@ const productSchema = kind === "product" ? {
     document.querySelector("[data-gallery-next]")?.addEventListener("click",()=>selectImage(current+1));
     dialog?.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
   </script>
-</Base> : <Base title={kind === "category" ? `${pageTitle} for Sale | Commercial Amusement Equipment | Ele-Amuse` : `${pageTitle} | Ele-Amuse`} description={pageDescription}>
-  <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / {pageTitle}</div><span class="eyebrow">ELE-AMUSE CATALOGUE</span><h1>{pageTitle}</h1><p>{kind==="category"?`Explore ${listing.length} products in this category.`:kind==="categories"?"Browse amusement equipment by product category.":`Explore ${active.length} amusement equipment products across ${cats.length} categories.`}</p></div></section>
-  <section class="section"><div class="wrap">{kind==="categories"?<div class="categories">{cats.map(categoryName=><a class="category" href={`/categories/${categoryName}/`}><strong>{label(categoryName)}</strong><span>{active.filter(productItem=>productItem.category===categoryName).length} products ↗</span></a>)}</div>:<div class="grid">{listing.map(productItem=><article class="card"><a class="photo" href={`/products/${productItem.slug}/`}><img src={asset(productItem.imageCard||productItem.image)} alt={productItem.name} loading="lazy"/></a><div class="cardbody"><span class="tag">{label(productItem.category)}</span><h3><a href={`/products/${productItem.slug}/`}>{productItem.name}</a></h3><p>{productItem.shortDesc}</p><a class="link" href={`/products/${productItem.slug}/`}>View product ↗</a></div></article>)}</div>}</div></section>
+</Base> : <Base title={kind === "category" ? categoryTitle : `${pageTitle} | Ele-Amuse`} description={pageDescription}>
+  <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/categories/">Categories</a> / {pageTitle}</div><span class="eyebrow">ELE-AMUSE COMMERCIAL EQUIPMENT</span><h1>{kind === "category" ? categoryKeyword.replace(/\\b\\w/g, (char) => char.toUpperCase()) : pageTitle}</h1><p>{kind==="category"?categoryContent?.intro:kind==="categories"?"Browse amusement equipment by product category.":`Explore ${active.length} amusement equipment products across ${cats.length} categories.`}</p></div></section>
+  <section class="section"><div class="wrap">{kind==="categories"?<div class="categories">{cats.map(categoryName=><a class="category" href={`/categories/${categoryName}/`}><strong>{label(categoryName)}</strong><span>{active.filter(productItem=>productItem.category===categoryName).length} products ↗</span></a>)}</div>:<>
+    {kind === "category" && categoryContent && <div class="category-intro"><div class="category-copy"><span class="eyebrow">CATEGORY OVERVIEW</span><h2>Commercial {categoryKeyword} for entertainment venues</h2><p>{categoryContent.intro}</p><p><strong>Typical buyers:</strong> {categoryContent.buyerFocus}</p></div><aside class="buyer-guide"><h3>What to consider before buying</h3><p>Compare each machine against your venue, audience and operating plan. Key points include {categoryContent.factors}.</p><a class="link" href="/contact/">Discuss your project with our team ↗</a></aside></div>}
+    <div class="category-products-heading"><div><span class="eyebrow">AVAILABLE MODELS</span><h2>{kind === "category" ? `${listing.length} ${pageTitle} models` : "Explore our products"}</h2></div><p>Request specifications, wholesale pricing and shipping information for the models that fit your project.</p></div>
+    <div class="grid">{listing.map(productItem=><article class="card"><a class="photo" href={`/products/${productItem.slug}/`}><img src={asset(productItem.imageCard||productItem.image)} alt={productItem.name} loading="lazy"/></a><div class="cardbody"><span class="tag">{label(productItem.category)}</span><h3><a href={`/products/${productItem.slug}/`}>{productItem.name}</a></h3><p>{productItem.shortDesc}</p><a class="link" href={`/products/${productItem.slug}/`}>View product ↗</a></div></article>)}</div>
+    {kind === "category" && categoryContent && <section class="category-buying"><span class="eyebrow">BUYING GUIDE</span><h2>Choosing the right {categoryKeyword}</h2><p>Start with the role this attraction will play in your venue: the audience you want to serve, the available floor area and the expected daily usage. Then compare models using the following checklist:</p><ul><li><strong>Venue fit:</strong> Confirm dimensions, access routes, installation conditions and the space needed for safe operation.</li><li><strong>Guest experience:</strong> Match player capacity, age suitability, game format and session length to your customer profile.</li><li><strong>Operating requirements:</strong> Check power, payment, consumables, cleaning and routine maintenance before ordering.</li><li><strong>After-sales support:</strong> Ask about spare parts, troubleshooting information, warranty terms and technical assistance.</li></ul><p>Ele-Amuse can help you review product specifications and prepare an equipment shortlist for your project. Share your target quantity and destination country to receive a relevant quotation.</p><div class="category-cta"><a class="btn dark" href={`/contact/?category=${encodeURIComponent(pageTitle)}`}>Request a Wholesale Quote ↗</a><a class="link" href="/products/">View all arcade machines ↗</a></div></section>}
+  </>}</div></section>
 </Base>}
