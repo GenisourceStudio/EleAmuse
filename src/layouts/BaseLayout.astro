@@ -1,15 +1,99 @@
 ---
-import {site} from "../data/site";import "../styles/global.css";
-const {title=site.name,description=site.description}=Astro.props;
-const canonical=new URL(Astro.url.pathname,site.url).toString();
-const whatsappUrl="https://wa.me/85251360671?text="+encodeURIComponent("Hello! I'm interested in your amusement machines. I'd like to know more about your products and pricing.");
+import { site } from "../data/site";
+import "../styles/global.css";
+
+const {
+  title = site.name,
+  description = site.description,
+  image = "/img/products/VR-Magic-Spaceship/01.webp",
+  type = "website",
+  noindex = false,
+  structuredData = [],
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const absoluteImage = new URL(image, site.url).toString();
+const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
+const breadcrumbs = [
+  { name: "Home", item: site.url },
+  ...pathSegments.map((segment, index) => ({
+    name: decodeURIComponent(segment).replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
+    item: new URL(`/${pathSegments.slice(0, index + 1).join("/")}/`, site.url).toString(),
+  })),
+];
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${site.url}/#organization`,
+  name: site.name,
+  url: site.url,
+  logo: new URL("/favicon.svg", site.url).toString(),
+  email: site.email,
+  contactPoint: [{
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: site.email,
+    availableLanguage: ["English"],
+  }],
+};
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  url: site.url,
+  publisher: { "@id": `${site.url}/#organization` },
+  inLanguage: "en",
+};
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbs.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    item: item.item,
+  })),
+};
+const schemas = [organizationSchema, websiteSchema, breadcrumbSchema, ...structuredData];
+const jsonLd = JSON.stringify(schemas).replace(/</g, "\\u003c");
+const whatsappUrl = "https://wa.me/85251360671?text=" + encodeURIComponent("Hello! I'm interested in your amusement machines. I'd like to know more about your products and pricing.");
 ---
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="robots" content="index,follow"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/></head><body><header><div class="wrap nav"><a class="logo" href="/"><b>EA</b><span>ELE·AMUSE<small>AMUSEMENT EQUIPMENT</small></span></a><nav>{site.nav.map(([label,href])=><a href={href}>{label}</a>)}</nav><a class="btn dark" href="/contact/">Get a Quote ↗</a></div></header><main><slot/></main><footer><div class="wrap foot"><div><a class="logo light" href="/"><b>EA</b><span>ELE·AMUSE<small>AMUSEMENT EQUIPMENT</small></span></a><p>Bringing more excitement to entertainment venues around the world.</p></div><div><strong>Explore</strong><a href="/products/">All Products</a><a href="/categories/">Categories</a><a href="/about/">About Us</a></div><div><strong>Contact</strong><a href="/contact/">Request a Quote</a><a href={`mailto:${site.email}`}>{site.email}</a></div></div><div class="wrap copyright">© {new Date().getFullYear()} Ele-Amuse. All rights reserved.</div></footer>
-<a class="whatsapp-float" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with Ele-Amuse customer support on WhatsApp" title="Chat with us on WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2A12.72 12.72 0 0 0 5.1 22.45L3.3 28.8l6.5-1.7A12.8 12.8 0 1 0 16.02 3.2Zm0 23.2c-2 0-3.96-.54-5.67-1.57l-.4-.24-3.86 1.01 1.03-3.76-.26-.42A10.43 10.43 0 1 1 16.02 26.4Zm5.73-7.82c-.31-.16-1.83-.9-2.12-1-.28-.1-.49-.16-.7.16-.2.31-.8 1-1 1.2-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.48-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.68-.96-2.3-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.56s1.1 2.97 1.25 3.18c.15.2 2.16 3.3 5.23 4.63.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.83-.75 2.09-1.48.26-.72.26-1.34.18-1.47-.08-.13-.28-.2-.59-.36Z"/></svg>
-  <span>Chat with us</span>
-</a>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102b3f" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteImage} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteImage} />
+    <script type="application/ld+json" set:html={jsonLd}></script>
+  </head>
+  <body>
+    <header><div class="wrap nav"><a class="logo" href="/"><b>EA</b><span>ELE·AMUSE<small>AMUSEMENT EQUIPMENT</small></span></a><nav>{site.nav.map(([label,href])=><a href={href}>{label}</a>)}</nav><a class="btn dark" href="/contact/">Get a Quote ↗</a></div></header>
+    <main><slot /></main>
+    <footer><div class="wrap foot"><div><a class="logo light" href="/"><b>EA</b><span>ELE·AMUSE<small>AMUSEMENT EQUIPMENT</small></span></a><p>Bringing more excitement to entertainment venues around the world.</p></div><div><strong>Explore</strong><a href="/products/">All Products</a><a href="/categories/">Categories</a><a href="/about/">About Us</a></div><div><strong>Contact</strong><a href="/contact/">Request a Quote</a><a href={`mailto:${site.email}`}>{site.email}</a></div></div><div class="wrap copyright">© {new Date().getFullYear()} Ele-Amuse. All rights reserved.</div></footer>
+    <a class="whatsapp-float" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with Ele-Amuse customer support on WhatsApp" title="Chat with us on WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2A12.72 12.72 0 0 0 5.1 22.45L3.3 28.8l6.5-1.7A12.8 12.8 0 1 0 16.02 3.2Zm0 23.2c-2 0-3.96-.54-5.67-1.57l-.4-.24-3.86 1.01 1.03-3.76-.26-.42A10.43 10.43 0 1 1 16.02 26.4Zm5.73-7.82c-.31-.16-1.83-.9-2.12-1-.28-.1-.49-.16-.7.16-.2.31-.8 1-1 1.2-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.48-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.68-.96-2.3-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.56s1.1 2.97 1.25 3.18c.15.2 2.16 3.3 5.23 4.63.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.83-.75 2.09-1.48.26-.72.26-1.34.18-1.47-.08-.13-.28-.2-.59-.36Z"/></svg>
+      <span>Chat with us</span>
+    </a>
+  </body>
+</html>
 <style>
 .whatsapp-float{position:fixed;right:26px;bottom:26px;z-index:1000;display:flex;align-items:center;gap:10px;padding:13px 18px 13px 14px;border-radius:999px;background:#20bd68;color:#fff;text-decoration:none;font:inherit;font-size:14px;line-height:1.2;font-weight:600;box-shadow:0 8px 28px rgba(10,50,30,.24);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
 .whatsapp-float:hover{background:#159e55;transform:translateY(-3px);box-shadow:0 12px 32px rgba(10,50,30,.3)}

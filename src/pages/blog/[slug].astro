@@ -1,13 +1,30 @@
 ---
 import Base from "../../layouts/BaseLayout.astro";
 import posts from "../../data/blog.json";
-export function getStaticPaths(){return posts.map(post=>({params:{slug:post.slug},props:{post}}));}
-const {post}=Astro.props;
-const decode=(s:string)=>s.replaceAll("&amp;","&").replaceAll("&#39;","'").replaceAll("&quot;",'"');
-const title=decode(post.title);
-const description=decode(post.description);
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const decode = (value: string) => value.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"');
+const title = decode(post.title);
+const description = decode(post.description);
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  image: new URL(post.cover, site.url).toString(),
+  datePublished: post.publishedAt,
+  dateModified: post.publishedAt,
+  author: { "@type": "Organization", name: site.name, url: site.url },
+  publisher: { "@type": "Organization", name: site.name, url: site.url },
+  mainEntityOfPage: new URL(`/blog/${post.slug}/`, site.url).toString(),
+  inLanguage: "en",
+};
 ---
-<Base title={`${title} | Ele-Amuse`} description={description}>
+<Base title={`${title} | Ele-Amuse`} description={description} image={post.cover} type="article" structuredData={[articleSchema]}>
   <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {title}</div><span class="eyebrow">ELE-AMUSE INSIGHTS · {post.category.replaceAll("-"," ")}</span><h1>{title}</h1><p>{description}</p></div></section>
   <section class="section"><div class="wrap blog-article">
     <div class="blog-meta">{post.publishedAt} · Ele-Amuse Team</div>
