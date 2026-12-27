@@ -15,7 +15,7 @@ function walk(directory) {
 }
 
 function meta(html, key, attribute = "name") {
-  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escaped = key.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&");
   const match = html.match(new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${escaped}["'])[^>]*\\bcontent=["']([^"']*)["'][^>]*>`, "i"));
   return match?.[1]?.trim() || "";
 }
@@ -27,11 +27,11 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const relative = path.relative(dist, file);
   checkedPages += 1;
-  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() || "";
+  const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "";
   const description = meta(html, "description");
-  const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i)?.[1] || "";
+  const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i)?.[1] || "";
   const ogImage = meta(html, "og:image", "property");
-  const jsonLd = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const jsonLd = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
 
   if (!title) errors.push(`${relative}: missing title`);
   if (!description) errors.push(`${relative}: missing meta description`);
@@ -44,12 +44,12 @@ for (const file of htmlFiles) {
     try { JSON.parse(block[1]); }
     catch { errors.push(`${relative}: invalid JSON-LD block`); }
   }
-  if (/<img\\b(?![^>]*\\balt=)[^>]*>/i.test(html)) warnings.push(`${relative}: image without alt attribute`);
+  if (/<img\b(?![^>]*\balt=)[^>]*>/i.test(html)) warnings.push(`${relative}: image without alt attribute`);
 }
 
 const robotsPath = path.join(dist, "robots.txt");
 if (!fs.existsSync(robotsPath)) errors.push("Missing dist/robots.txt");
-else if (!/Sitemap:\\s*https:\\/\\/www\\.ele-amuse\\.com\\/sitemap-index\\.xml/i.test(fs.readFileSync(robotsPath, "utf8"))) {
+else if (!/Sitemap:\s*https:\/\/www\.ele-amuse\.com\/sitemap-index\.xml/i.test(fs.readFileSync(robotsPath, "utf8"))) {
   errors.push("robots.txt does not reference the production sitemap index.");
 }
 
