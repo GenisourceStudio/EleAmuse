@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/BaseLayout.astro";
+import { site } from "../../data/site";
+
+const resources = [
+  {
+    title: "Commercial Arcade Equipment Procurement Checklist",
+    description: "A supplier-ready checklist for specifications, compliance, quotations, warranty, spare parts and delivery.",
+    href: "/guides/commercial-arcade-equipment-procurement-checklist/",
+    type: "Procurement checklist",
+  },
+  {
+    title: "Arcade Machines for Sale: Buyer's Guide",
+    description: "Compare commercial arcade equipment by venue, budget, specifications and supplier terms.",
+    href: "/blog/arcade-machines-for-sale-buyers-guide/",
+    type: "Buying guide",
+  },
+  {
+    title: "Importing Arcade Machines from China",
+    description: "Understand MOQ, FOB vs CIF, container loading, documents and production lead times.",
+    href: "/blog/importing-arcade-machines-from-china/",
+    type: "Import guide",
+  },
+  {
+    title: "CE, RoHS and UL Certification Checklist",
+    description: "Know what to verify in a model-specific certificate pack before importing amusement machines.",
+    href: "/blog/ce-rohs-ul-certification-checklist/",
+    type: "Compliance guide",
+  },
+  {
+    title: "How to Start a Family Entertainment Center",
+    description: "Plan the equipment mix, floor layout, budget and operating model for a new FEC.",
+    href: "/blog/how-to-start-a-family-entertainment-center/",
+    type: "Venue planning",
+  },
+  {
+    title: "Indoor Playground Equipment Guide",
+    description: "Plan age zones and select rides, interactive attractions, redemption games and vending.",
+    href: "/blog/indoor-playground-equipment-guide/",
+    type: "Equipment planning",
+  },
+];
+const resourcesSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Arcade Equipment Buying Resources",
+  description: "Procurement checklists and buying guides for commercial arcade and amusement equipment buyers.",
+  url: new URL("/guides/", site.url).toString(),
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: resources.map((resource, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: resource.title,
+      url: new URL(resource.href, site.url).toString(),
+    })),
+  },
+};
+---
+<Base title="Arcade Equipment Buying Resources | Ele-Amuse" description="Use Ele-Amuse buying resources to compare commercial arcade equipment, plan a venue, check import requirements and prepare a supplier-ready quote request." image="/img/blog/arcade-machines-for-sale-buyers-guide.svg" structuredData={[resourcesSchema]}>
+  <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Buyer Resources</div><span class="eyebrow">KNOWLEDGE FOR COMMERCIAL BUYERS</span><h1>Arcade Equipment Buying Resources</h1><p>Practical checklists and guides to help operators, distributors and project buyers specify equipment, compare suppliers and prepare an informed purchase.</p></div></section>
+  <section class="section"><div class="wrap buyer-resources">
+    <div class="buyer-resources-intro"><p>Buying commercial amusement equipment involves more than selecting a machine. Confirm the configuration, destination requirements, commercial terms, packing and after-sales support before you commit.</p><a class="btn dark" href="/guides/commercial-arcade-equipment-procurement-checklist/">Start with the procurement checklist ↗</a></div>
+    <div class="buyer-resource-grid">{resources.map((resource) => <article class="buyer-resource-card"><span class="eyebrow">{resource.type}</span><h2><a href={resource.href}>{resource.title}</a></h2><p>{resource.description}</p><a class="link" href={resource.href}>Read resource ↗</a></article>)}</div>
+    <div class="buyer-resources-footer"><h2>Already know what you need?</h2><p>Browse 168 active models across 51 equipment categories, or send your project brief to our team for a quotation.</p><div class="guide-category-links"><a href="/products/">Browse all products</a><a href="/categories/">Browse categories</a><a href="/contact/">Request a quotation</a></div></div>
+  </div></section>
+</Base>
