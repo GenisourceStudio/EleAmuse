@@ -58,6 +58,8 @@ const breadcrumbSchema = {
 const schemas = [organizationSchema, websiteSchema, breadcrumbSchema, ...structuredData];
 const jsonLd = JSON.stringify(schemas).replace(/</g, "\\u003c");
 const whatsappUrl = "https://wa.me/85251360671?text=" + encodeURIComponent("Hello! I'm interested in your amusement machines. I'd like to know more about your products and pricing.");
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
+const hasValidGaId = /^G-[A-Z0-9]+$/.test(gaMeasurementId ?? "");
 ---
 <!doctype html>
 <html lang="en">
@@ -83,6 +85,18 @@ const whatsappUrl = "https://wa.me/85251360671?text=" + encodeURIComponent("Hell
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteImage} />
     <script type="application/ld+json" set:html={jsonLd}></script>
+    {hasValidGaId && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+        <script is:inline data-ga-id={gaMeasurementId}>
+          {`window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag("js", new Date());
+          gtag("config", document.currentScript.dataset.gaId, { send_page_view: true });`}
+        </script>
+      </>
+    )}
   </head>
   <body>
     <header><div class="wrap nav"><a class="logo" href="/"><b>EA</b><span>ELE·AMUSE<small>AMUSEMENT EQUIPMENT</small></span></a><nav>{site.nav.map(([label,href])=><a href={href}>{label}</a>)}</nav><a class="btn dark" href="/contact/">Get a Quote ↗</a></div></header>
