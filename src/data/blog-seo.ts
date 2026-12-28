@@ -7,6 +7,19 @@ export type BlogSeoInput = {
 };
 
 const blogSeo: Record<string, { title: string; description: string; keywords: string[] }> = {
+
+  "how-to-evaluate-arcade-machine-supplier": {
+    "title": "How to Evaluate an Arcade Machine Supplier | Ele-Amuse",
+    "description": "Compare arcade machine suppliers with a practical B2B checklist covering model specifications, quality control, spare parts, quotations, shipping and after-sales support.",
+    "keywords": [
+      "arcade machine supplier",
+      "commercial arcade equipment supplier",
+      "arcade game machine manufacturer",
+      "arcade machine quality control",
+      "arcade machine spare parts",
+      "arcade machine wholesale"
+    ]
+  },
   "indoor-playground-equipment-guide": {
     "title": "Indoor Playground Equipment Guide for Operators | Ele-Amuse",
     "description": "Plan an indoor play center equipment mix with kiddie rides, interactive games, redemption machines and vending. Compare age zones, floor space and safety needs.",
