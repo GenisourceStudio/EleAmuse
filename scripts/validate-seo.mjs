@@ -151,6 +151,7 @@ for (const post of blogData) {
   const article = schemas.find((node) => node["@type"] === "BlogPosting");
   const expectedHeadline = decodeText(post.title);
 
+  if (title !== guide.expectedTitle) errors.push(`${guide.relative}: SEO title mismatch`);
   if (title.length < 30 || title.length > 70) errors.push(`${relative}: SEO title length is ${title.length}, expected 30-70 characters`);
   if (blogTitles.has(title)) errors.push(`${relative}: duplicate blog SEO title`);
   blogTitles.add(title);
@@ -215,6 +216,7 @@ for (const guide of guidePages) {
   const schemas = jsonLdNodes(html);
   const mainSchema = schemas.find((node) => node["@type"] === guide.schemaType);
 
+  if (title !== guide.expectedTitle) errors.push(`${guide.relative}: SEO title mismatch`);
   if (title.length < 30 || title.length > 70) errors.push(`${guide.relative}: SEO title length is ${title.length}, expected 30-70 characters`);
   if (description.length < 120 || description.length > 160) errors.push(`${guide.relative}: meta description length is ${description.length}, expected 120-160 characters`);
   if (canonical !== guide.expectedCanonical) errors.push(`${guide.relative}: canonical URL mismatch`);
@@ -224,7 +226,8 @@ for (const guide of guidePages) {
     if (mainSchema.mainEntityOfPage !== guide.expectedCanonical) errors.push(`${guide.relative}: Article schema URL mismatch`);
     if (!mainSchema.headline || !mainSchema.keywords) errors.push(`${guide.relative}: Article schema missing headline or keywords`);
     if (!html.includes('href="/contact/"')) errors.push(`${guide.relative}: missing quote CTA`);
-    if ((html.match(/href="\\/categories\\//g) || []).length < 5) errors.push(`${guide.relative}: missing category internal links`);
+    const categoryLinkCount = html.split('href="/categories/').length - 1;
+    if (categoryLinkCount < 5) errors.push(`${guide.relative}: missing category internal links`);
   }
   if (guide.schemaType === "CollectionPage" && mainSchema?.mainEntity?.["@type"] !== "ItemList") errors.push("Buyer resources index is missing its ItemList.");
   if (guide.schemaType === "CollectionPage" && mainSchema?.mainEntity?.itemListElement?.length !== 6) errors.push("Buyer resources index does not list all six resources.");
