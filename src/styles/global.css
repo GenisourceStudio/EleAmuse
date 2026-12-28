@@ -370,3 +370,38 @@ nav a:hover,.link,.home-text-link{color:#315cdb}
 .blog-related .blog-card h3{margin:8px 0;font-size:17px;line-height:1.4}
 .blog-related .blog-card p{font-size:13px;line-height:1.65}
 @media(max-width:760px){.blog-related{margin:48px 0 32px;padding-top:30px}.blog-related .blog-grid{grid-template-columns:1fr}}
+
+/* Buyer resources and procurement checklist */
+.buyer-resources{max-width:1120px}
+.buyer-resources-intro{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:28px 32px;margin-bottom:34px;background:#f1f6f7;border:1px solid #dce8eb;border-radius:14px}
+.buyer-resources-intro p{max-width:620px;margin:0;color:#425866;line-height:1.75}
+.buyer-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.buyer-resource-card{padding:26px;border:1px solid #dfe7ea;border-radius:12px;background:#fff}
+.buyer-resource-card h2{margin:10px 0;font-size:21px;line-height:1.35;color:#102b3f}
+.buyer-resource-card h2 a{color:inherit;text-decoration:none}
+.buyer-resource-card h2 a:hover{color:#147b91}
+.buyer-resource-card p{color:#60717d;line-height:1.7;font-size:14px}
+.buyer-resources-footer{margin-top:52px;padding-top:32px;border-top:1px solid #dfe7ea}
+.buyer-resources-footer h2{color:#102b3f}
+.procurement-guide{max-width:920px;color:#304756}
+.procurement-guide h2{margin:38px 0 12px;color:#102b3f;font-size:clamp(22px,3vw,28px);line-height:1.3}
+.procurement-guide h3{margin:24px 0 8px;color:#102b3f;font-size:18px}
+.procurement-guide p{line-height:1.8}
+.procurement-guide a:not(.btn){color:#147b91;text-decoration:underline;text-underline-offset:3px}
+.guide-intro{padding:24px 28px;margin-bottom:28px;border-left:4px solid #16869b;background:#f1f6f7;border-radius:8px}
+.guide-intro p{margin:8px 0 0}
+.guide-checklist{padding-left:22px;line-height:1.9}
+.guide-checklist li{padding:3px 0}
+.guide-table-wrap{overflow-x:auto;margin:20px 0 26px}
+.guide-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.guide-table th,.guide-table td{padding:13px 15px;border:1px solid #dfe7ea;text-align:left;vertical-align:top}
+.guide-table th{background:#f1f6f7;color:#102b3f;font-weight:700}
+.guide-category-links{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.guide-category-links a{display:inline-flex;padding:10px 14px;border:1px solid #d5e1e5;border-radius:999px;background:#fff;color:#146f84;text-decoration:none;font-size:14px;font-weight:650}
+.guide-category-links a:hover{background:#edf6f7}
+.guide-faq{margin-top:44px;padding-top:12px;border-top:1px solid #dfe7ea}
+.guide-cta{margin-top:52px;padding:32px;background:#f1f6f7;border:1px solid #dce8eb;border-radius:14px}
+.guide-cta h2{margin:8px 0}
+.guide-cta p{max-width:680px}
+.guide-cta .link{margin-left:18px}
+@media(max-width:760px){.buyer-resources-intro{align-items:flex-start;flex-direction:column;padding:22px}.buyer-resource-grid{grid-template-columns:1fr}.buyer-resource-card{padding:21px}.guide-table{min-width:650px}.guide-cta{padding:24px}.guide-cta .link{display:block;margin:18px 0 0}}
