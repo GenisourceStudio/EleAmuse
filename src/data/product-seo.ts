@@ -20,7 +20,9 @@ function trimAtWord(value: string, maxLength: number): string {
 }
 
 export function buildProductSeo(product: ProductSeoInput, categoryLabel: string) {
-  const title = `${product.name} | ${categoryLabel} for Sale | Ele-Amuse`;
+  const nameSlug = product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const variantSuffix = product.slug.startsWith(`${nameSlug}-`) ? " (Model 2)" : "";
+  const title = `${product.name}${variantSuffix} | ${categoryLabel} for Sale | Ele-Amuse`;
   const sourceDescription = (product.shortDesc || "")
     .replace(/[.…]+$/g, "")
     .replace(/\s+/g, " ")
