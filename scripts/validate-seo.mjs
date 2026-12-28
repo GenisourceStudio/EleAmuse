@@ -294,7 +294,7 @@ const brokenInternalLinks = new Set();
 const localPathExists = (pathname) => {
   let decoded;
   try { decoded = decodeURIComponent(pathname); } catch { return false; }
-  const normalized = decoded.replace(/\\\\/g, "/");
+  const normalized = decoded.replace(/\\/g, "/");
   const candidates = normalized.endsWith("/")
     ? [path.join(dist, normalized, "index.html")]
     : [path.join(dist, normalized), path.join(dist, normalized + ".html"), path.join(dist, normalized, "index.html")];
@@ -303,15 +303,15 @@ const localPathExists = (pathname) => {
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const relative = path.relative(dist, file);
-  for (const imageMatch of html.matchAll(/<img\\b([^>]*)>/gi)) {
+  for (const imageMatch of html.matchAll(/<img\b([^>]*)>/gi)) {
     checkedImages += 1;
-    const alt = imageMatch[1].match(/\\balt=["']([^"']*)["']/i)?.[1];
+    const alt = imageMatch[1].match(/\balt=["']([^"']*)["']/i)?.[1];
     if (alt === undefined || !alt.trim()) {
       missingImageAlt += 1;
       warnings.push(`${relative}: image has missing or empty alt text`);
     }
   }
-  for (const linkMatch of html.matchAll(/<a\\b[^>]*\\bhref=["']([^"']+)["'][^>]*>/gi)) {
+  for (const linkMatch of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)) {
     const href = linkMatch[1].trim();
     if (!href || href.startsWith("#") || /^(?:https?:|mailto:|tel:|javascript:|data:|sms:)/i.test(href)) continue;
     const pathname = href.split(/[?#]/)[0];
@@ -343,11 +343,11 @@ if (!fs.existsSync(path.join(dist, "sitemap-index.xml"))) errors.push("Missing d
 // Ensure the generated sitemap index and child sitemaps cover every canonical HTML page.
 const sitemapIndexPath = path.join(dist, "sitemap-index.xml");
 if (fs.existsSync(sitemapIndexPath)) {
-  const sitemapFiles = walk(dist).filter((file) => /sitemap(?:-index|-\\d+)?\\.xml$/i.test(path.basename(file)));
+  const sitemapFiles = walk(dist).filter((file) => /sitemap(?:-index|-\d+)?\.xml$/i.test(path.basename(file)));
   const sitemapUrls = new Set();
   for (const sitemapFile of sitemapFiles) {
     const xml = fs.readFileSync(sitemapFile, "utf8");
-    for (const match of xml.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)) {
+    for (const match of xml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)) {
       sitemapUrls.add(match[1].trim().replace(/&amp;/g, "&"));
     }
   }
@@ -355,7 +355,7 @@ if (fs.existsSync(sitemapIndexPath)) {
   const missingSitemapUrls = [];
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
-    const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i)?.[1];
+    const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i)?.[1];
     if (!canonical || !canonical.startsWith("https://www.ele-amuse.com/")) continue;
     canonicalPages += 1;
     if (!sitemapUrls.has(canonical)) missingSitemapUrls.push(canonical);
