@@ -287,6 +287,42 @@ else {
   if (!envExample.includes("PUBLIC_GOOGLE_SITE_VERIFICATION=")) errors.push(".env.example is missing PUBLIC_GOOGLE_SITE_VERIFICATION.");
 }
 
+// Audit image alternative text and all generated local links.
+let checkedImages = 0;
+let missingImageAlt = 0;
+const brokenInternalLinks = new Set();
+const localPathExists = (pathname) => {
+  let decoded;
+  try { decoded = decodeURIComponent(pathname); } catch { return false; }
+  const normalized = decoded.replace(/\\\\/g, "/");
+  const candidates = normalized.endsWith("/")
+    ? [path.join(dist, normalized, "index.html")]
+    : [path.join(dist, normalized), path.join(dist, normalized + ".html"), path.join(dist, normalized, "index.html")];
+  return candidates.some((candidate) => candidate.startsWith(dist + path.sep) && fs.existsSync(candidate) && fs.statSync(candidate).isFile());
+};
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, "utf8");
+  const relative = path.relative(dist, file);
+  for (const imageMatch of html.matchAll(/<img\\b([^>]*)>/gi)) {
+    checkedImages += 1;
+    const alt = imageMatch[1].match(/\\balt=["']([^"']*)["']/i)?.[1];
+    if (alt === undefined || !alt.trim()) {
+      missingImageAlt += 1;
+      warnings.push(`${relative}: image has missing or empty alt text`);
+    }
+  }
+  for (const linkMatch of html.matchAll(/<a\\b[^>]*\\bhref=["']([^"']+)["'][^>]*>/gi)) {
+    const href = linkMatch[1].trim();
+    if (!href || href.startsWith("#") || /^(?:https?:|mailto:|tel:|javascript:|data:|sms:)/i.test(href)) continue;
+    const pathname = href.split(/[?#]/)[0];
+    if (!pathname || !pathname.startsWith("/")) continue;
+    if (!localPathExists(pathname)) brokenInternalLinks.add(`${relative} -> ${href}`);
+  }
+}
+for (const link of brokenInternalLinks) errors.push(`Broken internal link: ${link}`);
+console.log(`Internal link audit: ${brokenInternalLinks.size} broken links across ${htmlFiles.length} pages.`);
+console.log(`Image alt audit: ${checkedImages} images checked; ${missingImageAlt} missing or empty alt values.`);
+
 const robotsPath = path.join(dist, "robots.txt");
 if (!fs.existsSync(robotsPath)) errors.push("Missing dist/robots.txt");
 else {
