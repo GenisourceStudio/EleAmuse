@@ -177,6 +177,8 @@ const blogIndexFile = path.join(dist, "blog", "index.html");
 if (!fs.existsSync(blogIndexFile)) errors.push("Missing dist/blog/index.html");
 else {
   const blogIndexHtml = fs.readFileSync(blogIndexFile, "utf8");
+  const blogIndexDescription = meta(blogIndexHtml, "description");
+  if (blogIndexDescription.length < 120 || blogIndexDescription.length > 160) errors.push(`Blog index meta description length is ${blogIndexDescription.length}, expected 120-160 characters.`);
   const indexSchemas = jsonLdNodes(blogIndexHtml);
   const collection = indexSchemas.find((node) => node["@type"] === "CollectionPage");
   const itemList = collection?.mainEntity;
