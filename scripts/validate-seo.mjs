@@ -15,9 +15,16 @@ function walk(directory) {
 }
 
 function meta(html, key, attribute = "name") {
-  const escaped = key.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&");
-  const match = html.match(new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${escaped}["'])[^>]*\\bcontent=["']([^"']*)["'][^>]*>`, "i"));
-  return match?.[1]?.trim() || "";
+  const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+  const tag = tags.find((candidate) => candidate.includes(`${attribute}="${key}"`));
+  const content = tag?.match(/content="([\\s\\S]*?)"/i)?.[1] || "";
+  return content
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .trim();
 }
 
 const htmlFiles = walk(dist).filter((file) => file.endsWith(".html") && !file.endsWith("404.html"));
