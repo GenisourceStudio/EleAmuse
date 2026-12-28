@@ -257,7 +257,7 @@ else {
   if (!/User-agent:\s*\*/i.test(robots) || !/Allow:\s*\//i.test(robots)) {
     errors.push("robots.txt must explicitly allow crawling for the default user-agent group.");
   }
-  if (/Disallow:\s*\//i.test(robots)) {
+  if (/^\s*Disallow:\s*\/\s*(?:#.*)?$/im.test(robots)) {
     errors.push("robots.txt contains a broad Disallow: / rule.");
   }
 }
