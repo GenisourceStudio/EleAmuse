@@ -8,6 +8,19 @@ export type BlogSeoInput = {
 
 const blogSeo: Record<string, { title: string; description: string; keywords: string[] }> = {
 
+  "arcade-machine-wholesale-bulk-order-guide": {
+    "title": "Arcade Machine Wholesale Guide | Ele-Amuse",
+    "description": "Plan bulk arcade machine orders with guidance on MOQ, mixed models, container loading, spare parts and comparable wholesale quotations.",
+    "keywords": [
+      "arcade machine wholesale",
+      "arcade machines wholesale",
+      "bulk arcade machine order",
+      "arcade machine MOQ",
+      "mixed container arcade machines",
+      "commercial arcade equipment"
+    ]
+  },
+
   "how-to-evaluate-arcade-machine-supplier": {
     "title": "Arcade Machine Supplier Checklist | Ele-Amuse",
     "description": "Assess arcade machine suppliers with this B2B checklist for specifications, quality control, spare parts, shipping terms and after-sales support.",
