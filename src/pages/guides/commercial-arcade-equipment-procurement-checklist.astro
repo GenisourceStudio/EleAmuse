@@ -1,0 +1,140 @@
+---
+import Base from "../../layouts/BaseLayout.astro";
+import { site } from "../../data/site";
+
+const title = "Commercial Arcade Equipment Procurement Checklist";
+const description = "A practical B2B checklist for sourcing arcade machines: compare specifications, certifications, MOQ, FOB/CIF pricing, warranty, spare parts and shipping.";
+const canonical = new URL("/guides/commercial-arcade-equipment-procurement-checklist/", site.url).toString();
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL("/img/blog/arcade-machines-for-sale-buyers-guide.svg", site.url).toString(),
+  author: { "@type": "Organization", name: site.name, url: site.url },
+  publisher: { "@type": "Organization", name: site.name, url: site.url },
+  mainEntityOfPage: canonical,
+  articleSection: "Commercial arcade equipment procurement",
+  keywords: "commercial arcade equipment procurement, arcade machine checklist, arcade machine specifications, MOQ, FOB CIF, amusement equipment sourcing",
+  inLanguage: "en",
+};
+---
+<Base title={`${title} | Ele-Amuse`} description={description} image="/img/blog/arcade-machines-for-sale-buyers-guide.svg" type="article" structuredData={[articleSchema]}>
+  <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/guides/">Buyer Resources</a> / Procurement Checklist</div><span class="eyebrow">BUYER RESOURCE · B2B PROCUREMENT</span><h1>{title}</h1><p>Use this checklist to compare suppliers on the same basis before you place an order for an arcade, family entertainment center, shopping mall or amusement project.</p></div></section>
+  <section class="section"><div class="wrap procurement-guide">
+    <div class="guide-intro"><strong>How to use this checklist</strong><p>Send the same brief to every shortlisted supplier. Ask for model-specific documents and written answers, then compare the complete delivered solution—not only the unit price.</p></div>
+
+    <h2>1. Define the project before choosing machines</h2>
+    <p>Start with the venue and the operating model. The right equipment mix for a family entertainment center is different from a mall attraction, a dedicated arcade or a distributor's stock order.</p>
+    <ul class="guide-checklist">
+      <li>Venue type, target audience and expected age groups</li>
+      <li>Available floor area, ceiling height, access route and installation constraints</li>
+      <li>Target opening date and procurement schedule</li>
+      <li>Destination country, delivery address and preferred port</li>
+      <li>Budget range, purchase quantity and whether mixed-model orders are required</li>
+    </ul>
+
+    <h2>2. Compare the actual machine configuration</h2>
+    <p>Product names alone are not enough. Request a model-specific specification sheet and confirm the configuration that will appear on the quotation and invoice.</p>
+    <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Specification</th><th>What to confirm</th></tr></thead><tbody>
+      <tr><td>Dimensions and weight</td><td>Installed footprint, shipping carton dimensions, gross weight and access clearance.</td></tr>
+      <tr><td>Power</td><td>Rated voltage, frequency, power consumption, plug type and local electrical requirements.</td></tr>
+      <tr><td>Players and cycle</td><td>Player capacity, game duration, reset time and expected throughput.</td></tr>
+      <tr><td>Payment</td><td>Coin, token, card or cashless options; compatibility with the venue's payment system.</td></tr>
+      <tr><td>Software and content</td><td>Language options, game content, update method, network needs and any licence restrictions.</td></tr>
+      <tr><td>Options</td><td>Cabinet artwork, lighting, display, accessories and any custom configuration.</td></tr>
+    </tbody></table></div>
+
+    <h2>3. Review product evidence before paying</h2>
+    <ul class="guide-checklist">
+      <li>Ask for current photos and a full-operation video of the quoted model.</li>
+      <li>Confirm that the video, specification sheet and quotation refer to the same configuration.</li>
+      <li>For complex equipment, request a demonstration of startup, normal play, reset and fault recovery.</li>
+      <li>Clarify whether samples, pre-shipment inspection or third-party inspection are available.</li>
+    </ul>
+
+    <h2>4. Verify compliance for the destination market</h2>
+    <p>Do not rely on a generic statement that a factory is “certified.” Ask which standards and documents apply to the exact model and destination. Requirements vary by country, product classification and installation environment.</p>
+    <ul class="guide-checklist">
+      <li>Request the certificate or test report relevant to the exact model.</li>
+      <li>Check that the model identifier, applicant/manufacturer and report scope match the quoted product.</li>
+      <li>Confirm applicable electrical, EMC, materials and local-market requirements with your importer or compliance adviser.</li>
+      <li>Clarify who supplies labels, manuals and other documents needed for import and installation.</li>
+    </ul>
+    <p>For a more detailed overview, read the <a href="/blog/ce-rohs-ul-certification-checklist/">CE, RoHS and UL certification checklist</a>.</p>
+
+    <h2>5. Compare the complete commercial offer</h2>
+    <p>Request a written quotation that separates machine price, options, packing, inland transport and international freight. Confirm the Incoterm and named place or port; “FOB” or “CIF” without a named location is incomplete.</p>
+    <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Commercial item</th><th>Questions to ask</th></tr></thead><tbody>
+      <tr><td>MOQ</td><td>Is the minimum quantity per model, per order or per shipment? Can models be mixed?</td></tr>
+      <tr><td>Price validity</td><td>How long is the quotation valid, and which options are included?</td></tr>
+      <tr><td>Incoterms</td><td>Is the offer EXW, FOB, CIF or another term? Which named port or place applies?</td></tr>
+      <tr><td>Payment</td><td>What are the deposit, balance and payment milestones? Which inspection evidence is required before balance payment?</td></tr>
+      <tr><td>Production</td><td>When does the lead time start, and what events can change the promised completion date?</td></tr>
+      <tr><td>Warranty</td><td>What is covered, for how long, and who pays for parts and freight?</td></tr>
+    </tbody></table></div>
+    <p>Use the <a href="/blog/arcade-machines-for-sale-buyers-guide/">commercial arcade machine buyer's guide</a> and <a href="/blog/importing-arcade-machines-from-china/">China import guide</a> when comparing offers.</p>
+
+    <h2>6. Check spare parts and after-sales support</h2>
+    <ul class="guide-checklist">
+      <li>Request a recommended spare-parts list and pricing for critical components.</li>
+      <li>Confirm parts availability, order process and dispatch lead time.</li>
+      <li>Ask for troubleshooting manuals, wiring diagrams and remote support arrangements.</li>
+      <li>Confirm whether replacement parts are covered by warranty and how defective parts are assessed.</li>
+      <li>Agree the support contact and response channel before shipment.</li>
+    </ul>
+
+    <h2>7. Plan packing, loading and delivery</h2>
+    <p>Before booking freight, request carton dimensions, gross weights, packing photos and a proposed loading plan. Confirm whether the machine needs special handling, crating or moisture protection. Your freight forwarder or customs broker should confirm classification, import duties, documentation and destination charges.</p>
+    <ul class="guide-checklist">
+      <li>Carton dimensions and gross weight for every model</li>
+      <li>Container loading plan for the complete mixed order</li>
+      <li>Commercial invoice, packing list and bill of lading arrangements</li>
+      <li>Insurance responsibilities and the point where risk transfers</li>
+      <li>Delivery access, unloading equipment and installation arrangements</li>
+    </ul>
+
+    <h2>8. Prepare the installation and opening plan</h2>
+    <p>Assign responsibility for unloading, assembly, electrical connection, network setup, payment-system integration and operator training. Confirm what the supplier provides remotely and what must be arranged locally.</p>
+
+    <h2>9. Use one comparison sheet for every supplier</h2>
+    <p>Record the same fields for each quotation. Missing information should be marked as “not confirmed,” not assumed to be included.</p>
+    <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Comparison field</th><th>Supplier A</th><th>Supplier B</th><th>Supplier C</th></tr></thead><tbody>
+      <tr><td>Exact model / configuration</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Unit price and currency</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>MOQ / mixed-order terms</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Incoterm and named port</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Production lead time</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Certificates and test reports</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Warranty and spare parts</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Inspection and after-sales support</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+
+    <h2>10. Shortlist equipment by venue and audience</h2>
+    <p>Explore relevant equipment groups, then ask suppliers to recommend a balanced mix based on your floor plan and operating model:</p>
+    <div class="guide-category-links">
+      <a href="/categories/kiddie-ride/">Kiddie rides</a>
+      <a href="/categories/redemption-arcade-game-machine/">Redemption games</a>
+      <a href="/categories/claw-machine/">Claw machines</a>
+      <a href="/categories/racing-arcade-game-machine/">Racing arcade machines</a>
+      <a href="/categories/9d-virtual-reality-simulator/">VR simulators</a>
+      <a href="/categories/360-rolling-car/">360 rolling cars</a>
+    </div>
+
+    <div class="guide-faq">
+      <h2>Frequently asked questions</h2>
+      <h3>What should I ask an arcade machine supplier first?</h3>
+      <p>Start with the exact model and configuration, specification sheet, MOQ, written price, Incoterm, production lead time, warranty and model-specific compliance documents.</p>
+      <h3>Should I compare suppliers by unit price?</h3>
+      <p>Compare the complete offer. Packing, freight, spare parts, warranty, inspection, payment terms and destination requirements can materially change the total cost and delivery risk.</p>
+      <h3>What is the difference between FOB and CIF?</h3>
+      <p>They allocate cost and responsibility differently. Confirm the named port and the current Incoterms rule in the quotation, then ask your forwarder to compare the full landed cost.</p>
+      <h3>Do all arcade machines need the same certifications?</h3>
+      <p>No. Applicable requirements depend on the product, electrical design, destination and installation. Verify documents for the exact model with a qualified local adviser.</p>
+      <h3>What information should I send to get a useful quotation?</h3>
+      <p>Provide the models or categories, quantity, destination country and port, voltage and plug requirements, preferred Incoterm, target delivery date and any customization or compliance needs.</p>
+    </div>
+
+    <div class="guide-cta"><span class="eyebrow">READY TO COMPARE OPTIONS?</span><h2>Request a project-specific quotation</h2><p>Send us your equipment list, quantities, destination and target schedule. We can help clarify model specifications, packing information and shipping options.</p><a class="btn dark" href="/contact/">Discuss Your Project ↗</a><a class="link" href="/products/">Browse all products ↗</a></div>
+  </div></section>
+</Base>
