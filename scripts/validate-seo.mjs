@@ -77,6 +77,8 @@ for (const product of activeProducts) {
     }
   });
 
+  const productNode = schemaNodes.find((node) => node["@type"] === "Product");
+
   if (!title.toLowerCase().includes(product.name.toLowerCase())) errors.push(`${relative}: title does not contain the product name`);
   if (productTitles.has(title)) errors.push(`${relative}: duplicate product title`);
   productTitles.add(title);
