@@ -63,21 +63,19 @@ for (const product of activeProducts) {
 
   const html = fs.readFileSync(file, "utf8");
   checkedProducts += 1;
-  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() || "";
+  const title = html.split("<title>")[1]?.split("</title>")[0]?.trim() || "";
   const description = meta(html, "description");
-  const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i)?.[1] || "";
+  const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/i)?.[1] || "";
   const expectedCanonical = `https://www.ele-amuse.com/products/${product.slug}/`;
-  const h1Count = (html.match(/<h1\\b/gi) || []).length;
-  const schemaBlocks = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
-  const schemaNodes = schemaBlocks.flatMap((match) => {
+  const h1Count = html.split("<h1").length - 1;
+  const schemaNodes = html.split('<script type="application/ld+json">').slice(1).flatMap((chunk) => {
     try {
-      const parsed = JSON.parse(match[1]);
+      const parsed = JSON.parse(chunk.split("</script>")[0]);
       return Array.isArray(parsed) ? parsed : [parsed];
     } catch {
       return [];
     }
   });
-  const productNode = schemaNodes.find((node) => node["@type"] === "Product");
 
   if (!title.toLowerCase().includes(product.name.toLowerCase())) errors.push(`${relative}: title does not contain the product name`);
   if (productTitles.has(title)) errors.push(`${relative}: duplicate product title`);
