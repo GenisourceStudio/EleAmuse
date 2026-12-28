@@ -166,7 +166,7 @@ for (const post of blogData) {
     if (!article.image || !article.datePublished || !article.keywords) errors.push(`${relative}: BlogPosting schema missing image, date or keywords`);
     if (!Number.isFinite(article.wordCount) || article.wordCount < 100) errors.push(`${relative}: BlogPosting schema has invalid wordCount`);
   }
-  const relatedLinkCount = (html.match(/href="\\/blog\\//g) || []).length;
+  const relatedLinkCount = html.split('href="/blog/').length - 1;
   if (relatedLinkCount < 4) errors.push(`${relative}: expected breadcrumb and related-article internal links`);
 }
 
