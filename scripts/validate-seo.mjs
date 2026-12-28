@@ -107,6 +107,83 @@ for (const product of activeProducts) {
 console.log(`Product SEO validation: ${checkedProducts}/${activeProducts.length} product pages checked.`);
 if (checkedProducts !== activeProducts.length) errors.push(`Expected ${activeProducts.length} product pages, found ${checkedProducts}.`);
 
+const blogData = JSON.parse(fs.readFileSync(path.resolve("src/data/blog.json"), "utf8"));
+const blogTitles = new Set();
+const blogDescriptions = new Set();
+let checkedBlogPosts = 0;
+
+function jsonLdNodes(html) {
+  return html.split('<script type="application/ld+json">').slice(1).flatMap((chunk) => {
+    try {
+      const parsed = JSON.parse(chunk.split("</script>")[0]);
+      return Array.isArray(parsed) ? parsed : [parsed];
+    } catch {
+      return [];
+    }
+  });
+}
+
+function decodeText(value) {
+  return value
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;|&#34;|&#x22;/g, '"')
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+for (const post of blogData) {
+  const relative = path.join("blog", post.slug, "index.html");
+  const file = path.join(dist, relative);
+  if (!fs.existsSync(file)) {
+    errors.push(`${relative}: missing generated blog article`);
+    continue;
+  }
+
+  const html = fs.readFileSync(file, "utf8");
+  checkedBlogPosts += 1;
+  const title = decodeText(html.split("<title>")[1]?.split("</title>")[0]?.trim() || "");
+  const description = meta(html, "description");
+  const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/i)?.[1] || "";
+  const expectedCanonical = `https://www.ele-amuse.com/blog/${post.slug}/`;
+  const h1Count = html.split("<h1").length - 1;
+  const schemas = jsonLdNodes(html);
+  const article = schemas.find((node) => node["@type"] === "BlogPosting");
+  const expectedHeadline = decodeText(post.title);
+
+  if (title.length < 30 || title.length > 70) errors.push(`${relative}: SEO title length is ${title.length}, expected 30-70 characters`);
+  if (blogTitles.has(title)) errors.push(`${relative}: duplicate blog SEO title`);
+  blogTitles.add(title);
+  if (description.length < 120 || description.length > 160) errors.push(`${relative}: meta description length is ${description.length}, expected 120-160 characters`);
+  if (blogDescriptions.has(description)) errors.push(`${relative}: duplicate blog meta description`);
+  blogDescriptions.add(description);
+  if (canonical !== expectedCanonical) errors.push(`${relative}: canonical URL mismatch`);
+  if (h1Count !== 1) errors.push(`${relative}: expected exactly one H1, found ${h1Count}`);
+  if (!article) errors.push(`${relative}: missing BlogPosting JSON-LD schema`);
+  else {
+    if (article.headline !== expectedHeadline) errors.push(`${relative}: BlogPosting headline mismatch`);
+    if (article.mainEntityOfPage !== expectedCanonical) errors.push(`${relative}: BlogPosting URL mismatch`);
+    if (!article.image || !article.datePublished || !article.keywords) errors.push(`${relative}: BlogPosting schema missing image, date or keywords`);
+    if (!Number.isFinite(article.wordCount) || article.wordCount < 100) errors.push(`${relative}: BlogPosting schema has invalid wordCount`);
+  }
+  const relatedLinkCount = (html.match(/href="\\/blog\\//g) || []).length;
+  if (relatedLinkCount < 4) errors.push(`${relative}: expected breadcrumb and related-article internal links`);
+}
+
+console.log(`Blog SEO validation: ${checkedBlogPosts}/${blogData.length} articles checked.`);
+if (checkedBlogPosts !== blogData.length) errors.push(`Expected ${blogData.length} blog articles, found ${checkedBlogPosts}.`);
+
+const blogIndexFile = path.join(dist, "blog", "index.html");
+if (!fs.existsSync(blogIndexFile)) errors.push("Missing dist/blog/index.html");
+else {
+  const blogIndexHtml = fs.readFileSync(blogIndexFile, "utf8");
+  const indexSchemas = jsonLdNodes(blogIndexHtml);
+  const collection = indexSchemas.find((node) => node["@type"] === "CollectionPage");
+  const itemList = collection?.mainEntity;
+  if (!collection || itemList?.["@type"] !== "ItemList") errors.push("Blog index is missing CollectionPage / ItemList structured data.");
+  else if (itemList.itemListElement?.length !== blogData.length) errors.push("Blog index ItemList does not include every article.");
+}
+
 const robotsPath = path.join(dist, "robots.txt");
 if (!fs.existsSync(robotsPath)) errors.push("Missing dist/robots.txt");
 else if (!/Sitemap:\s*https:\/\/www\.ele-amuse\.com\/sitemap-index\.xml/i.test(fs.readFileSync(robotsPath, "utf8"))) {
