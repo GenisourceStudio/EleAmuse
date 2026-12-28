@@ -9,8 +9,8 @@ export type BlogSeoInput = {
 const blogSeo: Record<string, { title: string; description: string; keywords: string[] }> = {
 
   "how-to-evaluate-arcade-machine-supplier": {
-    "title": "How to Evaluate an Arcade Machine Supplier | Ele-Amuse",
-    "description": "Compare arcade machine suppliers with a practical B2B checklist covering model specifications, quality control, spare parts, quotations, shipping and after-sales support.",
+    "title": "Arcade Machine Supplier Checklist | Ele-Amuse",
+    "description": "Assess arcade machine suppliers with this B2B checklist for specifications, quality control, spare parts, shipping terms and after-sales support.",
     "keywords": [
       "arcade machine supplier",
       "commercial arcade equipment supplier",
