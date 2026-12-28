@@ -339,3 +339,18 @@ nav a:hover,.link,.home-text-link{color:#315cdb}
 .gallery-close:hover,.gallery-nav:hover{background:#315cdb;border-color:#315cdb}
 .gallery-counter{position:absolute;bottom:17px;left:0;right:0;text-align:center;color:#d4deef;font:600 11px Manrope,sans-serif;letter-spacing:1px}
 @media(max-width:650px){.gallery-main img{min-height:260px;max-height:420px}.detail-gallery{gap:7px}.gallery-thumb img{height:65px}.gallery-lightbox{width:100vw;height:100dvh;padding:60px 48px 55px}.gallery-nav{width:34px;height:46px}.gallery-prev{left:6px}.gallery-next{right:6px}}
+
+/* SEO-2 category landing page content */
+.category-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:clamp(28px,5vw,64px);align-items:start;margin:0 0 64px;padding:clamp(26px,4vw,48px);background:#f4f7f8;border:1px solid #e1e8eb;border-radius:18px}
+.category-copy h2,.category-buying h2{margin:10px 0 16px;font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.035em;color:#102b3f}
+.category-copy p,.buyer-guide p,.category-buying p{color:#536674;line-height:1.8}
+.buyer-guide{padding:24px;background:#fff;border:1px solid #dce5e9;border-radius:12px}
+.buyer-guide h3{margin:0 0 12px;color:#102b3f;font-size:19px}
+.category-products-heading{display:flex;justify-content:space-between;gap:28px;align-items:end;margin:0 0 26px}
+.category-products-heading h2{margin:8px 0 0;color:#102b3f;font-size:clamp(24px,3vw,34px)}
+.category-products-heading>p{max-width:430px;margin:0;color:#647582;line-height:1.7}
+.category-buying{max-width:900px;margin:76px auto 0;padding-top:52px;border-top:1px solid #dfe7ea}
+.category-buying ul{padding-left:22px;color:#536674;line-height:1.85}
+.category-buying li{padding:5px 0}
+.category-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+@media(max-width:760px){.category-intro{grid-template-columns:1fr;margin-bottom:44px;padding:22px}.category-products-heading{display:block}.category-products-heading>p{margin-top:12px}.category-buying{margin-top:52px;padding-top:36px}}

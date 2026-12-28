@@ -2,6 +2,7 @@
 import Base from "../layouts/BaseLayout.astro";
 import products from "../data/products.json";
 import { site } from "../data/site";
+import { categorySeo } from "../data/category-seo";
 
 const active = products.filter((product) => product.status === "active");
 const asset = (path: string) => `${site.assetBaseUrl}${path}`;
@@ -25,11 +26,20 @@ export function getStaticPaths() {
 const { kind, product, category } = Astro.props;
 const listing = kind === "category" ? active.filter((item) => item.category === category) : active;
 const pageTitle = kind === "category" ? label(category) : kind === "product" ? product.name : kind === "products" ? "Arcade & Amusement Machines" : "Product Categories";
+const categoryContent = kind === "category" ? categorySeo[category] : undefined;
+const categoryKeyword = categoryContent?.keyword || pageTitle.toLowerCase();
+const categoryTitle = kind === "category" ? `${categoryKeyword.split(" ").map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")} for Sale | Commercial Arcade Equipment | Ele-Amuse` : undefined;
 const pageDescription = kind === "category"
-  ? `Explore commercial ${pageTitle.toLowerCase()} for arcades, family entertainment centers and amusement venues. Compare equipment and request a wholesale quote from Ele-Amuse.`
+  ? `${categoryContent?.intro || `Explore commercial ${pageTitle.toLowerCase()} for arcades and family entertainment centers.`} Compare models, review buying considerations and request a wholesale quote from Ele-Amuse.`.slice(0, 158)
   : kind === "categories"
     ? "Browse commercial arcade and amusement equipment by category. Explore machines for family entertainment centers, arcades, shopping malls and distributors."
-    : "Explore arcade and amusement machines for commercial venues, family entertainment centers, arcades and distributors. Browse equipment and request a quote.";
+    : kind === "about"
+      ? "Learn about Ele-Amuse and our catalogue of commercial arcade and amusement equipment for operators, distributors and project buyers."
+      : kind === "contact"
+        ? "Contact Ele-Amuse for commercial arcade machine pricing, product specifications, wholesale orders, customization and international shipping enquiries."
+        : kind === "product"
+          ? product.shortDesc
+          : "Explore arcade and amusement machines for commercial venues, family entertainment centers, arcades and distributors. Browse equipment and request a quote.";
 const galleryImages = kind === "product" ? [...new Set([product.image, ...(product.images || [])].filter(Boolean))] : [];
 const productSchema = kind === "product" ? {
   "@context": "https://schema.org",
@@ -41,34 +51,64 @@ const productSchema = kind === "product" ? {
   category: label(product.category),
   url: new URL(`/products/${product.slug}/`, site.url).toString(),
 } : undefined;
+const seoTitle = kind === "about"
+  ? "About Ele-Amuse | Arcade & Amusement Equipment Supplier"
+  : kind === "contact"
+    ? "Contact Ele-Amuse | Arcade Machine Wholesale Enquiries"
+    : kind === "product"
+      ? `${product.name} | Commercial Arcade Machine | Ele-Amuse`
+      : kind === "category"
+        ? categoryTitle
+        : `${pageTitle} | Ele-Amuse`;
+const socialImage = kind === "about"
+  ? "/img/about-factory.png"
+  : kind === "contact"
+    ? "/img/products/VR-Magic-Spaceship/01.webp"
+    : kind === "product"
+      ? product.image
+      : undefined;
 ---
-{kind === "about" ? <Base title="About Ele-Amuse | Arcade & Amusement Equipment Supplier" description="Learn about Ele-Amuse and our catalogue of commercial arcade and amusement equipment for operators, distributors and project buyers." image="/img/about-factory.png">
-  <section class="pagehero"><div class="wrap"><span class="eyebrow">ABOUT ELE-AMUSE</span><h1>Making Entertainment More Exciting.</h1><p>We help entertainment operators, distributors and project buyers explore amusement equipment for spaces where people come to play.</p></div></section>
-  <section class="section"><div class="wrap feature"><img src={asset("/img/about-factory.png")} alt="Ele-Amuse factory"/><div><span class="eyebrow">OUR APPROACH</span><h2>A Product Partner for Your Next Project.</h2><p>Ele-Amuse brings together arcade and amusement machines for family entertainment centers, arcades, shopping malls and amusement venues. We help buyers identify suitable equipment and move from product inquiry to project planning.</p><a class="btn dark" href="/contact/">Start a Conversation ↗</a></div></div></section>
-</Base> : kind === "contact" ? <Base title="Contact Ele-Amuse | Arcade Machine Wholesale Enquiries" description="Contact Ele-Amuse for commercial arcade machine pricing, product specifications, wholesale orders, customization and international shipping enquiries." image="/img/products/VR-Magic-Spaceship/01.webp">
-  <section class="pagehero"><div class="wrap"><span class="eyebrow">LET'S TALK ABOUT YOUR PROJECT</span><h1>Tell Us What You Have in Mind.</h1><p>Share details about your venue or product requirements. Our team can help you explore suitable equipment.</p></div></section>
-  <section class="section"><div class="wrap contact"><div><h2>Let's find the right machines for your business.</h2><p>Email: <a href="mailto:sales@ele-amuse.com">sales@ele-amuse.com</a></p><p>Include product interests, quantity, destination country and expected timeline.</p></div><form action="https://formsubmit.co/sales@ele-amuse.com" method="POST"><input type="hidden" name="_subject" value="New Ele-Amuse Website Inquiry"/><label>Your name<input name="name" required/></label><label>Business email<input type="email" name="email" required/></label><label>Company<input name="company"/></label><label>Country / Region<input name="country"/></label><label>Product of interest<input name="product" value={Astro.url.searchParams.get("product") || ""}/></label><label>Project requirements<textarea name="message" required></textarea></label><button class="btn dark" type="submit">Send Inquiry ↗</button></form></div></section>
-</Base> : kind === "product" ? <Base title={`${product.name} | Commercial Arcade Machine | Ele-Amuse`} description={product.shortDesc} image={product.image} type="product" structuredData={[productSchema]}>
-  <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/products/">Products</a> / {product.name}</div><span class="eyebrow">{label(product.category)}</span><h1>{product.name}</h1><p>Product information and specifications. Contact our team for pricing, customization and shipping details.</p></div></section>
-  <section class="section"><div class="wrap detail"><div><button class="detailphoto gallery-main" type="button" data-gallery-open aria-label="Open product image gallery"><img data-gallery-main src={asset(galleryImages[0])} alt={product.name}/><span class="gallery-zoom-hint">↗ Click to enlarge</span></button><div class="detail-gallery" aria-label="Product images">{galleryImages.map((image: string,index: number)=><button class:list={["gallery-thumb",index===0&&"is-active"]} type="button" data-gallery-thumb={index} aria-label={`Show product image ${index+1}`} aria-pressed={index===0?"true":"false"}><img src={asset(image)} alt={`${product.name} view ${index+1}`} loading="lazy"/></button>)}</div></div><div><span class="eyebrow">PRODUCT DETAILS</span><h1>{product.name}</h1><p>{product.shortDesc}</p><div class="spec"><div><b>SKU</b><span>{product.sku || "Available on request"}</span></div><div><b>Category</b><span>{label(product.category)}</span></div><div><b>Minimum order</b><span>{product.moq || "Contact us"} {product.moq ? "unit(s)" : ""}</span></div>{product.operation?.players&&<div><b>Players</b><span>{product.operation.players}</span></div>}{product.power?.voltage&&<div><b>Voltage</b><span>{product.power.voltage}</span></div>}{product.power?.watts&&<div><b>Power</b><span>{product.power.watts} W</span></div>}{product.specs?.map((spec: {label:string;value:string})=><div><b>{spec.label}</b><span>{spec.value}</span></div>)}</div><div class="panel"><h3>Interested in this machine?</h3><p>Ask us about pricing, lead time, shipping and project requirements.</p><a class="btn dark" href={`/contact/?product=${encodeURIComponent(product.name)}`}>Request Product Quote ↗</a></div></div></div></section>
-  <dialog class="gallery-lightbox" aria-label="Product image viewer"><button class="gallery-close" type="button" data-gallery-close aria-label="Close image viewer">×</button><button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Previous image">‹</button><img data-gallery-lightbox alt={product.name}/><button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Next image">›</button><span class="gallery-counter" data-gallery-counter></span></dialog>
-  <script>
-    const mainImage=document.querySelector<HTMLImageElement>("[data-gallery-main]");
-    const lightboxImage=document.querySelector<HTMLImageElement>("[data-gallery-lightbox]");
-    const dialog=document.querySelector<HTMLDialogElement>(".gallery-lightbox");
-    const thumbs=[...document.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]")];
-    const counter=document.querySelector<HTMLElement>("[data-gallery-counter]");
-    const sources=thumbs.map(button=>button.querySelector("img")?.src||"");
-    let current=0;
-    function selectImage(index:number){if(!sources.length||!mainImage)return;current=(index+sources.length)%sources.length;mainImage.src=sources[current];mainImage.alt=thumbs[current]?.querySelector("img")?.alt||mainImage.alt;thumbs.forEach((button,i)=>{button.classList.toggle("is-active",i===current);button.setAttribute("aria-pressed",String(i===current));});if(lightboxImage)lightboxImage.src=sources[current];if(counter)counter.textContent=`${current+1} / ${sources.length}`;}
-    thumbs.forEach(button=>button.addEventListener("click",()=>selectImage(Number(button.dataset.galleryThumb))));
-    document.querySelector("[data-gallery-open]")?.addEventListener("click",()=>{selectImage(current);dialog?.showModal();});
-    document.querySelector("[data-gallery-close]")?.addEventListener("click",()=>dialog?.close());
-    document.querySelector("[data-gallery-prev]")?.addEventListener("click",()=>selectImage(current-1));
-    document.querySelector("[data-gallery-next]")?.addEventListener("click",()=>selectImage(current+1));
-    dialog?.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
-  </script>
-</Base> : <Base title={kind === "category" ? `${pageTitle} for Sale | Commercial Amusement Equipment | Ele-Amuse` : `${pageTitle} | Ele-Amuse`} description={pageDescription}>
-  <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / {pageTitle}</div><span class="eyebrow">ELE-AMUSE CATALOGUE</span><h1>{pageTitle}</h1><p>{kind==="category"?`Explore ${listing.length} products in this category.`:kind==="categories"?"Browse amusement equipment by product category.":`Explore ${active.length} amusement equipment products across ${cats.length} categories.`}</p></div></section>
-  <section class="section"><div class="wrap">{kind==="categories"?<div class="categories">{cats.map(categoryName=><a class="category" href={`/categories/${categoryName}/`}><strong>{label(categoryName)}</strong><span>{active.filter(productItem=>productItem.category===categoryName).length} products ↗</span></a>)}</div>:<div class="grid">{listing.map(productItem=><article class="card"><a class="photo" href={`/products/${productItem.slug}/`}><img src={asset(productItem.imageCard||productItem.image)} alt={productItem.name} loading="lazy"/></a><div class="cardbody"><span class="tag">{label(productItem.category)}</span><h3><a href={`/products/${productItem.slug}/`}>{productItem.name}</a></h3><p>{productItem.shortDesc}</p><a class="link" href={`/products/${productItem.slug}/`}>View product ↗</a></div></article>)}</div>}</div></section>
-</Base>}
+<Base title={seoTitle} description={pageDescription} image={socialImage} type={kind === "product" ? "product" : undefined} structuredData={productSchema ? [productSchema] : undefined}>
+  {kind === "about" && <div>
+    <section class="pagehero"><div class="wrap"><span class="eyebrow">ABOUT ELE-AMUSE</span><h1>Making Entertainment More Exciting.</h1><p>We help entertainment operators, distributors and project buyers explore amusement equipment for spaces where people come to play.</p></div></section>
+    <section class="section"><div class="wrap feature"><img src={asset("/img/about-factory.png")} alt="Ele-Amuse factory"/><div><span class="eyebrow">OUR APPROACH</span><h2>A Product Partner for Your Next Project.</h2><p>Ele-Amuse brings together arcade and amusement machines for family entertainment centers, arcades, shopping malls and amusement venues. We help buyers identify suitable equipment and move from product inquiry to project planning.</p><a class="btn dark" href="/contact/">Start a Conversation ↗</a></div></div></section>
+  </div>}
+
+  {kind === "contact" && <div>
+    <section class="pagehero"><div class="wrap"><span class="eyebrow">LET'S TALK ABOUT YOUR PROJECT</span><h1>Tell Us What You Have in Mind.</h1><p>Share details about your venue or product requirements. Our team can help you explore suitable equipment.</p></div></section>
+    <section class="section"><div class="wrap contact"><div><h2>Let's find the right machines for your business.</h2><p>Email: <a href="mailto:sales@ele-amuse.com">sales@ele-amuse.com</a></p><p>Include product interests, quantity, destination country and expected timeline.</p></div><form action="https://formsubmit.co/sales@ele-amuse.com" method="POST"><input type="hidden" name="_subject" value="New Ele-Amuse Website Inquiry"/><label>Your name<input name="name" required/></label><label>Business email<input type="email" name="email" required/></label><label>Company<input name="company"/></label><label>Country / Region<input name="country"/></label><label>Product of interest<input name="product" value={Astro.url.searchParams.get("product") || ""}/></label><label>Project requirements<textarea name="message" required></textarea></label><button class="btn dark" type="submit">Send Inquiry ↗</button></form></div></section>
+  </div>}
+
+  {kind === "product" && <div>
+    <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/products/">Products</a> / {product.name}</div><span class="eyebrow">{label(product.category)}</span><h1>{product.name}</h1><p>Product information and specifications. Contact our team for pricing, customization and shipping details.</p></div></section>
+    <section class="section"><div class="wrap detail"><div><button class="detailphoto gallery-main" type="button" data-gallery-open aria-label="Open product image gallery"><img data-gallery-main src={asset(galleryImages[0])} alt={product.name}/><span class="gallery-zoom-hint">↗ Click to enlarge</span></button><div class="detail-gallery" aria-label="Product images">{galleryImages.map((image: string,index: number)=><button class:list={["gallery-thumb",index===0&&"is-active"]} type="button" data-gallery-thumb={index} aria-label={`Show product image ${index+1}`} aria-pressed={index===0?"true":"false"}><img src={asset(image)} alt={`${product.name} view ${index+1}`} loading="lazy"/></button>)}</div></div><div><span class="eyebrow">PRODUCT DETAILS</span><h1>{product.name}</h1><p>{product.shortDesc}</p><div class="spec"><div><b>SKU</b><span>{product.sku || "Available on request"}</span></div><div><b>Category</b><span>{label(product.category)}</span></div><div><b>Minimum order</b><span>{product.moq || "Contact us"} {product.moq ? "unit(s)" : ""}</span></div>{product.operation?.players&&<div><b>Players</b><span>{product.operation.players}</span></div>}{product.power?.voltage&&<div><b>Voltage</b><span>{product.power.voltage}</span></div>}{product.power?.watts&&<div><b>Power</b><span>{product.power.watts} W</span></div>}{product.specs?.map((spec: {label:string;value:string})=><div><b>{spec.label}</b><span>{spec.value}</span></div>)}</div><div class="panel"><h3>Interested in this machine?</h3><p>Ask us about pricing, lead time, shipping and project requirements.</p><a class="btn dark" href={`/contact/?product=${encodeURIComponent(product.name)}`}>Request Product Quote ↗</a></div></div></div></section>
+    <dialog class="gallery-lightbox" aria-label="Product image viewer"><button class="gallery-close" type="button" data-gallery-close aria-label="Close image viewer">×</button><button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Previous image">‹</button><img data-gallery-lightbox alt={product.name}/><button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Next image">›</button><span class="gallery-counter" data-gallery-counter></span></dialog>
+  </div>}
+
+  {(kind === "products" || kind === "categories" || kind === "category") && <div>
+    <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/categories/">Categories</a> / {pageTitle}</div><span class="eyebrow">ELE-AMUSE COMMERCIAL EQUIPMENT</span><h1>{kind === "category" ? categoryKeyword.split(" ").map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ") : pageTitle}</h1><p>{kind==="category"?categoryContent?.intro:kind==="categories"?"Browse amusement equipment by product category.":`Explore ${active.length} amusement equipment products across ${cats.length} categories.`}</p></div></section>
+    <section class="section"><div class="wrap">{kind==="categories"?<div class="categories">{cats.map(categoryName=><a class="category" href={`/categories/${categoryName}/`}><strong>{label(categoryName)}</strong><span>{active.filter(productItem=>productItem.category===categoryName).length} products ↗</span></a>)}</div>:<div class="category-results">
+      {kind === "category" && categoryContent && <div class="category-intro"><div class="category-copy"><span class="eyebrow">CATEGORY OVERVIEW</span><h2>Commercial {categoryKeyword} for entertainment venues</h2><p>{categoryContent.intro}</p><p><strong>Typical buyers:</strong> {categoryContent.buyerFocus}</p></div><aside class="buyer-guide"><h3>What to consider before buying</h3><p>Compare each machine against your venue, audience and operating plan. Key points include {categoryContent.factors}.</p><a class="link" href="/contact/">Discuss your project with our team ↗</a></aside></div>}
+      <div class="category-products-heading"><div><span class="eyebrow">AVAILABLE MODELS</span><h2>{kind === "category" ? `${listing.length} ${pageTitle} models` : "Explore our products"}</h2></div><p>Request specifications, wholesale pricing and shipping information for the models that fit your project.</p></div>
+      <div class="grid">{listing.map(productItem=><article class="card"><a class="photo" href={`/products/${productItem.slug}/`}><img src={asset(productItem.imageCard||productItem.image)} alt={productItem.name} loading="lazy"/></a><div class="cardbody"><span class="tag">{label(productItem.category)}</span><h3><a href={`/products/${productItem.slug}/`}>{productItem.name}</a></h3><p>{productItem.shortDesc}</p><a class="link" href={`/products/${productItem.slug}/`}>View product ↗</a></div></article>)}</div>
+      {kind === "category" && categoryContent && <section class="category-buying"><span class="eyebrow">BUYING GUIDE</span><h2>Choosing the right {categoryKeyword}</h2><p>Start with the role this attraction will play in your venue: the audience you want to serve, the available floor area and the expected daily usage. Then compare models using the following checklist:</p><ul><li><strong>Venue fit:</strong> Confirm dimensions, access routes, installation conditions and the space needed for safe operation.</li><li><strong>Guest experience:</strong> Match player capacity, age suitability, game format and session length to your customer profile.</li><li><strong>Operating requirements:</strong> Check power, payment, consumables, cleaning and routine maintenance before ordering.</li><li><strong>After-sales support:</strong> Ask about spare parts, troubleshooting information, warranty terms and technical assistance.</li></ul><p>Ele-Amuse can help you review product specifications and prepare an equipment shortlist for your project. Share your target quantity and destination country to receive a relevant quotation.</p><div class="category-cta"><a class="btn dark" href={`/contact/?category=${encodeURIComponent(pageTitle)}`}>Request a Wholesale Quote ↗</a><a class="link" href="/products/">View all arcade machines ↗</a></div></section>}
+    </div>}</div></section>
+  </div>}
+</Base>
+
+<script>
+  const mainImage=document.querySelector<HTMLImageElement>("[data-gallery-main]");
+  const lightboxImage=document.querySelector<HTMLImageElement>("[data-gallery-lightbox]");
+  const dialog=document.querySelector<HTMLDialogElement>(".gallery-lightbox");
+  const thumbs=[...document.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]")];
+  const counter=document.querySelector<HTMLElement>("[data-gallery-counter]");
+  const sources=thumbs.map(button=>button.querySelector("img")?.src||"");
+  let current=0;
+  function selectImage(index:number){if(!sources.length||!mainImage)return;current=(index+sources.length)%sources.length;mainImage.src=sources[current];mainImage.alt=thumbs[current]?.querySelector("img")?.alt||mainImage.alt;thumbs.forEach((button,i)=>{button.classList.toggle("is-active",i===current);button.setAttribute("aria-pressed",String(i===current));});if(lightboxImage)lightboxImage.src=sources[current];if(counter)counter.textContent=`${current+1} / ${sources.length}`;}
+  thumbs.forEach(button=>button.addEventListener("click",()=>selectImage(Number(button.dataset.galleryThumb))));
+  document.querySelector("[data-gallery-open]")?.addEventListener("click",()=>{selectImage(current);dialog?.showModal();});
+  document.querySelector("[data-gallery-close]")?.addEventListener("click",()=>dialog?.close());
+  document.querySelector("[data-gallery-prev]")?.addEventListener("click",()=>selectImage(current-1));
+  document.querySelector("[data-gallery-next]")?.addEventListener("click",()=>selectImage(current+1));
+  dialog?.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+</script>
