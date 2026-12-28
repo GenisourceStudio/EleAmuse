@@ -354,3 +354,11 @@ nav a:hover,.link,.home-text-link{color:#315cdb}
 .category-buying li{padding:5px 0}
 .category-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
 @media(max-width:760px){.category-intro{grid-template-columns:1fr;margin-bottom:44px;padding:22px}.category-products-heading{display:block}.category-products-heading>p{margin-top:12px}.category-buying{margin-top:52px;padding-top:36px}}
+
+/* Product detail SEO and catalogue navigation */
+.product-category-context{margin:18px 0;color:#60717d;font-size:14px;line-height:1.75}
+.product-category-context a{color:#147b91;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.product-spec-heading{margin:26px 0 12px;color:#102b3f;font-size:18px}
+.product-related{padding-top:12px}
+.product-related .category-products-heading{margin-bottom:24px}
+@media(max-width:760px){.product-related{padding-top:0}.product-category-context{font-size:13px}}
