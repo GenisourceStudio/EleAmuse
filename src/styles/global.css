@@ -362,3 +362,11 @@ nav a:hover,.link,.home-text-link{color:#315cdb}
 .product-related{padding-top:12px}
 .product-related .category-products-heading{margin-bottom:24px}
 @media(max-width:760px){.product-related{padding-top:0}.product-category-context{font-size:13px}}
+
+.blog-related{margin:64px 0 48px;padding-top:42px;border-top:1px solid #dfe7ea}
+.blog-related-heading{margin-bottom:22px}
+.blog-related-heading h2{margin:8px 0 0;color:#102b3f;font-size:clamp(22px,3vw,30px)}
+.blog-related .blog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.blog-related .blog-card h3{margin:8px 0;font-size:17px;line-height:1.4}
+.blog-related .blog-card p{font-size:13px;line-height:1.65}
+@media(max-width:760px){.blog-related{margin:48px 0 32px;padding-top:30px}.blog-related .blog-grid{grid-template-columns:1fr}}
