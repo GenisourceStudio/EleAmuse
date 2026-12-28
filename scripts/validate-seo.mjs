@@ -47,6 +47,59 @@ for (const file of htmlFiles) {
   if (/<img\b(?![^>]*\balt=)[^>]*>/i.test(html)) warnings.push(`${relative}: image without alt attribute`);
 }
 
+const productData = JSON.parse(fs.readFileSync(path.resolve("src/data/products.json"), "utf8"));
+const activeProducts = productData.filter((product) => product.status === "active");
+const productTitles = new Set();
+const productDescriptions = new Set();
+let checkedProducts = 0;
+
+for (const product of activeProducts) {
+  const relative = path.join("products", product.slug, "index.html");
+  const file = path.join(dist, relative);
+  if (!fs.existsSync(file)) {
+    errors.push(`${relative}: missing generated product page`);
+    continue;
+  }
+
+  const html = fs.readFileSync(file, "utf8");
+  checkedProducts += 1;
+  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() || "";
+  const description = meta(html, "description");
+  const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i)?.[1] || "";
+  const expectedCanonical = `https://www.ele-amuse.com/products/${product.slug}/`;
+  const h1Count = (html.match(/<h1\\b/gi) || []).length;
+  const schemaBlocks = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const schemaNodes = schemaBlocks.flatMap((match) => {
+    try {
+      const parsed = JSON.parse(match[1]);
+      return Array.isArray(parsed) ? parsed : [parsed];
+    } catch {
+      return [];
+    }
+  });
+  const productNode = schemaNodes.find((node) => node["@type"] === "Product");
+
+  if (!title.toLowerCase().includes(product.name.toLowerCase())) errors.push(`${relative}: title does not contain the product name`);
+  if (productTitles.has(title)) errors.push(`${relative}: duplicate product title`);
+  productTitles.add(title);
+  if (description.length < 90 || description.length > 160) errors.push(`${relative}: product meta description length is ${description.length}, expected 90-160 characters`);
+  if (productDescriptions.has(description)) errors.push(`${relative}: duplicate product meta description`);
+  productDescriptions.add(description);
+  if (canonical !== expectedCanonical) errors.push(`${relative}: canonical URL mismatch`);
+  if (h1Count !== 1) errors.push(`${relative}: expected exactly one H1, found ${h1Count}`);
+  if (!productNode) errors.push(`${relative}: missing Product JSON-LD schema`);
+  else {
+    if (productNode.name !== product.name) errors.push(`${relative}: Product schema name mismatch`);
+    if (productNode.url !== expectedCanonical) errors.push(`${relative}: Product schema URL mismatch`);
+    if (!Array.isArray(productNode.image) || !productNode.image.length) errors.push(`${relative}: Product schema has no images`);
+    if (!productNode.category) errors.push(`${relative}: Product schema missing category`);
+  }
+  if (!html.includes(`/categories/${product.category}/`)) errors.push(`${relative}: missing internal link to its category page`);
+}
+
+console.log(`Product SEO validation: ${checkedProducts}/${activeProducts.length} product pages checked.`);
+if (checkedProducts !== activeProducts.length) errors.push(`Expected ${activeProducts.length} product pages, found ${checkedProducts}.`);
+
 const robotsPath = path.join(dist, "robots.txt");
 if (!fs.existsSync(robotsPath)) errors.push("Missing dist/robots.txt");
 else if (!/Sitemap:\s*https:\/\/www\.ele-amuse\.com\/sitemap-index\.xml/i.test(fs.readFileSync(robotsPath, "utf8"))) {
