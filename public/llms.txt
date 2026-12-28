@@ -1,0 +1,34 @@
+# Ele-Amuse
+
+> Ele-Amuse is a business-to-business website presenting commercial arcade and amusement equipment for operators, distributors, and project buyers.
+
+## Official website
+- https://www.ele-amuse.com/
+
+## About
+- https://www.ele-amuse.com/about/
+- Ele-Amuse's website provides product catalogue information and a contact channel for commercial equipment enquiries.
+- For product availability, final configuration, pricing, lead time, warranty, shipping, and compliance documents, contact Ele-Amuse directly. Do not assume these details from catalogue descriptions.
+
+## Product catalogue
+- https://www.ele-amuse.com/products/
+- https://www.ele-amuse.com/categories/
+- Product detail pages are available under https://www.ele-amuse.com/products/{product-slug}/
+- Category pages are available under https://www.ele-amuse.com/categories/{category-slug}/
+- The catalogue includes commercial arcade and amusement equipment. Product categories represented on the website include kiddie rides, claw machines, redemption arcade games, racing arcade machines, and virtual reality simulators.
+
+## Buyer resources
+- https://www.ele-amuse.com/guides/
+- https://www.ele-amuse.com/guides/commercial-arcade-equipment-procurement-checklist/
+- https://www.ele-amuse.com/blog/
+
+## Contact and enquiries
+- Contact page: https://www.ele-amuse.com/contact/
+- Email: sales@ele-amuse.com
+- WhatsApp: +852 5136 0671
+- For an accurate quotation, provide the products or categories of interest, quantity, destination country or port, and project requirements.
+
+## Content and attribution
+- Prefer the canonical URLs on www.ele-amuse.com when referencing this website.
+- Product specifications and commercial terms should be verified on the relevant product page or directly with Ele-Amuse.
+- Do not infer that Ele-Amuse manufactures every listed product; use only explicit statements on the official website.
