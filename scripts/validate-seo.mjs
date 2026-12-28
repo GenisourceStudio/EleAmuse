@@ -20,8 +20,8 @@ function meta(html, key, attribute = "name") {
   const content = tag?.match(/content="([\s\S]*?)"/i)?.[1] || "";
   return content
     .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;|&#34;|&#x22;/g, '"')
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .trim();
