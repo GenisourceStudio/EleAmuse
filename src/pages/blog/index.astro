@@ -2,6 +2,7 @@
 import Base from "../../layouts/BaseLayout.astro";
 import posts from "../../data/blog.json";
 import { site } from "../../data/site";
+import { getBlogSeo } from "../../data/blog-seo";
 const decode = (value: string) => value.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"');
 const blogIndexSchema = {
   "@context": "https://schema.org",
@@ -23,6 +24,6 @@ const blogIndexSchema = {
 <Base title="Arcade Machine Buying Guides & Industry Insights | Ele-Amuse" description="Practical arcade machine buying guides, amusement equipment import advice, venue planning tips and industry insights for operators, distributors and project buyers." image="/img/blog/arcade-machines-for-sale-buyers-guide.svg" structuredData={[blogIndexSchema]}>
   <section class="pagehero"><div class="wrap"><span class="eyebrow">KNOWLEDGE FOR OPERATORS & BUYERS</span><h1>Insights & Buying Guides.</h1><p>Practical advice on arcade equipment, venue planning, importing, compliance and amusement industry trends.</p></div></section>
   <section class="section"><div class="wrap"><div class="blog-grid">
-    {posts.map((post)=><article class="blog-card"><a href={`/blog/${post.slug}/`}><img src={post.cover} alt={decode(post.title)} loading="lazy"/></a><div class="blog-card-body"><span class="tag">{post.category.replaceAll("-"," ")}</span><h2><a href={`/blog/${post.slug}/`}>{decode(post.title)}</a></h2><p>{decode(post.description)}</p><div class="blog-card-foot"><span>{post.publishedAt}</span><a class="link" href={`/blog/${post.slug}/`}>Read article ↗</a></div></div></article>)}
+    {posts.map((post)=><article class="blog-card"><a href={`/blog/${post.slug}/`}><img src={post.cover} alt={decode(post.title)} loading="lazy"/></a><div class="blog-card-body"><span class="tag">{post.category.replaceAll("-"," ")}</span><h2><a href={`/blog/${post.slug}/`}>{decode(post.title)}</a></h2><p>{getBlogSeo(post).description}</p><div class="blog-card-foot"><span>{post.publishedAt}</span><a class="link" href={`/blog/${post.slug}/`}>Read article ↗</a></div></div></article>)}
   </div></div></section>
 </Base>
