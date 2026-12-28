@@ -8,6 +8,18 @@ export type BlogSeoInput = {
 
 const blogSeo: Record<string, { title: string; description: string; keywords: string[] }> = {
 
+  "family-entertainment-center-equipment-list": {
+    "title": "FEC Equipment List & Buying Plan | Ele-Amuse",
+    "description": "Build an FEC equipment list by audience, floor space and operating model. Plan arcade categories, technical requirements and procurement priorities.",
+    "keywords": [
+      "family entertainment center equipment list",
+      "FEC equipment",
+      "family entertainment center arcade machines",
+      "FEC equipment package",
+      "arcade equipment for FEC"
+    ]
+  },
+
   "arcade-machine-wholesale-bulk-order-guide": {
     "title": "Arcade Machine Wholesale Guide | Ele-Amuse",
     "description": "Plan bulk arcade machine orders with guidance on MOQ, mixed models, container loading, spare parts and comparable wholesale quotations.",
