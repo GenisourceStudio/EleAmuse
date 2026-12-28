@@ -112,6 +112,13 @@ const blogTitles = new Set();
 const blogDescriptions = new Set();
 let checkedBlogPosts = 0;
 
+// Prevent internal editorial instructions and unfinished placeholders from reaching published blog pages.
+const editorialLeakPatterns = [
+  { label: "internal editorial note", pattern: /editor'?s note|internal note|for internal use|do not publish placeholders/i },
+  { label: "unfinished placeholder", pattern: /\\bTODO\\b|\\bTBD\\b|\\bPLACEHOLDER\\b|\\[insert\\b|\\[confirm\\b/i },
+  { label: "missing-source marker", pattern: /citation needed|source needed|add source|verify this statistic/i },
+];
+
 function jsonLdNodes(html) {
   return html.split('<script type="application/ld+json">').slice(1).flatMap((chunk) => {
     try {
@@ -134,6 +141,11 @@ function decodeText(value) {
 
 for (const post of blogData) {
   const relative = path.join("blog", post.slug, "index.html");
+  for (const check of editorialLeakPatterns) {
+    if (check.pattern.test(post.contentHtml || "")) {
+      errors.push(`Blog source ${post.slug}: contains ${check.label}.`);
+    }
+  }
   const file = path.join(dist, relative);
   if (!fs.existsSync(file)) {
     errors.push(`${relative}: missing generated blog article`);
