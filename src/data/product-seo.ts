@@ -54,7 +54,7 @@ export function buildProductSchema(
     "@type": "Product",
     name: product.name,
     description: product.shortDesc || product.name,
-    image: [...new Set([product.image, ...(product.images || [])].filter(Boolean))].map((path) => new URL(asset(path), siteUrl).toString()),
+    image: [...new Set([product.image, ...(product.images || [])].filter((path): path is string => Boolean(path)))].map((path) => new URL(asset(path), siteUrl).toString()),
     sku: product.sku || undefined,
     category: categoryLabel,
     url: new URL(`/products/${product.slug}/`, siteUrl).toString(),
