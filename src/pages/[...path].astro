@@ -41,7 +41,7 @@ const pageDescription = kind === "category"
       : kind === "contact"
         ? "Contact Ele-Amuse for commercial arcade machine pricing, product specifications, wholesale orders, customization and international shipping enquiries."
         : kind === "product"
-          ? productSeo.description
+          ? (productSeo?.description || product.shortDesc)
           : "Explore arcade and amusement machines for commercial venues, family entertainment centers, arcades and distributors. Browse equipment and request a quote.";
 const galleryImages = kind === "product" ? [...new Set([product.image, ...(product.images || [])].filter(Boolean))] : [];
 const productSchema = kind === "product"
@@ -52,7 +52,7 @@ const seoTitle = kind === "about"
   : kind === "contact"
     ? "Contact Ele-Amuse | Arcade Machine Wholesale Enquiries"
     : kind === "product"
-      ? productSeo.title
+      ? (productSeo?.title || product.name)
       : kind === "category"
         ? categoryTitle
         : `${pageTitle} | Ele-Amuse`;
