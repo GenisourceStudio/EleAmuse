@@ -231,6 +231,46 @@ for (const guide of guidePages) {
   if (guide.schemaType === "CollectionPage" && mainSchema?.mainEntity?.itemListElement?.length !== 6) errors.push("Buyer resources index does not list all six resources.");
 }
 
+// Validate every active product category has dedicated buyer-intent SEO content.
+const categorySeoSource = fs.readFileSync(path.resolve("src/data/category-seo.ts"), "utf8");
+const categorySeoKeys = new Set([...categorySeoSource.matchAll(/^\s*"([^"]+)":\s*\{/gm)].map((match) => match[1]));
+const categoryTitles = new Set();
+let checkedCategories = 0;
+const activeCategories = [...new Set(activeProducts.map((product) => product.category))].sort();
+for (const category of activeCategories) {
+  const relative = path.join("categories", category, "index.html");
+  const file = path.join(dist, relative);
+  if (!categorySeoKeys.has(category)) {
+    errors.push(`Category ${category} is missing dedicated category SEO content.`);
+    continue;
+  }
+  if (!fs.existsSync(file)) {
+    errors.push(`${relative}: missing generated category landing page`);
+    continue;
+  }
+  const html = fs.readFileSync(file, "utf8");
+  checkedCategories += 1;
+  const title = decodeText(html.split("<title>")[1]?.split("</title>")[0]?.trim() || "");
+  const description = meta(html, "description");
+  const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/i)?.[1] || "";
+  const h1Count = html.split("<h1").length - 1;
+  const expectedCanonical = `https://www.ele-amuse.com/categories/${category}/`;
+  if (!title) errors.push(`${relative}: missing SEO title`);
+  if (categoryTitles.has(title)) errors.push(`${relative}: duplicate category SEO title`);
+  categoryTitles.add(title);
+  if (description.length < 90 || description.length > 160) errors.push(`${relative}: category meta description length is ${description.length}, expected 90-160 characters`);
+  if (canonical !== expectedCanonical) errors.push(`${relative}: canonical URL mismatch`);
+  if (h1Count !== 1) errors.push(`${relative}: expected exactly one H1, found ${h1Count}`);
+  if (!html.includes("CATEGORY OVERVIEW") || !html.includes("Typical buyers:") || !html.includes("What to consider before buying")) {
+    errors.push(`${relative}: missing buyer-intent category overview or buying considerations`);
+  }
+  if (!html.includes('href="/contact/') || !html.includes('href="/products/')) {
+    errors.push(`${relative}: missing contact or catalogue internal link`);
+  }
+}
+console.log(`Category SEO validation: ${checkedCategories}/${activeCategories.length} category pages checked.`);
+if (checkedCategories !== activeCategories.length) errors.push("Not all active product categories have generated SEO landing pages.");
+
 const baseLayoutSource = fs.readFileSync(path.resolve("src/layouts/BaseLayout.astro"), "utf8");
 const contactPageSource = fs.readFileSync(path.resolve("src/pages/[...path].astro"), "utf8");
 const envExamplePath = path.resolve(".env.example");
