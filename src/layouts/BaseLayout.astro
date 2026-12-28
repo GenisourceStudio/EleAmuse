@@ -61,6 +61,7 @@ const jsonLd = JSON.stringify(schemas).replace(/</g, "\\u003c");
 const whatsappUrl = "https://wa.me/85251360671?text=" + encodeURIComponent("Hello! I'm interested in your amusement machines. I'd like to know more about your products and pricing.");
 const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
 const hasValidGaId = /^G-[A-Z0-9]+$/.test(gaMeasurementId ?? "");
+const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 ---
 <!doctype html>
 <html lang="en">
@@ -72,6 +73,7 @@ const hasValidGaId = /^G-[A-Z0-9]+$/.test(gaMeasurementId ?? "");
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
     <link rel="canonical" href={canonical} />
+    {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
@@ -95,6 +97,26 @@ const hasValidGaId = /^G-[A-Z0-9]+$/.test(gaMeasurementId ?? "");
           window.gtag = gtag;
           gtag("js", new Date());
           gtag("config", document.currentScript.dataset.gaId, { send_page_view: true });`}
+        </script>
+        <script is:inline>
+          {`document.addEventListener("click", function (event) {
+            var target = event.target;
+            var link = target && target.closest ? target.closest("a") : null;
+            if (!link || typeof window.gtag !== "function") return;
+            var url;
+            try { url = new URL(link.href, window.location.href); } catch (error) { return; }
+            var eventName = "";
+            if (link.classList.contains("whatsapp-float") || url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") eventName = "whatsapp_click";
+            else if (url.protocol === "mailto:") eventName = "email_click";
+            else if (url.pathname === "/contact/" || url.pathname === "/contact") eventName = url.searchParams.has("product") ? "product_inquiry_click" : "contact_cta_click";
+            if (eventName) window.gtag("event", eventName, { link_url: url.href, link_text: (link.textContent || "").trim().slice(0, 100), page_path: window.location.pathname });
+          });
+          document.addEventListener("submit", function (event) {
+            var form = event.target;
+            if (form && form.matches && form.matches('form[data-ga-form="contact"]') && typeof window.gtag === "function") {
+              window.gtag("event", "contact_form_submit", { form_id: "contact_inquiry", page_path: window.location.pathname });
+            }
+          });`}
         </script>
       </>
     )}
