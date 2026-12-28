@@ -15,9 +15,9 @@ function walk(directory) {
 }
 
 function meta(html, key, attribute = "name") {
-  const tags = html.match(/<meta\\b[^>]*>/gi) || [];
-  const tag = tags.find((candidate) => candidate.includes(`${attribute}="${key}"`));
-  const content = tag?.match(/content="([\\s\\S]*?)"/i)?.[1] || "";
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
+  const tag = tags.find((candidate) => candidate.includes(attribute + '="' + key + '"'));
+  const content = tag?.match(/content="([\s\S]*?)"/i)?.[1] || "";
   return content
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
