@@ -2,6 +2,7 @@
 import Base from "../../layouts/BaseLayout.astro";
 import posts from "../../data/blog.json";
 import { site } from "../../data/site";
+import { getBlogSeo } from "../../data/blog-seo";
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -9,12 +10,22 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const decode = (value: string) => value.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"');
 const title = decode(post.title);
-const description = decode(post.description);
+const seo = getBlogSeo(post);
+const description = seo.description;
+const relatedPosts = posts
+  .filter((item) => item.slug !== post.slug)
+  .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
+  .slice(0, 3);
+const articleText = post.contentHtml.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+const wordCount = articleText ? articleText.split(" ").length : 0;
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title,
   description,
+  keywords: seo.keywords.join(", "),
+  articleSection: post.category.replaceAll("-", " "),
+  wordCount,
   image: new URL(post.cover, site.url).toString(),
   datePublished: post.publishedAt,
   dateModified: post.publishedAt,
@@ -24,12 +35,13 @@ const articleSchema = {
   inLanguage: "en",
 };
 ---
-<Base title={`${title} | Ele-Amuse`} description={description} image={post.cover} type="article" structuredData={[articleSchema]}>
+<Base title={seo.title} description={description} image={post.cover} type="article" structuredData={[articleSchema]}>
   <section class="pagehero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {title}</div><span class="eyebrow">ELE-AMUSE INSIGHTS · {post.category.replaceAll("-"," ")}</span><h1>{title}</h1><p>{description}</p></div></section>
   <section class="section"><div class="wrap blog-article">
     <div class="blog-meta">{post.publishedAt} · Ele-Amuse Team</div>
     <img class="blog-cover" src={post.cover} alt={title}/>
     <div class="blog-content" set:html={post.contentHtml}></div>
+    <section class="blog-related" aria-label="Related articles"><div class="blog-related-heading"><span class="eyebrow">KEEP EXPLORING</span><h2>Related buying guides & insights</h2></div><div class="blog-grid">{relatedPosts.map((item) => <article class="blog-card"><a href={`/blog/${item.slug}/`}><img src={item.cover} alt={decode(item.title)} loading="lazy"/></a><div class="blog-card-body"><span class="tag">{item.category.replaceAll("-", " ")}</span><h3><a href={`/blog/${item.slug}/`}>{decode(item.title)}</a></h3><p>{decode(item.description)}</p><a class="link" href={`/blog/${item.slug}/`}>Read article ↗</a></div></article>)}</div></section>
     <div class="blog-cta"><h2>Planning an amusement project?</h2><p>Talk with our team about product selection, specifications and shipping.</p><a class="btn dark" href="/contact/">Discuss Your Project ↗</a></div>
   </div></section>
 </Base>
