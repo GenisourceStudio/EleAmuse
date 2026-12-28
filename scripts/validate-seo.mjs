@@ -186,6 +186,50 @@ else {
   else if (itemList.itemListElement?.length !== blogData.length) errors.push("Blog index ItemList does not include every article.");
 }
 
+const guidePages = [
+  {
+    relative: path.join("guides", "index.html"),
+    expectedTitle: "Arcade Equipment Buying Resources | Ele-Amuse",
+    expectedCanonical: "https://www.ele-amuse.com/guides/",
+    schemaType: "CollectionPage",
+  },
+  {
+    relative: path.join("guides", "commercial-arcade-equipment-procurement-checklist", "index.html"),
+    expectedTitle: "Commercial Arcade Equipment Procurement Checklist | Ele-Amuse",
+    expectedCanonical: "https://www.ele-amuse.com/guides/commercial-arcade-equipment-procurement-checklist/",
+    schemaType: "Article",
+  },
+];
+
+for (const guide of guidePages) {
+  const file = path.join(dist, guide.relative);
+  if (!fs.existsSync(file)) {
+    errors.push(`${guide.relative}: missing buyer guide page`);
+    continue;
+  }
+  const html = fs.readFileSync(file, "utf8");
+  const title = decodeText(html.split("<title>")[1]?.split("</title>")[0]?.trim() || "");
+  const description = meta(html, "description");
+  const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/i)?.[1] || "";
+  const h1Count = html.split("<h1").length - 1;
+  const schemas = jsonLdNodes(html);
+  const mainSchema = schemas.find((node) => node["@type"] === guide.schemaType);
+
+  if (title.length < 30 || title.length > 70) errors.push(`${guide.relative}: SEO title length is ${title.length}, expected 30-70 characters`);
+  if (description.length < 120 || description.length > 160) errors.push(`${guide.relative}: meta description length is ${description.length}, expected 120-160 characters`);
+  if (canonical !== guide.expectedCanonical) errors.push(`${guide.relative}: canonical URL mismatch`);
+  if (h1Count !== 1) errors.push(`${guide.relative}: expected exactly one H1, found ${h1Count}`);
+  if (!mainSchema) errors.push(`${guide.relative}: missing ${guide.schemaType} JSON-LD schema`);
+  if (guide.schemaType === "Article" && mainSchema) {
+    if (mainSchema.mainEntityOfPage !== guide.expectedCanonical) errors.push(`${guide.relative}: Article schema URL mismatch`);
+    if (!mainSchema.headline || !mainSchema.keywords) errors.push(`${guide.relative}: Article schema missing headline or keywords`);
+    if (!html.includes('href="/contact/"')) errors.push(`${guide.relative}: missing quote CTA`);
+    if ((html.match(/href="\\/categories\\//g) || []).length < 5) errors.push(`${guide.relative}: missing category internal links`);
+  }
+  if (guide.schemaType === "CollectionPage" && mainSchema?.mainEntity?.["@type"] !== "ItemList") errors.push("Buyer resources index is missing its ItemList.");
+  if (guide.schemaType === "CollectionPage" && mainSchema?.mainEntity?.itemListElement?.length !== 6) errors.push("Buyer resources index does not list all six resources.");
+}
+
 const robotsPath = path.join(dist, "robots.txt");
 if (!fs.existsSync(robotsPath)) errors.push("Missing dist/robots.txt");
 else if (!/Sitemap:\s*https:\/\/www\.ele-amuse\.com\/sitemap-index\.xml/i.test(fs.readFileSync(robotsPath, "utf8"))) {
