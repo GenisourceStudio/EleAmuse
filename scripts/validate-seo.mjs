@@ -115,7 +115,7 @@ let checkedBlogPosts = 0;
 // Prevent internal editorial instructions and unfinished placeholders from reaching published blog pages.
 const editorialLeakPatterns = [
   { label: "internal editorial note", pattern: /editor'?s note|internal note|for internal use|do not publish placeholders/i },
-  { label: "unfinished placeholder", pattern: /\\bTODO\\b|\\bTBD\\b|\\bPLACEHOLDER\\b|\\[insert\\b|\\[confirm\\b/i },
+  { label: "unfinished placeholder", pattern: /\bTODO\b|\bTBD\b|\bPLACEHOLDER\b|\[insert\b|\[confirm\b/i },
   { label: "missing-source marker", pattern: /citation needed|source needed|add source|verify this statistic/i },
 ];
 
