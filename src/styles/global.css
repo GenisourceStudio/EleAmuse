@@ -861,3 +861,39 @@ body{font-size:16px;color:#172943}
  .ice-about-home-pillar h3{font-size:15px}
  .ice-about-home-pillar p{font-size:12px}
 }
+
+
+/* Single photographic background for the company-led hero, with a left-to-right brand gradient. */
+.ice-company-hero{
+  background:
+    linear-gradient(90deg,
+      rgba(10,22,39,.98) 0%,
+      rgba(13,27,47,.94) 34%,
+      rgba(16,34,57,.76) 58%,
+      rgba(16,34,57,.30) 100%),
+    url('/img/about-factory.png') center right / cover no-repeat;
+  background-color:#101a2b;
+}
+.ice-company-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(8,18,32,.26),transparent 42%,rgba(8,18,32,.12));
+  pointer-events:none;
+}
+.ice-company-hero .ice-company-orbit{z-index:0}
+.ice-company-hero .ice-hero-content{position:relative;z-index:1}
+.ice-company-hero .ice-company-panel{
+  background:linear-gradient(145deg,rgba(12,27,46,.74),rgba(12,27,46,.48));
+  border-color:rgba(255,255,255,.28);
+}
+@media(max-width:700px){
+ .ice-company-hero{
+   background:
+     linear-gradient(180deg,
+       rgba(10,22,39,.97) 0%,
+       rgba(13,27,47,.91) 48%,
+       rgba(16,34,57,.66) 100%),
+     url('/img/about-factory.png') center / cover no-repeat;
+ }
+}
