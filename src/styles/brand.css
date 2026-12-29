@@ -70,7 +70,7 @@ body {
 }
 a { text-decoration-thickness: from-font; }
 :focus-visible {
-  outline: 3px solid var(--brand-accent);
+  outline: 3px solid var(--brand-secondary);
   outline-offset: 3px;
 }
 
