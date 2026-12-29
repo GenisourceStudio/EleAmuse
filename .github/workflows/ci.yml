@@ -25,7 +25,7 @@ jobs:
             npm install
           fi
       - name: Upload generated lockfile
-        if: always() && !hashFiles('package-lock.json') == ''
+        if: always() && hashFiles('package-lock.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: generated-package-lock
