@@ -77,35 +77,7 @@ const socialImage = kind === "about"
     <section class="pagehero"><div class="wrap"><span class="eyebrow">LET'S TALK ABOUT YOUR PROJECT</span><h1>Tell Us What You Have in Mind.</h1><p>Share details about your venue or product requirements. Our team can help you explore suitable equipment.</p></div></section>
     <section class="section"><div class="wrap contact"><div><h2>Let's find the right machines for your business.</h2><p>Share a few project details so our team can respond with relevant product and shipping information.</p><p>Email: <a href="mailto:sales@ele-amuse.com">sales@ele-amuse.com</a></p><p>For a faster conversation, <a data-contact-whatsapp href="https://wa.me/85251360671" target="_blank" rel="noopener noreferrer">contact us on WhatsApp ↗</a>.</p><p class="form-note">Please do not include payment card details or other sensitive information.</p></div><form action="https://formsubmit.co/sales@ele-amuse.com" method="POST" data-ga-form="contact"><input type="hidden" name="_subject" value="New Ele-Amuse Website Inquiry"/><input type="hidden" name="_next" value="https://www.ele-amuse.com/contact/thank-you/"/><input type="hidden" name="_captcha" value="true"/><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot"/><label>Your name<input name="name" autocomplete="name" required/></label><label>Business email<input type="email" name="email" autocomplete="email" required/></label><label>Company<input name="company" autocomplete="organization"/></label><label>Country / Region<input name="country" autocomplete="country-name"/></label><label>Product of interest<input name="product" value={inquiryProduct}/></label><label>Product SKU<input name="sku" value={inquirySku}/></label><input type="hidden" name="category" value=""/><label>Estimated quantity<select name="quantity"><option value="">Please select</option><option>1 unit</option><option>2–5 units</option><option>6–10 units</option><option>11–20 units</option><option>More than 20 units</option><option>Not decided yet</option></select></label><label>Project type<select name="project_type"><option value="">Please select</option><option>Arcade / game centre</option><option>Family entertainment centre</option><option>Shopping mall / retail venue</option><option>Distributor / reseller</option><option>Hotel / resort / attraction</option><option>Other / planning stage</option></select></label><label>Project requirements<textarea name="message" required>{inquiryMessage}</textarea></label><button class="btn dark" type="submit">Send Inquiry ↗</button><p class="form-note">Submitting this form sends your enquiry to Ele-Amuse. Product specifications, availability and commercial terms will be confirmed separately.</p></form></div></section>
   </div>
-    <script is:inline>
-      (function () {
-        var params = new URLSearchParams(window.location.search);
-        var product = params.get("product") || "";
-        var sku = params.get("sku") || "";
-        var category = params.get("category") || "";
-        var productField = document.querySelector('form[data-ga-form="contact"] [name="product"]');
-        var skuField = document.querySelector('form[data-ga-form="contact"] [name="sku"]');
-        var categoryField = document.querySelector('form[data-ga-form="contact"] [name="category"]');
-        var messageField = document.querySelector('form[data-ga-form="contact"] [name="message"]');
-        if (productField && product) productField.value = product;
-        if (skuField && sku) skuField.value = sku;
-        if (categoryField && category) categoryField.value = category;
-        if (messageField && product && !messageField.value) {
-          messageField.value = [
-            "I am interested in " + product + (sku ? " (SKU: " + sku + ")" : "") + ". Please share the quotation, available configuration, production lead time and shipping options.",
-            "",
-            "Quantity: [please advise]",
-            "Destination country: [please advise]",
-            "Project / venue: [please describe]"
-          ].join("\\n");
-        }
-        var whatsapp = document.querySelector("[data-contact-whatsapp]");
-        if (whatsapp && product) {
-          var text = "Hello Ele-Amuse, I would like to discuss " + product + (sku ? " (SKU: " + sku + ")" : "") + (category ? " in the " + category + " category" : "") + ".";
-          whatsapp.href = "https://wa.me/85251360671?text=" + encodeURIComponent(text);
-        }
-      })();
-    </script>
+
   </div>}
 
   {kind === "product" && <div>
@@ -125,6 +97,36 @@ const socialImage = kind === "about"
     </div>}</div></section>
   </div>}
 </Base>
+<script is:inline>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var product = params.get("product") || "";
+    var sku = params.get("sku") || "";
+    var category = params.get("category") || "";
+    var productField = document.querySelector('form[data-ga-form="contact"] [name="product"]');
+    var skuField = document.querySelector('form[data-ga-form="contact"] [name="sku"]');
+    var categoryField = document.querySelector('form[data-ga-form="contact"] [name="category"]');
+    var messageField = document.querySelector('form[data-ga-form="contact"] [name="message"]');
+    if (productField && product) productField.value = product;
+    if (skuField && sku) skuField.value = sku;
+    if (categoryField && category) categoryField.value = category;
+    if (messageField && product && !messageField.value) {
+      messageField.value = [
+        "I am interested in " + product + (sku ? " (SKU: " + sku + ")" : "") + ". Please share the quotation, available configuration, production lead time and shipping options.",
+        "",
+        "Quantity: [please advise]",
+        "Destination country: [please advise]",
+        "Project / venue: [please describe]"
+      ].join("\\n");
+    }
+    var whatsapp = document.querySelector("[data-contact-whatsapp]");
+    if (whatsapp && product) {
+      var text = "Hello Ele-Amuse, I would like to discuss " + product + (sku ? " (SKU: " + sku + ")" : "") + (category ? " in the " + category + " category" : "") + ".";
+      whatsapp.href = "https://wa.me/85251360671?text=" + encodeURIComponent(text);
+    }
+  })();
+</script>
+
 
 <style>
 .product-buyer-check{margin:24px 0;padding:22px 24px;border:1px solid #dce5eb;border-radius:14px;background:#f7fafc;color:#233747}
