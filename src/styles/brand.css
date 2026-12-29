@@ -40,9 +40,9 @@
   --brand-transition: 180ms ease;
 
   /* Typography */
-  --font-heading: "Manrope", "Inter", sans-serif;
-  --font-body: "Inter", "DM Sans", sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   /* Layout */
   --container-width: 1280px;
@@ -596,3 +596,125 @@ footer { background: var(--brand-primary-deep); color: #fff; }
 .thankyou-card>div{display:flex;align-items:center;flex-wrap:wrap;gap:20px;margin-top:25px}
 @media(max-width:900px){.trust-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-details-grid{gap:35px}}
 @media(max-width:760px){.trust-steps{grid-template-columns:1fr}.trust-steps article{min-height:0}.trust-steps h3{margin:16px 0 8px}.trust-details-grid{grid-template-columns:1fr;gap:18px}.contact form{padding:20px}.thankyou-card>div{align-items:flex-start;flex-direction:column;gap:14px}}
+
+
+/* Stage 4.5 — Typography system: industrial display + readable B2B content */
+:root {
+  --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --type-body: 16px;
+  --type-small: 14px;
+  --type-label: 14px;
+}
+html { font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: 1.68;
+  letter-spacing: .005em;
+}
+h1, h2, h3, h4, h5, h6,
+.pagehero h1, .home-hero h1, .home-section-heading h2,
+.home-business h2, .home-partner h2, .home-cta h2,
+.detail h1, .contact h2, .blog-content h2, .blog-content h3 {
+  font-family: var(--font-heading) !important;
+  font-weight: 700;
+  letter-spacing: -.012em;
+  font-stretch: condensed;
+}
+h1 { font-size: clamp(42px, 5vw, 64px); line-height: 1.02; }
+h2 { font-size: clamp(32px, 3.7vw, 46px); line-height: 1.12; }
+h3 { font-size: clamp(21px, 2.2vw, 27px); line-height: 1.2; }
+p, li { font-size: 16px; line-height: 1.72; }
+.site-header nav a, nav a { font-size: 14px; font-weight: 600; }
+.btn, .home-btn, button.btn { font-size: 14px; font-weight: 700; }
+.eyebrow, .home-eyebrow, .home-kicker { font-size: 12px; letter-spacing: 1.7px; }
+.card h3, .home-product-info h3, .blog-card h2,
+.blog-related .blog-card h3, .buyer-resource-card h2 {
+  font-family: var(--font-heading) !important;
+  font-size: 21px;
+  line-height: 1.22;
+  font-weight: 700;
+}
+.card p, .home-product-info p, .blog-card p,
+.blog-related .blog-card p, .buyer-resource-card p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.tag, .home-product-category, .home-category-number,
+.home-category-meta, .home-product-link, .home-text-link {
+  font-size: 12px;
+  letter-spacing: .7px;
+}
+.home-hero h1 { font-size: clamp(54px, 6vw, 82px); line-height: .99; letter-spacing: -.025em; }
+.home-hero-lead { font-size: 18px; line-height: 1.7; }
+.home-proof strong { font-size: 28px; }
+.home-proof span { font-size: 12px; }
+.home-category-tile strong { font-size: 18px; line-height: 1.25; }
+.home-category-meta { font-size: 12px; }
+.home-product-info h3 { font-size: 20px; min-height: 0; }
+.home-product-info p { font-size: 14px; min-height: 0; }
+.home-product-link { font-size: 13px; }
+.pagehero { padding-top: 78px; padding-bottom: 78px; }
+.pagehero h1 { font-size: clamp(44px, 5vw, 66px); line-height: 1.02; }
+.pagehero p { font-size: 17px; line-height: 1.7; }
+.crumb { font-size: 12px; }
+.detail h1 { font-size: clamp(36px, 4vw, 48px); line-height: 1.08; }
+.detail > div > p, .product-category-context { font-size: 16px; line-height: 1.72; }
+.spec div { font-size: 14px; line-height: 1.5; }
+.spec b { font-size: 14px; }
+.product-spec-heading { font-size: 23px; }
+.panel h3 { font-size: 23px; }
+.panel p { font-size: 15px; line-height: 1.7; }
+.contact label { font-size: 14px; }
+.contact input, .contact textarea, .contact select,
+input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+textarea, select { font-size: 16px; }
+.contact > div p { font-size: 16px; line-height: 1.7; }
+.blog-content { font-size: 17px; line-height: 1.85; }
+.blog-content h2 { font-size: 32px; line-height: 1.15; }
+.blog-content h3 { font-size: 25px; }
+.blog-card h2 { font-size: 23px; }
+.blog-card p { font-size: 15px; line-height: 1.7; }
+.guide-table { font-size: 15px; }
+.guide-table th, .guide-table td { line-height: 1.65; }
+.buyer-guide h3, .procurement-guide h3 { font-size: 23px; }
+.procurement-guide p, .buyer-resources-intro p,
+.category-copy p, .buyer-guide p, .category-buying p {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.foot strong { font-size: 15px; }
+.foot a:not(.logo), .foot p { font-size: 14px; line-height: 1.65; }
+.copyright { font-size: 12px; }
+.home-hero-bottom .wrap { font-size: 11px; }
+.gallery-zoom-hint, .gallery-counter { font-family: var(--font-mono); font-size: 12px; }
+.logo { font-family: var(--font-heading); }
+.logo small { font-family: var(--font-body); font-size: 10px; }
+@media (max-width: 760px) {
+  body, p, li { font-size: 15px; }
+  .site-header nav a, nav a { font-size: 14px; }
+  .home-hero h1 { font-size: clamp(46px, 11vw, 62px); }
+  .home-hero-lead { font-size: 16px; }
+  .home-section-heading h2, .home-business h2, .home-partner h2 { font-size: 36px; }
+  .home-category-tile strong { font-size: 16px; }
+  .home-product-info h3 { font-size: 18px; }
+  .home-product-info p { font-size: 13px; }
+  .pagehero { padding: 58px 0; }
+  .pagehero h1 { font-size: clamp(40px, 10vw, 52px); }
+  .detail h1 { font-size: 34px; }
+  .spec div, .spec b { font-size: 14px; }
+  .blog-content { font-size: 16px; }
+  .blog-content h2 { font-size: 28px; }
+  .blog-content h3 { font-size: 23px; }
+  .card h3 { font-size: 19px; }
+  .card p { font-size: 13px; }
+  .contact label { font-size: 14px; }
+  .foot a:not(.logo), .foot p { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .home-hero h1 { font-size: 44px; }
+  .home-proof strong { font-size: 24px; }
+  .home-proof span { font-size: 11px; }
+}
