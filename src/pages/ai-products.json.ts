@@ -2,7 +2,7 @@ import products from "../data/products.json";
 import { site } from "../data/site";
 
 export function GET() {
-  const activeProducts = products
+  const activeProducts = (products as Array<Record<string, any>>)
     .filter((product) => product.status === "active")
     .map((product) => ({
       name: product.name,
