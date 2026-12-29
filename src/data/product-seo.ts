@@ -4,7 +4,13 @@ type ProductSeoInput = {
   category: string;
   shortDesc?: string;
   sku?: string;
+  mpn?: string;
+  model?: string;
+  brand?: string;
+  manufacturer?: string;
   moq?: number;
+  dimensions?: { length?: number; width?: number; height?: number; unit?: string };
+  weight?: { value?: number; unit?: string };
   image?: string;
   images?: string[];
   operation?: { players?: number };
@@ -56,6 +62,14 @@ export function buildProductSchema(
     description: product.shortDesc || product.name,
     image: [...new Set([product.image, ...(product.images || [])].filter((path): path is string => Boolean(path)))].map((path) => new URL(asset(path), siteUrl).toString()),
     sku: product.sku || undefined,
+    mpn: product.mpn || undefined,
+    model: product.model || undefined,
+    brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
+    manufacturer: product.manufacturer ? { "@type": "Organization", name: product.manufacturer } : undefined,
+    width: product.dimensions?.width && product.dimensions?.unit ? { "@type": "QuantitativeValue", value: product.dimensions.width, unitText: product.dimensions.unit } : undefined,
+    height: product.dimensions?.height && product.dimensions?.unit ? { "@type": "QuantitativeValue", value: product.dimensions.height, unitText: product.dimensions.unit } : undefined,
+    depth: product.dimensions?.length && product.dimensions?.unit ? { "@type": "QuantitativeValue", value: product.dimensions.length, unitText: product.dimensions.unit } : undefined,
+    weight: product.weight?.value && product.weight?.unit ? { "@type": "QuantitativeValue", value: product.weight.value, unitText: product.weight.unit } : undefined,
     category: categoryLabel,
     url: new URL(`/products/${product.slug}/`, siteUrl).toString(),
     additionalProperty: additionalProperty.length ? additionalProperty : undefined,
