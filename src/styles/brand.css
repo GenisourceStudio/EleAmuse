@@ -718,3 +718,12 @@ textarea, select { font-size: 16px; }
   .home-proof strong { font-size: 24px; }
   .home-proof span { font-size: 11px; }
 }
+
+/* Official 3D EleAmuse logo */
+.logo { display: inline-flex; align-items: center; gap: 0; flex: 0 0 auto; }
+.logo img { display: block; width: 148px; height: auto; max-width: 100%; object-fit: contain; }
+.foot .logo img { width: 166px; }
+@media (max-width: 600px) {
+  .logo img { width: 126px; }
+  .foot .logo img { width: 150px; }
+}
