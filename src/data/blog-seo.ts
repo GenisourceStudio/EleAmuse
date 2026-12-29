@@ -7,7 +7,16 @@ export type BlogSeoInput = {
 };
 
 const blogSeo: Record<string, { title: string; description: string; keywords: string[] }> = {
-
+  "arcade-machine-pre-shipment-inspection-checklist": {
+    title: "Arcade Machine Pre-Shipment Inspection Checklist | Ele-Amuse",
+    description: "Check arcade machine configuration, function, workmanship, documents and packing before dispatch with this practical buyer inspection checklist.",
+    keywords: ["arcade machine inspection", "pre-shipment inspection", "arcade machine quality control", "factory acceptance test", "arcade machine checklist"]
+  },
+  "arcade-machine-spare-parts-after-sales-guide": {
+    title: "Arcade Machine Spare Parts & After-Sales Guide | Ele-Amuse",
+    description: "Plan model-specific spare parts, warranty scope, remote troubleshooting and service workflows before buying commercial arcade machines.",
+    keywords: ["arcade machine spare parts", "arcade machine after sales", "arcade machine warranty", "arcade machine maintenance", "arcade equipment service"]
+  },
   "family-entertainment-center-equipment-list": {
     "title": "FEC Equipment List & Buying Plan | Ele-Amuse",
     "description": "Build an FEC equipment list by audience, floor space and operating model. Plan arcade categories, technical requirements and procurement priorities.",
@@ -134,16 +143,9 @@ const blogSeo: Record<string, { title: string; description: string; keywords: st
     ]
   },
   "ce-rohs-ul-certification-checklist": {
-    "title": "Arcade Machine Import Certifications: CE, RoHS & UL | Ele-Amuse",
-    "description": "Check CE, RoHS, FCC and UL documentation before importing arcade machines. Learn what to verify in a factory certificate pack for your destination market.",
-    "keywords": [
-      "arcade machine certification",
-      "CE",
-      "RoHS",
-      "UL",
-      "FCC",
-      "import compliance"
-    ]
+    title: "Arcade Machine Import Compliance: CE, RoHS & US | Ele-Amuse",
+    description: "Understand CE declarations, RoHS scope, FCC equipment authorization and US NRTL requirements before importing arcade machines.",
+    keywords: ["arcade machine compliance", "CE declaration of conformity", "RoHS arcade machine", "FCC equipment authorization", "NRTL certification"]
   },
   "southeast-asia-amusement-market-2026": {
     "title": "Southeast Asia Amusement Market & Sourcing Guide 2026 | Ele-Amuse",
