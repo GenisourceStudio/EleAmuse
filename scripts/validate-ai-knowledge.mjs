@@ -12,7 +12,6 @@ const allowedTypes = new Set([
   "written-confirmation-required",
   "market-and-model-specific-confirmation",
 ]);
-const knownSlugs = new Set(products.filter((p) => p.status === "active").map((p) => p.slug));
 const knownTopics = new Set(["quotations","ordering","production","shipping","technical","operation","quality-control","after-sales","compliance"]);
 
 for (const item of faq) {
