@@ -37,6 +37,8 @@
 ## Machine-readable product catalogue
 - https://www.ele-amuse.com/ai-products.json
 - https://www.ele-amuse.com/ai-categories.json
+- https://www.ele-amuse.com/ai-buyer-faq.json
+- The buyer FAQ feed links answers to official buyer resources and labels topics requiring model-, order- or destination-specific confirmation.
 - The category knowledge index connects each category to its typical buyer profile, purchasing considerations and active products. Category-level guidance is not a substitute for model-specific specifications.
 - This JSON feed lists active catalogue products, canonical product and category URLs, available descriptions and only the product facts currently published in the catalogue.
 - Null or absent values are not confirmed specifications. Contact Ele-Amuse to verify exact model configuration and commercial terms.
