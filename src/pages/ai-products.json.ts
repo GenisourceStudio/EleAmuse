@@ -12,8 +12,8 @@ export function GET() {
       category: product.category,
       categoryUrl: new URL(`/categories/${product.category}/`, site.url).toString(),
       description: product.shortDesc || null,
-      image: product.image ? new URL(product.image, site.assetBaseUrl).toString() : null,
-      images: (product.images || []).map((image) => new URL(image, site.assetBaseUrl).toString()),
+      image: product.image ? new URL(product.image, site.url).toString() : null,
+      images: (product.images || []).map((image) => new URL(image, site.url).toString()),
       minimumOrderQuantity: product.moq ?? null,
       power: product.power ?? null,
       operation: product.operation ?? null,
@@ -37,6 +37,3 @@ export function GET() {
   });
 }
 
-export function getStaticPaths() {
-  return [];
-}
