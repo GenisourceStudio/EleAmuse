@@ -20,12 +20,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci || npm install
-          else
-            npm install
-          fi
+        run: npm ci
       - name: Commit generated lockfile
         if: github.event_name == 'pull_request' && hashFiles('package-lock.json') != ''
         run: |
@@ -45,7 +40,7 @@ jobs:
           retention-days: 7
       - name: Audit dependencies
         run: |
-          npm audit --json > npm-audit.json || true
+          npm audit --json > npm-audit.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const audit = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
