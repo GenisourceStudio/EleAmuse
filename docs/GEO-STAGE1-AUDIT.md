@@ -56,5 +56,8 @@ These checks should be completed against the deployed production origin after th
 - [x] Organization entity context is improved.
 - [x] Optional `llms.txt` is added.
 - [x] CI validates robots crawl allowance and llms.txt presence.
-- [ ] Production HTTP and CDN/WAF checks completed.
-- [ ] Successful deployed build verified.
+- [x] Production HTTP checks completed: `/`, `/robots.txt`, `/sitemap-index.xml`, `/sitemap-0.xml`, `/llms.txt`, `/products/`, `/guides/`, `/blog/`, `/about/`, and `/contact/` returned HTTP 200.
+- [x] Deployed sitemap contains 240 unique URLs, all on the canonical `www.ele-amuse.com` host.
+- [x] Production homepage, a product detail page, and a blog article were inspected: canonical URLs and one H1 were present; expected Organization / WebSite / BreadcrumbList / Product / BlogPosting JSON-LD types were present.
+- [x] Production Vercel deployment for commit `2a8ba18949766b31f841f9b0647bb1aa9ab865eb` reached READY and passed desktop/mobile browser smoke tests.
+- [ ] Actual crawler fetches and CDN/WAF treatment for Googlebot, Bingbot, OAI-SearchBot, GPTBot, ClaudeBot, and PerplexityBot remain unverified. A successful request to `robots.txt` with a bot user-agent does not prove that the full site is crawlable by that bot.
