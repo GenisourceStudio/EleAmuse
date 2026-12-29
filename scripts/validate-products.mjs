@@ -6,6 +6,7 @@ const slugs = new Set();
 const errors = [];
 const positiveNumber = (value) => typeof value === "number" && Number.isFinite(value) && value > 0;
 const nonEmpty = (value) => typeof value === "string" && value.trim().length > 0;
+const sourceTypes = new Set(["supplier_spec_sheet", "approved_catalogue", "nameplate_photo", "dimensioned_drawing", "packing_list", "test_report", "declaration_of_conformity", "written_confirmation"]);
 
 for (const [index, product] of products.entries()) {
   const row = index + 1;
@@ -59,8 +60,8 @@ for (const [index, product] of products.entries()) {
     } else {
       product.factSources.forEach((source, sourceIndex) => {
         const prefix = product.slug + ": factSources[" + sourceIndex + "]";
-        if (!source || !nonEmpty(source.field) || !nonEmpty(source.sourceType) || !nonEmpty(source.reference)) {
-          errors.push(prefix + " requires field, sourceType and reference");
+        if (!source || !nonEmpty(source.field) || !sourceTypes.has(source.sourceType) || !nonEmpty(source.reference)) {
+          errors.push(prefix + " requires field, an approved sourceType and reference");
         }
         if (source?.verifiedAt !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(source.verifiedAt)) {
           errors.push(prefix + " verifiedAt must use YYYY-MM-DD");
