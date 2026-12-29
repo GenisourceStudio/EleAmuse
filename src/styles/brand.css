@@ -1,4 +1,4 @@
-/* EleAmuse Design System — Royal Indigo / Industrial
+/* EleAmuse Design System — Electric Cobalt / Industrial
  * Stage 0 foundation. Keep brand decisions centralized in semantic tokens.
  * Page-level layout and content are intentionally unchanged in this stage.
  */
@@ -7,22 +7,23 @@
   color-scheme: light;
 
   /* Brand palette */
-  --brand-primary: #292F55;
-  --brand-primary-hover: #3A426F;
-  --brand-primary-deep: #171B32;
-  --brand-secondary: #515F91;
-  --brand-accent: #8995BA;
-  --brand-highlight: #E5E8F1;
+  --brand-primary: #0757C8;
+  --brand-electric: #0B84F3;
+  --brand-primary-hover: #0649AA;
+  --brand-primary-deep: #002F78;
+  --brand-secondary: #286FC2;
+  --brand-accent: #AFC3DC;
+  --brand-highlight: #E5ECF5;
 
   /* Neutral / industrial palette */
-  --brand-background: #F4F5F9;
+  --brand-background: #F4F7FB;
   --brand-surface: #FFFFFF;
-  --brand-surface-muted: #E9ECF1;
-  --brand-text: #303642;
-  --brand-text-secondary: #555E6D;
-  --brand-text-muted: #7D8796;
-  --brand-border: #C5CBD4;
-  --brand-border-subtle: #E9ECF1;
+  --brand-surface-muted: #EAF0F7;
+  --brand-text: #263547;
+  --brand-text-secondary: #596B80;
+  --brand-text-muted: #8293A5;
+  --brand-border: #D7E0EB;
+  --brand-border-subtle: #EAF0F7;
 
   /* Functional colors — not brand identity colors */
   --brand-success: #27845B;
@@ -31,8 +32,8 @@
   --brand-info: #347C91;
 
   /* Effects and shape */
-  --brand-shadow-sm: 0 2px 10px rgba(23, 27, 50, .045);
-  --brand-shadow-md: 0 12px 32px rgba(23, 27, 50, .09);
+  --brand-shadow-sm: 0 2px 10px rgba(0, 47, 120, .045);
+  --brand-shadow-md: 0 12px 32px rgba(0, 47, 120, .09);
   --brand-radius-sm: 4px;
   --brand-radius-md: 6px;
   --brand-radius-lg: 8px;
@@ -78,7 +79,7 @@ a { text-decoration-thickness: from-font; }
 header {
   background: rgba(255, 255, 255, .97);
   border-bottom: 1px solid var(--brand-border-subtle);
-  box-shadow: 0 3px 18px rgba(23, 27, 50, .035);
+  box-shadow: 0 3px 18px rgba(0, 47, 120, .035);
 }
 .logo b { background: var(--brand-primary); color: #fff; border-radius: 3px; }
 .logo small { color: var(--brand-text-muted); }
@@ -133,8 +134,8 @@ nav a:after { background: var(--brand-secondary); }
 .gallery-lightbox { background: var(--brand-primary-deep); }
 .gallery-close:hover, .gallery-nav:hover { background: var(--brand-primary-hover); border-color: var(--brand-primary-hover); }
 footer { background: var(--brand-primary-deep); }
-.foot p, .foot a:not(.logo) { color: #D3D7E3; }
-.copyright { border-color: rgba(229, 232, 241, .2); color: #B9C0D1; }
+.foot p, .foot a:not(.logo) { color: #E5ECF5; }
+.copyright { border-color: rgba(229, 236, 245, .2); color: #B9C0D1; }
 .whatsapp-float { border-radius: 999px; }
 
 /* Homepage foundation: preserve the approved company-led hero composition. */
@@ -145,7 +146,7 @@ footer { background: var(--brand-primary-deep); }
   color: #fff;
   background-color: var(--brand-primary-deep);
   background-image:
-    linear-gradient(90deg, rgba(23, 27, 50, .97) 0%, rgba(32, 37, 67, .88) 42%, rgba(41, 47, 85, .48) 76%, rgba(41, 47, 85, .2) 100%),
+    linear-gradient(90deg, rgba(0, 47, 120, .94) 0%, rgba(0, 71, 171, .82) 42%, rgba(7, 87, 200, .48) 76%, rgba(11, 132, 243, .18) 100%),
     url("/img/about-factory.png");
   background-size: cover;
   background-position: center 48%;
@@ -183,10 +184,10 @@ footer { background: var(--brand-primary-deep); }
   margin: 24px 0 22px;
 }
 .home-hero h1 em, .home-business h2 em, .home-cta h2 em { color: var(--brand-highlight); }
-.home-hero-lead { max-width: 620px; color: #E1E4ED; font-size: 16px; line-height: 1.85; }
+.home-hero-lead { max-width: 620px; color: #E5ECF5; font-size: 16px; line-height: 1.85; }
 .home-hero-actions { gap: 14px; margin-top: 32px; }
 .home-btn { min-height: 50px; padding: 15px 22px; }
-.home-btn-primary { background: var(--brand-secondary); color: #fff; }
+.home-btn-primary { background: var(--brand-primary); color: #fff; }
 .home-btn-primary:hover { background: var(--brand-primary-hover); }
 .home-btn-ghost { border: 1px solid rgba(255,255,255,.58); color: #fff; }
 .home-btn-ghost:hover { border-color: var(--brand-highlight); background: rgba(255,255,255,.1); }
@@ -207,7 +208,7 @@ footer { background: var(--brand-primary-deep); }
   border-color: var(--brand-border-subtle);
   border-radius: var(--brand-radius-sm);
 }
-.home-category-tile:after { border-color: rgba(81,95,145,.18); box-shadow: 0 0 0 17px rgba(81,95,145,.035); }
+.home-category-tile:after { border-color: rgba(40,111,194,.18); box-shadow: 0 0 0 17px rgba(40,111,194,.035); }
 .home-category-tile:hover { background: var(--brand-highlight); border-color: var(--brand-accent); }
 .home-category-number, .home-category-meta { color: var(--brand-text-muted); }
 .home-category-tile strong { color: var(--brand-primary); }
@@ -224,16 +225,16 @@ footer { background: var(--brand-primary-deep); }
 .home-business .home-eyebrow { color: var(--brand-highlight); }
 .home-business h2, .home-business h2 em { color: #fff; }
 .home-business-intro > p { color: #D3D7E3; }
-.home-application-list, .home-application { border-color: rgba(229,232,241,.22); }
+.home-application-list, .home-application { border-color: rgba(229,236,245,.22); }
 .home-application-number, .home-application-arrow { color: var(--brand-highlight); }
-.home-application-copy small { color: #C5CBD8; }
+.home-application-copy small { color: #AFC3DC; }
 .home-partner-image:after { background: var(--brand-highlight); }
 .home-partner-image > span { background: var(--brand-primary); }
 .home-partner-copy > p { color: var(--brand-text-secondary); }
 .home-partner-points span { color: var(--brand-text-secondary); }
 .home-partner-points b { color: var(--brand-secondary); }
-.home-cta { background: linear-gradient(110deg, #E5E8F1, #F4F5F9); }
-.home-cta:after { border-color: rgba(81,95,145,.16); box-shadow: 0 0 0 55px rgba(81,95,145,.035), 0 0 0 110px rgba(81,95,145,.025); }
+.home-cta { background: linear-gradient(110deg, #E5ECF5, #F4F7FB); }
+.home-cta:after { border-color: rgba(40,111,194,.16); box-shadow: 0 0 0 55px rgba(81,95,145,.035), 0 0 0 110px rgba(40,111,194,.025); }
 .home-cta .home-eyebrow { color: var(--brand-secondary); }
 .home-cta h2 em { color: var(--brand-secondary); }
 
