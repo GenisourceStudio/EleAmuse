@@ -43,7 +43,10 @@ const pageDescription = kind === "category"
         : kind === "product"
           ? (productSeo?.description || product.shortDesc)
           : "Explore arcade and amusement machines for commercial venues, family entertainment centers, arcades and distributors. Browse equipment and request a quote.";
-const galleryImages = kind === "product" ? [...new Set([product.image, ...(product.images || [])].filter(Boolean))] : [];\nconst inquiryProduct = Astro.url.searchParams.get("product") || "";\nconst inquirySku = Astro.url.searchParams.get("sku") || "";\nconst inquiryMessage = inquiryProduct ? "I am interested in " + inquiryProduct + (inquirySku ? " (SKU: " + inquirySku + ")" : "") + ". Please share the quotation, available configuration, production lead time and shipping options.\\n\\nQuantity: [please advise]\\nDestination country: [please advise]\\nProject / venue: [please describe]" : "";
+const galleryImages = kind === "product" ? [...new Set([product.image, ...(product.images || [])].filter(Boolean))] : [];
+const inquiryProduct = Astro.url.searchParams.get("product") || "";
+const inquirySku = Astro.url.searchParams.get("sku") || "";
+const inquiryMessage = inquiryProduct ? ["I am interested in " + inquiryProduct + (inquirySku ? " (SKU: " + inquirySku + ")" : "") + ". Please share the quotation, available configuration, production lead time and shipping options.", "", "Quantity: [please advise]", "Destination country: [please advise]", "Project / venue: [please describe]"].join("\n") : "";
 const productSchema = kind === "product"
   ? buildProductSchema(product, label(product.category), asset, site.url)
   : undefined;
