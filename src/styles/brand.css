@@ -436,3 +436,106 @@ footer { background: var(--brand-primary-deep); color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .card, .blog-card, .home-product-card, .btn, .nav-toggle span { transition: none !important; }
 }
+
+
+/* Stage 2 — homepage: company-led Electric Cobalt Industrial */
+.home-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: #fff;
+  background-color: var(--brand-primary-deep);
+  background-image: linear-gradient(90deg, rgba(0,47,120,.97) 0%, rgba(0,55,132,.91) 34%, rgba(7,87,200,.68) 66%, rgba(7,87,200,.20) 100%), url('/img/about-factory.png');
+  background-size: cover; background-position: center 48%;
+}
+.home-hero:after {
+  opacity: .12;
+  background-image: linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(90deg,transparent,#000 70%);
+}
+.home-hero-grid {
+  display: grid; grid-template-columns: minmax(0,1fr);
+  min-height: 620px; align-items: center; padding: 90px 0 96px;
+}
+.home-hero-copy { max-width: 760px; }
+.home-kicker,.home-eyebrow { color: #9ED2FF; }
+.home-kicker span { background: var(--brand-electric); }
+.home-hero h1 { max-width: 760px; font-size: clamp(46px,5.2vw,72px); line-height: 1.04; letter-spacing: -2.7px; }
+.home-hero h1 em { color: #B8DCFF; }
+.home-hero-lead { max-width: 630px; color: #E1EDFA; font-size: 15px; }
+.home-btn-primary { background: var(--brand-electric); color: #fff; }
+.home-btn-primary:hover { background: #0874D8; }
+.home-btn-ghost { border-color: rgba(255,255,255,.52); color: #fff; }
+.home-btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.10); }
+.home-proof { gap: 28px; }
+.home-proof strong { color: #fff; }
+.home-proof span { color: #D1E1F3; }
+.home-proof i { background: rgba(220,238,255,.32); }
+.home-hero-bottom { border-color: rgba(220,238,255,.20); background: rgba(0,35,88,.32); }
+.home-hero-bottom .wrap { color: #D1E1F3; }
+.home-hero-bottom b { color: #8CCAFF; }
+
+.home-intro { background: #fff; }
+.home-intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.home-intro h2,.home-capabilities h2,.home-insights h2 {
+  margin:13px 0 0; color:var(--brand-text);
+  font:800 clamp(34px,4vw,48px)/1.1 Manrope,sans-serif; letter-spacing:-1.8px;
+}
+.home-intro h2 em,.home-capabilities h2 em,.home-insights h2 em { color:var(--brand-primary); font-style:normal; }
+.home-intro-copy p { margin:0 0 14px; color:var(--brand-text-secondary); font-size:14px; line-height:1.9; }
+.home-intro-copy .home-text-link { display:inline-block; margin-top:8px; color:var(--brand-primary); }
+
+.home-capabilities { background:var(--brand-background); }
+.home-capability-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.home-capability-card { min-height:220px; padding:25px 22px; background:#fff; border:1px solid var(--brand-border); border-top:3px solid var(--brand-primary); }
+.home-capability-card>span { color:var(--brand-secondary); font:700 11px "Roboto Mono",monospace; letter-spacing:1px; }
+.home-capability-card h3 { margin:26px 0 10px; color:var(--brand-text); font:700 16px/1.35 Manrope,sans-serif; }
+.home-capability-card p { margin:0; color:var(--brand-text-secondary); font-size:12px; line-height:1.8; }
+
+.home-insights { background:#fff; }
+.home-insight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.home-insight-card { min-width:0; background:#fff; border:1px solid var(--brand-border); transition:transform .2s,border-color .2s,box-shadow .2s; }
+.home-insight-card:hover { transform:translateY(-3px); border-color:var(--brand-accent); box-shadow:var(--brand-shadow-md); }
+.home-insight-image { display:block; overflow:hidden; aspect-ratio:16/9; background:var(--brand-surface-muted); }
+.home-insight-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s; }
+.home-insight-card:hover .home-insight-image img { transform:scale(1.035); }
+.home-insight-body { padding:20px; }
+.home-insight-body>span { color:var(--brand-secondary); font-size:9px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; }
+.home-insight-body h3 { margin:12px 0 10px; color:var(--brand-text); font:700 16px/1.4 Manrope,sans-serif; }
+.home-insight-body h3 a { color:inherit; }
+.home-insight-body h3 a:hover { color:var(--brand-primary); }
+.home-insight-body p { min-height:68px; margin:0 0 16px; color:var(--brand-text-secondary); font-size:11px; line-height:1.75; }
+.home-insight-body .home-product-link { border-top:1px solid var(--brand-border-subtle); }
+
+.home-business { background:var(--brand-primary-deep); }
+.home-business .home-eyebrow { color:#9ED2FF; }
+.home-business h2 em { color:#83C6FF; }
+.home-application-number,.home-application-arrow { color:#83C6FF; }
+.home-partner-image:after { background:var(--brand-silver-light); }
+.home-partner-image>span { background:var(--brand-primary-deep); }
+.home-partner h2 em,.home-partner-points b { color:var(--brand-primary); }
+.home-btn-dark { background:var(--brand-primary); color:#fff; }
+.home-btn-dark:hover { background:var(--brand-primary-hover); }
+.home-cta { background:linear-gradient(110deg,#E5ECF5 0%,#F4F7FB 70%,#fff 100%); }
+.home-cta:after { border-color:rgba(7,87,200,.13); box-shadow:0 0 0 55px rgba(7,87,200,.035),0 0 0 110px rgba(7,87,200,.025); }
+.home-cta .home-eyebrow,.home-cta h2 em { color:var(--brand-primary); }
+
+@media(max-width:950px) {
+  .home-hero-grid { min-height:560px; }
+  .home-capability-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-intro-grid { gap:42px; }
+}
+@media(max-width:650px) {
+  .home-hero { background-position:58% center; }
+  .home-hero-grid { grid-template-columns:1fr; min-height:0; padding:68px 0 72px; }
+  .home-hero h1 { font-size:clamp(42px,11vw,54px); letter-spacing:-2px; }
+  .home-hero-lead { font-size:13px; }
+  .home-proof { gap:13px; }
+  .home-proof strong { font-size:20px; }
+  .home-proof span { font-size:9px; }
+  .home-intro-grid { grid-template-columns:1fr; gap:20px; }
+  .home-capability-grid { grid-template-columns:1fr; gap:10px; }
+  .home-capability-card { min-height:0; padding:22px; }
+  .home-capability-card h3 { margin:17px 0 8px; }
+  .home-insight-grid { grid-template-columns:1fr; gap:14px; }
+  .home-insight-body p { min-height:0; }
+}
