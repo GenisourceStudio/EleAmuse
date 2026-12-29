@@ -304,6 +304,9 @@ for (const eventName of ["contact_cta_click", "product_inquiry_click", "whatsapp
 if (!baseLayoutSource.includes("PUBLIC_GA_MEASUREMENT_ID")) errors.push("GA4 Measurement ID environment variable is not wired.");
 if (!baseLayoutSource.includes("PUBLIC_GOOGLE_SITE_VERIFICATION")) errors.push("Search Console verification environment variable is not wired.");
 if (!contactPageSource.includes('data-ga-form="contact"')) errors.push("Contact inquiry form is missing its analytics identifier.");
+for (const token of ["new URLSearchParams(window.location.search)", 'name="product"', 'name="sku"', 'name="category"', "data-contact-whatsapp", 'form[data-ga-form="contact"] [name="message"]']) {
+  if (!contactPageSource.includes(token)) errors.push(`Contact enquiry runtime prefill is missing ${token}.`);
+}
 if (!thankYouPageSource.includes('"generate_lead"') || !thankYouPageSource.includes('"contact_form_success"')) errors.push("Confirmed lead analytics are missing from the contact thank-you route.");
 if (!fs.existsSync(envExamplePath)) errors.push("Missing .env.example for analytics configuration.");
 else {
