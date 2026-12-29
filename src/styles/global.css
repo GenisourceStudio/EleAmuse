@@ -698,3 +698,23 @@ body{font-size:16px;color:#172943}
  .ice-product-photo,.ice-catalog-card .photo{height:230px}
  .ice-category-photo{height:210px}
 }
+
+
+/* Fix catalogue product photography: the media panel must span the full card width. */
+.ice-catalog-card{display:block;min-width:0}
+.ice-catalog-card>a.photo,
+.ice-catalog-card .photo{
+  display:block;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  flex:0 0 100%;
+  box-sizing:border-box;
+}
+.ice-catalog-card .photo img{
+  display:block;
+  width:100%;
+  max-width:none;
+  height:100%;
+  object-fit:contain;
+}
