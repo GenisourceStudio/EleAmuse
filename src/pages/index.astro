@@ -23,34 +23,39 @@ const trustPoints = [
 ---
 
 <Base title="Ele-Amuse | Commercial Arcade & Amusement Equipment" description="Source commercial arcade machines, redemption games, simulators and amusement equipment for FECs, arcades, distributors and entertainment projects.">
-  <section class="ice-home-hero">
-    <div class="ice-hero-shade"></div>
+  <section class="ice-home-hero ice-company-hero">
+    <div class="ice-company-orbit ice-company-orbit-one" aria-hidden="true"></div>
+    <div class="ice-company-orbit ice-company-orbit-two" aria-hidden="true"></div>
     <div class="wrap ice-hero-content">
       <div class="ice-hero-copy">
-        <span class="ice-overline"><i></i> YOUR GLOBAL AMUSEMENT EQUIPMENT PARTNER</span>
-        <h1>Your Global Partner<br />in <em>Amusement Equipment.</em></h1>
-        <p>Discover arcade games, VR simulators, redemption machines and family entertainment equipment — sourced to support venues, operators and distributors worldwide.</p>
+        <span class="ice-overline"><i></i> INTRODUCING ELEAMUSE</span>
+        <h1>A trusted partner for<br /><em>amusement businesses.</em></h1>
+        <p>EleAmuse connects businesses with amusement equipment for entertainment venues around the world. We bring product selection and sourcing support together to help operators, distributors and project teams move forward with confidence.</p>
         <div class="ice-hero-actions">
-          <a class="ice-button ice-button-red" href="/products/">Explore Products <span>↗</span></a>
-          <a class="ice-button ice-button-outline" href="/contact/">Discuss Your Project</a>
+          <a class="ice-button ice-button-red" href="/about/">About EleAmuse <span>↗</span></a>
+          <a class="ice-button ice-button-outline" href="/contact/">Talk to Our Team</a>
         </div>
         <div class="ice-hero-proof">
-          <span><b>{active.length}+</b> products to explore</span>
-          <span><b>{categories.length}</b> equipment categories</span>
-          <span><b>B2B</b> sourcing support</span>
+          <span><b> B2B </b>Business-focused approach</span>
+          <span><b>Global</b>International customers</span>
+          <span><b>One partner</b>Across equipment categories</span>
         </div>
       </div>
-      <div class="ice-hero-showcase" aria-label="Explore our range of amusement equipment">
-        {categoryProducts.slice(0, 3).map((category, index) => (
-          <a class={`ice-hero-showcase-card ice-hero-showcase-card-${index + 1}`} href={`/categories/${category.slug}/`}>
-            <img src={asset(category.image || active[0]?.image || "")} alt="" fetchpriority={index === 0 ? "high" : "auto"} />
-            <span><small>0{index + 1} / CATEGORY</small><strong>{category.name}</strong><b>↗</b></span>
-          </a>
-        ))}
-        <div class="ice-hero-showcase-note"><i></i> EQUIPMENT FOR ENTERTAINMENT BUSINESSES</div>
+      <div class="ice-company-panel">
+        <div class="ice-company-panel-top"><span>WHO WE ARE</span><span>ELEAMUSE / 01</span></div>
+        <div class="ice-company-monogram">E<span>.</span></div>
+        <div class="ice-company-panel-name">ELEAMUSE</div>
+        <div class="ice-company-panel-line"></div>
+        <p>AMUSEMENT EQUIPMENT<br />SOURCING &amp; BUSINESS SUPPORT</p>
+        <div class="ice-company-values">
+          <div><b>01</b><span>Product selection</span></div>
+          <div><b>02</b><span>Supply coordination</span></div>
+          <div><b>03</b><span>Project enquiries</span></div>
+        </div>
+        <span class="ice-company-panel-foot">YOUR PARTNER BEHIND THE PLAY</span>
       </div>
     </div>
-    <div class="ice-hero-bottom"><div class="wrap"><span>ARCADE GAMES</span><i>✳</i><span>REDEMPTION</span><i>✳</i><span>SIMULATORS</span><i>✳</i><span>FAMILY ATTRACTIONS</span></div></div>
+    <div class="ice-hero-bottom"><div class="wrap"><span>BUILT FOR OPERATORS</span><i>✳</i><span>SUPPORTING DISTRIBUTORS</span><i>✳</i><span>READY FOR PROJECT ENQUIRIES</span></div></div>
   </section>
 
   <section class="ice-category-section">
