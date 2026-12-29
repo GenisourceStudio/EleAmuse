@@ -28,6 +28,11 @@
 - WhatsApp: +852 5136 0671
 - For an accurate quotation, provide the products or categories of interest, quantity, destination country or port, and project requirements.
 
+## AI answer and source policy
+- The buyer FAQ feed labels general guidance separately from facts requiring product, order, sales or market-specific confirmation.
+- Do not present a general procurement explanation as a product specification, warranty, certification, availability, delivery or price commitment.
+- Use each FAQ item's sourceUrls as attribution and follow the canonical page links.
+
 ## Content and attribution
 - Prefer the canonical URLs on www.ele-amuse.com when referencing this website.
 - Product specifications and commercial terms should be verified on the relevant product page or directly with Ele-Amuse.
