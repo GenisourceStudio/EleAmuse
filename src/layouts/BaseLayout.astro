@@ -2,6 +2,7 @@
 import { site } from "../data/site";
 import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
+import "../styles/brand.css";
 
 const {
   title = site.name,
@@ -29,7 +30,7 @@ const organizationSchema = {
   name: site.name,
   url: site.url,
   description: site.description,
-  logo: new URL("/favicon.svg", site.url).toString(),
+  logo: new URL("/img/eleamuse-logo-1280.png", site.url).toString(),
   email: site.email,
   knowsAbout: [
     "Commercial arcade machines",
@@ -79,13 +80,16 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#102b3f" />
+    <meta name="theme-color" content="#0757C8" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
     <link rel="canonical" href={canonical} />
     {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={type} />
@@ -122,17 +126,47 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.
             else if (url.pathname === "/contact/" || url.pathname === "/contact") eventName = url.searchParams.has("product") ? "product_inquiry_click" : "contact_cta_click";
             if (eventName) window.gtag("event", eventName, { link_url: url.href, link_text: (link.textContent || "").trim().slice(0, 100), page_path: window.location.pathname });
           });
-          // A form submit is only an attempt. The confirmed lead event is sent on the thank-you page after FormSubmit redirects.
+          // Count a lead only after the visitor reaches the form provider's configured thank-you redirect.
+          if (window.location.pathname === "/contact/thank-you/" && typeof window.gtag === "function") {
+            window.gtag("event", "generate_lead", { form_name: "contact", page_path: window.location.pathname });
+          }
 `}
         </script>
       </>
     )}
   </head>
   <body>
-    <header><div class="wrap nav"><a class="logo" href="/"><b>EA</b><span>ELE·AMUSE<small>AMUSEMENT EQUIPMENT</small></span></a><nav>{site.nav.map(([label,href])=><a href={href}>{label}</a>)}</nav><a class="btn dark" href="/contact/">Get a Quote ↗</a></div></header>
+    <header class="site-header"><div class="wrap nav"><a class="logo" href="/" aria-label="Ele-Amuse home"><img src="/img/eleamuse-logo-640.webp" alt="EleAmuse" width="640" height="219" fetchpriority="high" /></a><button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><nav id="primary-navigation" aria-label="Primary navigation">{site.nav.map(([label,href])=><a href={href}>{label}</a>)}</nav><a class="btn dark header-cta" href="/contact/">Get a Quote <span aria-hidden="true">↗</span></a></div></header>
     <main><slot /></main>
     <Analytics />
-    <footer><div class="wrap foot"><div><a class="logo light" href="/"><b>EA</b><span>ELE·AMUSE<small>AMUSEMENT EQUIPMENT</small></span></a><p>Bringing more excitement to entertainment venues around the world.</p></div><div><strong>Explore</strong><a href="/products/">All Products</a><a href="/categories/">Categories</a><a href="/guides/">Buyer Resources</a><a href="/about/">About Us</a></div><div><strong>Contact</strong><a href="/contact/">Request a Quote</a><a href={`mailto:${site.email}`}>{site.email}</a></div></div><div class="wrap copyright">© {new Date().getFullYear()} Ele-Amuse. All rights reserved.</div></footer>
+    <footer><div class="wrap foot"><div><a class="logo light" href="/" aria-label="Ele-Amuse home"><img src="/img/eleamuse-logo-640.webp" alt="EleAmuse" width="640" height="219" loading="lazy" /></a><p>Bringing more excitement to entertainment venues around the world.</p></div><div><strong>Explore</strong><a href="/products/">All Products</a><a href="/categories/">Categories</a><a href="/guides/">Buyer Resources</a><a href="/about/">About Us</a></div><div><strong>Contact</strong><a href="/contact/">Request a Quote</a><a href={`mailto:${site.email}`}>{site.email}</a></div></div><div class="wrap copyright">© {new Date().getFullYear()} Ele-Amuse. All rights reserved.</div></footer>
+<script is:inline>
+  (function () {
+    var toggle = document.querySelector(".nav-toggle");
+    var navigation = document.getElementById("primary-navigation");
+    if (!toggle || !navigation) return;
+    function closeMenu() {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation");
+      navigation.classList.remove("is-open");
+    }
+    toggle.addEventListener("click", function () {
+      var isOpen = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+    navigation.addEventListener("click", function (event) {
+      if (event.target && event.target.closest && event.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") { closeMenu(); toggle.focus(); }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 760) closeMenu();
+    });
+  })();
+</script>
     <a class="whatsapp-float" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with Ele-Amuse customer support on WhatsApp" title="Chat with us on WhatsApp">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2A12.72 12.72 0 0 0 5.1 22.45L3.3 28.8l6.5-1.7A12.8 12.8 0 1 0 16.02 3.2Zm0 23.2c-2 0-3.96-.54-5.67-1.57l-.4-.24-3.86 1.01 1.03-3.76-.26-.42A10.43 10.43 0 1 1 16.02 26.4Zm5.73-7.82c-.31-.16-1.83-.9-2.12-1-.28-.1-.49-.16-.7.16-.2.31-.8 1-1 1.2-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.48-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.68-.96-2.3-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.56s1.1 2.97 1.25 3.18c.15.2 2.16 3.3 5.23 4.63.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.83-.75 2.09-1.48.26-.72.26-1.34.18-1.47-.08-.13-.28-.2-.59-.36Z"/></svg>
       <span>Chat with us</span>
