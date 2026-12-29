@@ -62,7 +62,7 @@ const trustPoints = [
       <div class="ice-category-grid">
         {categoryProducts.map((category, index) => (
           <a class="ice-category-card" href={`/categories/${category.slug}/`}>
-            <div class="ice-category-photo"><img src={asset(category.image || heroProduct.image)} alt={category.name} loading="lazy" /><span>0{index + 1}</span><b>↗</b></div>
+            <div class="ice-category-photo"><img src={asset(category.image || active[0]?.image || "")} alt={category.name} loading="lazy" /><span>0{index + 1}</span><b>↗</b></div>
             <div class="ice-category-info"><strong>{category.name}</strong><small>{category.count} products</small></div>
           </a>
         ))}
