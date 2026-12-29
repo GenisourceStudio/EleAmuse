@@ -539,3 +539,21 @@ footer { background: var(--brand-primary-deep); color: #fff; }
   .home-insight-grid { grid-template-columns:1fr; gap:14px; }
   .home-insight-body p { min-height:0; }
 }
+
+
+/* Stage 3 — product catalogue and category directory */
+.catalogue-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:0 0 24px;padding:18px;border:1px solid var(--brand-border);background:var(--brand-surface)}
+.catalogue-toolbar label{display:grid;gap:7px;color:var(--brand-text-secondary);font-size:11px;font-weight:700}
+.catalogue-search{flex:1 1 260px}.catalogue-filter,.catalogue-sort{flex:0 1 190px}
+.catalogue-toolbar input,.catalogue-toolbar select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--brand-border);border-radius:var(--brand-radius-sm);background:#fff;color:var(--brand-text);font:inherit;font-size:13px}
+.catalogue-toolbar input:focus,.catalogue-toolbar select:focus{outline:3px solid rgba(11,132,243,.14);border-color:var(--brand-secondary)}
+.catalogue-result-count{margin:0 0 12px auto;color:var(--brand-text-muted);font-size:12px;white-space:nowrap}
+.catalogue-grid .catalogue-card[hidden],.category-directory-card[hidden]{display:none!important}
+.catalogue-card{overflow:hidden}.catalogue-card .photo{display:block;overflow:hidden;aspect-ratio:4/3}.catalogue-card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}.catalogue-card:hover .photo img{transform:scale(1.035)}
+.catalogue-card .cardbody{display:flex;flex-direction:column;align-items:flex-start}.catalogue-card .cardbody p{flex:1}.catalogue-card h3{line-height:1.4}
+.catalogue-empty{padding:28px;text-align:center;color:var(--brand-text-secondary);background:var(--brand-surface-muted)}
+.catalogue-pagination{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:30px 0 8px}.catalogue-pagination button{min-width:40px;min-height:40px;padding:8px 12px;border:1px solid var(--brand-border);border-radius:var(--brand-radius-sm);background:#fff;color:var(--brand-text-secondary);cursor:pointer}.catalogue-pagination button[aria-current=page]{background:var(--brand-primary);border-color:var(--brand-primary);color:#fff}.catalogue-pagination button:disabled{opacity:.4;cursor:not-allowed}
+.category-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.category-directory-card{position:relative;display:flex;min-height:142px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px;border:1px solid var(--brand-border);border-radius:var(--brand-radius-sm);background:#fff;transition:border-color .2s,transform .2s,box-shadow .2s}.category-directory-card:hover{transform:translateY(-2px);border-color:var(--brand-accent);box-shadow:var(--brand-shadow-sm)}.category-directory-card strong{color:var(--brand-primary);font:700 15px/1.35 Manrope,sans-serif}.category-card-index{color:var(--brand-text-muted);font:700 10px "Roboto Mono",monospace}.category-directory-card>span:last-child{display:flex;width:100%;justify-content:space-between;color:var(--brand-text-secondary);font-size:11px}.category-directory-card>span:last-child b{color:var(--brand-electric)}
+.product-buyer-check{border-color:var(--brand-border);border-radius:var(--brand-radius-sm);background:var(--brand-surface-muted);color:var(--brand-text-secondary)}.product-buyer-check h3{color:var(--brand-primary-deep)}.product-buyer-check a{color:var(--brand-secondary)}.product-inquiry-panel{border-color:var(--brand-border);border-radius:var(--brand-radius-sm);background:#fff}
+@media(max-width:760px){.catalogue-toolbar{align-items:stretch;padding:14px;gap:12px}.catalogue-search,.catalogue-filter,.catalogue-sort{flex:1 1 100%}.catalogue-result-count{margin:0}.category-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-directory-card{min-height:128px;padding:15px}}
+@media(max-width:420px){.category-directory{grid-template-columns:1fr}}
