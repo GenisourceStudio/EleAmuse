@@ -767,3 +767,63 @@ body{font-size:16px;color:#172943}
  .ice-hero-showcase-card>span{padding:7px}
  .ice-hero-showcase-card strong{font-size:9px}
 }
+
+
+/* Company-led homepage hero: brand story and business positioning, no product imagery. */
+.ice-company-hero{position:relative;overflow:hidden;min-height:700px;background:radial-gradient(ellipse at 78% 44%,#263f63 0%,#192b47 38%,#101a2b 78%)}
+.ice-company-hero .ice-hero-shade{display:none}
+.ice-company-hero .ice-hero-content{min-height:650px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.82fr);align-items:center;gap:72px;padding:78px 0 110px}
+.ice-company-hero .ice-hero-copy{max-width:720px}
+.ice-company-hero .ice-hero-copy h1{font-size:clamp(48px,5.2vw,76px);max-width:760px}
+.ice-company-hero .ice-hero-copy>p{max-width:600px;font-size:16px;line-height:1.9}
+.ice-company-hero .ice-hero-proof{gap:28px;margin-top:42px}
+.ice-company-hero .ice-hero-proof span{font-size:10px;line-height:1.5}
+.ice-company-hero .ice-hero-proof b{font-size:17px}
+.ice-company-panel{position:relative;z-index:1;min-height:440px;padding:28px 30px 24px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.22);backdrop-filter:blur(8px);color:#fff}
+.ice-company-panel-top{display:flex;justify-content:space-between;gap:12px;font-size:9px;font-weight:800;letter-spacing:1.8px;color:#a9c9ec}
+.ice-company-monogram{font:800 174px/.9 Manrope,sans-serif;letter-spacing:-18px;margin:42px 0 8px;color:#fff}
+.ice-company-monogram span{color:#ef626c}
+.ice-company-panel-name{font:800 13px Manrope;letter-spacing:5px}
+.ice-company-panel-line{height:1px;background:rgba(255,255,255,.25);margin:22px 0 17px}
+.ice-company-panel>p{font-size:10px;line-height:1.8;letter-spacing:2px;font-weight:800;color:#c3d2e6;margin:0}
+.ice-company-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;padding-top:17px;border-top:1px solid rgba(255,255,255,.16)}
+.ice-company-values div{display:flex;flex-direction:column;gap:8px}
+.ice-company-values b{font-size:9px;color:#f06a70;letter-spacing:1px}
+.ice-company-values span{font-size:10px;line-height:1.4;color:#e0e8f3}
+.ice-company-panel-foot{position:absolute;right:30px;bottom:25px;font-size:7px;letter-spacing:1.6px;color:#8fa8c7}
+.ice-company-orbit{position:absolute;border:1px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
+.ice-company-orbit-one{width:720px;height:720px;right:-220px;top:-330px}
+.ice-company-orbit-two{width:520px;height:520px;right:-120px;top:-230px}
+.ice-company-hero .ice-hero-bottom .wrap{justify-content:flex-start;gap:26px}
+.ice-company-hero .ice-hero-bottom span{font-size:9px}
+.ice-company-hero .ice-hero-bottom i{font-size:10px}
+.ice-company-hero .ice-hero-showcase,.ice-company-hero .ice-hero-image,.ice-company-hero .ice-hero-product{display:none!important}
+@media(max-width:1050px){
+ .ice-company-hero .ice-hero-content{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);gap:34px}
+ .ice-company-panel{min-height:410px;padding:24px}
+ .ice-company-monogram{font-size:148px}
+ .ice-company-panel-foot{right:24px}
+ .ice-company-hero .ice-hero-proof{gap:17px}
+}
+@media(max-width:700px){
+ .ice-company-hero{min-height:0}
+ .ice-company-hero .ice-hero-content{display:flex;flex-direction:column;align-items:stretch;gap:38px;min-height:0;padding:54px 0 108px}
+ .ice-company-hero .ice-hero-copy h1{font-size:clamp(42px,10vw,58px);letter-spacing:-2px}
+ .ice-company-hero .ice-hero-copy>p{font-size:14px}
+ .ice-company-hero .ice-hero-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+ .ice-company-hero .ice-hero-proof span{font-size:9px}
+ .ice-company-hero .ice-hero-proof b{font-size:15px}
+ .ice-company-panel{min-height:380px;padding:22px}
+ .ice-company-monogram{font-size:138px;margin:32px 0 8px}
+ .ice-company-values{gap:8px}
+ .ice-company-values span{font-size:9px}
+ .ice-company-panel-foot{right:22px;bottom:20px}
+ .ice-company-hero .ice-hero-bottom .wrap{justify-content:center;gap:8px 12px}
+ .ice-company-hero .ice-hero-bottom span{font-size:7px;letter-spacing:.8px}
+}
+@media(max-width:380px){
+ .ice-company-hero .ice-hero-proof{grid-template-columns:1fr;gap:10px}
+ .ice-company-hero .ice-hero-proof span{flex-direction:row;align-items:center;gap:8px}
+ .ice-company-panel{min-height:360px}
+ .ice-company-values span{font-size:8px}
+}
