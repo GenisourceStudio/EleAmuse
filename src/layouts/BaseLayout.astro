@@ -122,12 +122,8 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.
             else if (url.pathname === "/contact/" || url.pathname === "/contact") eventName = url.searchParams.has("product") ? "product_inquiry_click" : "contact_cta_click";
             if (eventName) window.gtag("event", eventName, { link_url: url.href, link_text: (link.textContent || "").trim().slice(0, 100), page_path: window.location.pathname });
           });
-          document.addEventListener("submit", function (event) {
-            var form = event.target;
-            if (form && form.matches && form.matches('form[data-ga-form="contact"]') && typeof window.gtag === "function") {
-              window.gtag("event", "contact_form_submit", { form_id: "contact_inquiry", page_path: window.location.pathname });
-            }
-          });`}
+          // A form submit is only an attempt. The confirmed lead event is sent on the thank-you page after FormSubmit redirects.
+`}
         </script>
       </>
     )}
