@@ -1,0 +1,253 @@
+[
+  {
+    "id": "request-a-quotation",
+    "topic": "quotations",
+    "question": "What information should I provide to request an arcade machine quotation?",
+    "answer": "Share the product name or URL, model or SKU, quantity, destination country or port, required configuration and project requirements. This helps the sales team confirm the applicable price and shipping basis.",
+    "answerType": "published-guidance",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/contact/",
+      "https://www.ele-amuse.com/blog/arcade-machine-wholesale-bulk-order-guide/"
+    ],
+    "mustConfirm": [
+      "current price",
+      "configuration",
+      "availability",
+      "shipping basis"
+    ]
+  },
+  {
+    "id": "minimum-order-quantity",
+    "topic": "ordering",
+    "question": "What is the minimum order quantity (MOQ)?",
+    "answer": "The product catalogue displays an MOQ field on product records. Check the exact product page and ask Ele-Amuse to confirm the MOQ for the selected model, configuration and order; do not assume one MOQ applies to every product or order.",
+    "answerType": "product-specific-confirmation",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/products/",
+      "https://www.ele-amuse.com/blog/arcade-machine-wholesale-bulk-order-guide/"
+    ],
+    "mustConfirm": [
+      "model-specific MOQ",
+      "configuration",
+      "mixed-model order conditions"
+    ]
+  },
+  {
+    "id": "mixed-model-orders",
+    "topic": "ordering",
+    "question": "Can I combine different arcade machine models in one order?",
+    "answer": "Mixed-model purchasing is a useful topic to discuss when preparing a wholesale enquiry. Send the complete model list and quantities so Ele-Amuse can confirm order acceptance, packing and the quotation for that combination.",
+    "answerType": "sales-confirmation-required",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/arcade-machine-wholesale-bulk-order-guide/"
+    ],
+    "mustConfirm": [
+      "whether the requested mix is accepted",
+      "model quantities",
+      "packing plan",
+      "shipping arrangement"
+    ]
+  },
+  {
+    "id": "production-lead-time",
+    "topic": "production",
+    "question": "How long does production take?",
+    "answer": "Lead time depends on the selected models, quantities, configuration and production schedule. The product pages may show indicative delivery-time text; obtain a current written schedule for the exact order before making an opening-date commitment.",
+    "answerType": "sales-confirmation-required",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/importing-arcade-machines-from-china/",
+      "https://www.ele-amuse.com/blog/arcade-machine-wholesale-bulk-order-guide/"
+    ],
+    "mustConfirm": [
+      "current production schedule",
+      "order quantity",
+      "configuration",
+      "dispatch readiness"
+    ]
+  },
+  {
+    "id": "fob-cif",
+    "topic": "shipping",
+    "question": "What is the difference between FOB and CIF when importing arcade machines?",
+    "answer": "FOB and CIF allocate shipping costs and responsibilities differently under the agreed Incoterms rule. Compare the named place or port, freight, insurance and transfer of risk in the actual quotation; do not compare prices without checking the stated Incoterms version and named location.",
+    "answerType": "general-buying-guidance",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/importing-arcade-machines-from-china/",
+      "https://www.ele-amuse.com/blog/arcade-industry-glossary/"
+    ],
+    "mustConfirm": [
+      "Incoterms rule and version",
+      "named port/place",
+      "freight and insurance scope",
+      "destination charges"
+    ]
+  },
+  {
+    "id": "shipping-cost",
+    "topic": "shipping",
+    "question": "How much does shipping arcade machines cost?",
+    "answer": "Shipping cost cannot be determined from the product listing alone. It depends on the packed dimensions and gross weight, shipment quantity, destination, transport mode and agreed shipping term. Request a shipment-specific quotation.",
+    "answerType": "sales-confirmation-required",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/importing-arcade-machines-from-china/",
+      "https://www.ele-amuse.com/blog/arcade-machine-wholesale-bulk-order-guide/"
+    ],
+    "mustConfirm": [
+      "packed dimensions",
+      "gross weight",
+      "carton or crate count",
+      "destination",
+      "shipping term"
+    ]
+  },
+  {
+    "id": "electrical-compatibility",
+    "topic": "technical",
+    "question": "How do I check whether an arcade machine is compatible with my country's power supply?",
+    "answer": "Before ordering, confirm voltage, frequency, phase, current, power and plug or connection type for the exact model and configuration. Compare those values with the venue's electrical supply and have a qualified local electrician review installation requirements.",
+    "answerType": "product-specific-confirmation",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/vr-simulator-motion-arcade-machines-guide/",
+      "https://www.ele-amuse.com/blog/arcade-machine-pre-shipment-inspection-checklist/"
+    ],
+    "mustConfirm": [
+      "model-specific electrical nameplate",
+      "frequency and phase",
+      "current and starting load",
+      "plug or connection type"
+    ]
+  },
+  {
+    "id": "machine-dimensions",
+    "topic": "technical",
+    "question": "Where can I find machine dimensions and weight?",
+    "answer": "If dimensions or weight are not explicitly listed for the exact model, request a dimensioned drawing and confirmed net weight. Also request packed dimensions and gross weight for freight planning; do not estimate from product photos.",
+    "answerType": "product-specific-confirmation",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/arcade-machine-pre-shipment-inspection-checklist/",
+      "https://www.ele-amuse.com/blog/arcade-machine-wholesale-bulk-order-guide/"
+    ],
+    "mustConfirm": [
+      "overall dimensions",
+      "operating clearance",
+      "net weight",
+      "packed dimensions and gross weight"
+    ]
+  },
+  {
+    "id": "players-payment-language",
+    "topic": "operation",
+    "question": "What operating details should I confirm before ordering?",
+    "answer": "Confirm player capacity, game or content version, supported language, payment method, included accessories and any installation requirements for the exact configuration. These details can vary by model or market.",
+    "answerType": "product-specific-confirmation",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/family-entertainment-center-equipment-list/",
+      "https://www.ele-amuse.com/blog/arcade-machine-pre-shipment-inspection-checklist/"
+    ],
+    "mustConfirm": [
+      "player capacity",
+      "content version and language",
+      "payment method",
+      "included accessories",
+      "installation requirements"
+    ]
+  },
+  {
+    "id": "pre-shipment-inspection",
+    "topic": "quality-control",
+    "question": "What should I inspect before an arcade machine is shipped?",
+    "answer": "Use an agreed purchase-order specification as the inspection baseline. Check model and quantity, configuration, workmanship, functional operation, documents, accessories and packaging; record defects and acceptance status before dispatch.",
+    "answerType": "published-guidance",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/arcade-machine-pre-shipment-inspection-checklist/"
+    ],
+    "mustConfirm": [
+      "approved inspection criteria",
+      "test procedure",
+      "document list",
+      "acceptance and defect-resolution process"
+    ]
+  },
+  {
+    "id": "spare-parts",
+    "topic": "after-sales",
+    "question": "How should I plan spare parts for arcade machines?",
+    "answer": "Build a spare-parts list by exact model and prioritize components according to their operational impact and replacement lead time. Confirm part numbers, recommended quantities, availability and ordering process with the supplier.",
+    "answerType": "published-guidance",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/arcade-machine-spare-parts-after-sales-guide/"
+    ],
+    "mustConfirm": [
+      "model-specific parts list",
+      "part numbers",
+      "availability",
+      "pricing and dispatch time"
+    ]
+  },
+  {
+    "id": "warranty",
+    "topic": "after-sales",
+    "question": "What warranty is included with an arcade machine?",
+    "answer": "Warranty coverage, duration, exclusions and claim procedures must be confirmed in writing for the exact model and order. Do not infer warranty terms from a general product description.",
+    "answerType": "written-confirmation-required",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/arcade-machine-spare-parts-after-sales-guide/"
+    ],
+    "mustConfirm": [
+      "warranty period",
+      "covered components",
+      "exclusions",
+      "labor and freight responsibility",
+      "claim procedure"
+    ]
+  },
+  {
+    "id": "remote-troubleshooting",
+    "topic": "after-sales",
+    "question": "Is remote troubleshooting available?",
+    "answer": "Agree the support channel, information required for diagnosis, response expectations and escalation process before purchase. The actual support scope and availability must be confirmed with Ele-Amuse for the order.",
+    "answerType": "sales-confirmation-required",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/arcade-machine-spare-parts-after-sales-guide/"
+    ],
+    "mustConfirm": [
+      "support channel",
+      "service hours and response target",
+      "diagnostic materials",
+      "escalation process"
+    ]
+  },
+  {
+    "id": "ce-rohs-fcc-ul",
+    "topic": "compliance",
+    "question": "Do arcade machines need CE, RoHS, FCC or UL certification?",
+    "answer": "Requirements depend on the destination market, product type and exact electrical or radio configuration. CE marking, RoHS obligations, FCC equipment authorization and US NRTL requirements are not interchangeable and should not be assumed to apply identically to every machine. Identify the applicable rules and request model-specific supporting documents.",
+    "answerType": "market-and-model-specific-confirmation",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/blog/ce-rohs-ul-certification-checklist/"
+    ],
+    "mustConfirm": [
+      "destination market",
+      "applicable legislation or standard",
+      "exact model and configuration",
+      "declaration or test report",
+      "issuer and validity"
+    ]
+  },
+  {
+    "id": "product-availability",
+    "topic": "ordering",
+    "question": "Is a product currently in stock?",
+    "answer": "The online catalogue is not a live inventory guarantee. Ask Ele-Amuse to confirm current availability, production status and the dispatch schedule for the selected model and quantity.",
+    "answerType": "sales-confirmation-required",
+    "sourceUrls": [
+      "https://www.ele-amuse.com/products/",
+      "https://www.ele-amuse.com/contact/"
+    ],
+    "mustConfirm": [
+      "current stock or production status",
+      "quantity available",
+      "dispatch schedule"
+    ]
+  }
+]
