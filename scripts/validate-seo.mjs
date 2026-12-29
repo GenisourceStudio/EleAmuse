@@ -100,6 +100,17 @@ for (const product of activeProducts) {
     if (productNode.url !== expectedCanonical) errors.push(`${relative}: Product schema URL mismatch`);
     if (!Array.isArray(productNode.image) || !productNode.image.length) errors.push(`${relative}: Product schema has no images`);
     if (!productNode.category) errors.push(`${relative}: Product schema missing category`);
+    if (product.sku && productNode.sku !== product.sku) errors.push(`${relative}: Product schema SKU mismatch`);
+    for (const field of ["brand", "manufacturer", "model", "mpn"]) {
+      if (product[field] && !productNode[field]) errors.push(`${relative}: Product schema missing source-backed ${field}`);
+      if (!product[field] && productNode[field]) errors.push(`${relative}: Product schema contains unprovided ${field}`);
+    }
+    if (product.dimensions?.width && productNode.width?.value !== product.dimensions.width) errors.push(`${relative}: Product schema width mismatch`);
+    if (product.dimensions?.height && productNode.height?.value !== product.dimensions.height) errors.push(`${relative}: Product schema height mismatch`);
+    if (product.dimensions?.length && productNode.depth?.value !== product.dimensions.length) errors.push(`${relative}: Product schema depth mismatch`);
+    if (product.weight?.value && productNode.weight?.value !== product.weight.value) errors.push(`${relative}: Product schema weight mismatch`);
+    if (!product.dimensions && (productNode.width || productNode.height || productNode.depth)) errors.push(`${relative}: Product schema contains unprovided dimensions`);
+    if (!product.weight && productNode.weight) errors.push(`${relative}: Product schema contains unprovided weight`);
   }
   if (!html.includes(`/categories/${product.category}/`)) errors.push(`${relative}: missing internal link to its category page`);
 }
