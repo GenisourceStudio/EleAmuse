@@ -2,7 +2,6 @@ import fs from "node:fs";
 
 const faq = JSON.parse(fs.readFileSync(new URL("../src/data/buyer-faq.json", import.meta.url), "utf8"));
 const products = JSON.parse(fs.readFileSync(new URL("../src/data/products.json", import.meta.url), "utf8"));
-const categories = JSON.parse(fs.readFileSync(new URL("../src/data/category-seo.ts", import.meta.url), "utf8").toString());
 const errors = [];
 const ids = new Set();
 const allowedTypes = new Set([
