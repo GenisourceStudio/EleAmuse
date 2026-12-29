@@ -10,6 +10,23 @@ The catalogue references 52 distinct image paths from more than one product reco
 
 **Important:** A path collision is not proof that the image is wrong. Product names and directory names are triage signals only. Before changing any image mapping, compare the actual asset with the supplier's product photos or approved catalogue.
 
+## Confirmed catalogue-level mismatch candidates
+
+A second, product-record-level inspection found four records with the exact same primary image and exact same four-image gallery. All four point to the `Dora-Hockey`, `Lightning-Hockey`, `Magic-U-side-Hockey`, and `Speed-Air-Hockey` directories, despite their product names identifying three unrelated categories.
+
+| Product slug | Product name | Current primary image | Assessment |
+|---|---|---|---|
+| `crazy-ball-bowling-game-machine` | Crazy Ball Bowling Game Machine | `/img/products/Dora-Hockey/01.webp` | High-confidence metadata mismatch; bowling product mapped to a hockey-named asset set. |
+| `dart-fly-electronic-dart-board-machine` | Dart Fly Electronic Dart Board Machine | `/img/products/Dora-Hockey/01.webp` | High-confidence metadata mismatch; dart product mapped to a hockey-named asset set. |
+| `king-of-the-hammer-machine-arcade` | King Of The Hammer Machine Arcade | `/img/products/Dora-Hockey/01.webp` | High-confidence metadata mismatch; hammer game mapped to a hockey-named asset set. |
+| `strong-man-arcade-hammer-with-drink-bonus` | Strong Man Arcade Hammer With Drink Bonus | `/img/products/Dora-Hockey/01.webp` | High-confidence metadata mismatch; hammer game mapped to a hockey-named asset set. |
+
+This is a high-confidence **catalogue mapping issue**, based on product category names and asset directory names. The actual image pixels and supplier identity have not been independently verified in this pass, so it is not described as a visually confirmed mismatch.
+
+The repository contains separate `Crazy-Bowling`, `X5-Dart-Machine`, `X8-Dart-Machine`, and `Hercules` asset directories. They are not automatically substituted: similarly named products may be different models, and no reliable evidence yet ties those directories to the four records above. No safe replacement mapping is currently established.
+
+**Remediation status:** `needs_supplier_confirmation`. Obtain the four products' approved original photos (ideally a front view plus detail/gallery views), then update the records independently. Until then, do not reuse another model's imagery as a guessed replacement.
+
 ## Priority A — review first
 
 | Shared asset path | Product records referencing it | Why it needs review |
