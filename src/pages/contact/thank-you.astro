@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/BaseLayout.astro";
+---
+<Base title="Thank You | Ele-Amuse" description="Your enquiry has been received by Ele-Amuse. Our team will review your requirements and follow up." noindex={true}>
+  <section class="pagehero">
+    <div class="wrap">
+      <span class="eyebrow">ENQUIRY SUBMITTED</span>
+      <h1>Thank You for Getting in Touch.</h1>
+      <p>Your enquiry has been submitted. Our team will review the information and follow up using the contact details you provided.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap thankyou-content">
+      <div>
+        <h2>What happens next?</h2>
+        <ol>
+          <li>We review your product interests and project requirements.</li>
+          <li>We may contact you to clarify the destination, quantity or configuration.</li>
+          <li>We follow up with relevant product and quotation information.</li>
+        </ol>
+        <p>Product availability, specifications, shipping and commercial terms are confirmed for each enquiry.</p>
+        <div class="thankyou-actions">
+          <a class="btn dark" href="/products/">Continue browsing products ↗</a>
+          <a class="link" href="/">Back to homepage</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+  (function () {
+    if (typeof window.gtag !== "function") return;
+    try {
+      if (sessionStorage.getItem("eleamuse_lead_conversion_sent") === "1") return;
+      sessionStorage.setItem("eleamuse_lead_conversion_sent", "1");
+    } catch (error) {}
+    window.gtag("event", "generate_lead", {
+      currency: "USD",
+      value: 0,
+      lead_source: "website_contact_form",
+      page_path: window.location.pathname
+    });
+    window.gtag("event", "contact_form_success", {
+      form_id: "contact_inquiry",
+      page_path: window.location.pathname
+    });
+  })();
+</script>
+<style>
+.thankyou-content{max-width:760px}
+.thankyou-content h2{font:800 30px Manrope;color:#14243c}
+.thankyou-content ol{padding-left:22px;color:#53677a;line-height:1.9}
+.thankyou-content p{color:#68778d;line-height:1.8}
+.thankyou-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:26px}
+</style>

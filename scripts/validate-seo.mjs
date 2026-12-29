@@ -296,13 +296,15 @@ if (checkedCategories !== activeCategories.length) errors.push("Not all active p
 
 const baseLayoutSource = fs.readFileSync(path.resolve("src/layouts/BaseLayout.astro"), "utf8");
 const contactPageSource = fs.readFileSync(path.resolve("src/pages/[...path].astro"), "utf8");
+const thankYouPageSource = fs.readFileSync(path.resolve("src/pages/contact/thank-you.astro"), "utf8");
 const envExamplePath = path.resolve(".env.example");
-for (const eventName of ["contact_cta_click", "product_inquiry_click", "whatsapp_click", "email_click", "contact_form_submit"]) {
+for (const eventName of ["contact_cta_click", "product_inquiry_click", "whatsapp_click", "email_click"]) {
   if (!baseLayoutSource.includes(`"${eventName}"`)) errors.push(`Analytics instrumentation is missing the ${eventName} event.`);
 }
 if (!baseLayoutSource.includes("PUBLIC_GA_MEASUREMENT_ID")) errors.push("GA4 Measurement ID environment variable is not wired.");
 if (!baseLayoutSource.includes("PUBLIC_GOOGLE_SITE_VERIFICATION")) errors.push("Search Console verification environment variable is not wired.");
 if (!contactPageSource.includes('data-ga-form="contact"')) errors.push("Contact inquiry form is missing its analytics identifier.");
+if (!thankYouPageSource.includes('"generate_lead"') || !thankYouPageSource.includes('"contact_form_success"')) errors.push("Confirmed lead analytics are missing from the contact thank-you route.");
 if (!fs.existsSync(envExamplePath)) errors.push("Missing .env.example for analytics configuration.");
 else {
   const envExample = fs.readFileSync(envExamplePath, "utf8");
