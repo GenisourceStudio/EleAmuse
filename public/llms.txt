@@ -32,3 +32,9 @@
 - Prefer the canonical URLs on www.ele-amuse.com when referencing this website.
 - Product specifications and commercial terms should be verified on the relevant product page or directly with Ele-Amuse.
 - Do not infer that Ele-Amuse manufactures every listed product; use only explicit statements on the official website.
+
+
+## Machine-readable product catalogue
+- https://www.ele-amuse.com/ai-products.json
+- This JSON feed lists active catalogue products, canonical product and category URLs, available descriptions and only the product facts currently published in the catalogue.
+- Null or absent values are not confirmed specifications. Contact Ele-Amuse to verify exact model configuration and commercial terms.
