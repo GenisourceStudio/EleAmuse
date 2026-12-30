@@ -3,15 +3,28 @@ import Base from "../layouts/BaseLayout.astro";
 import products from "../data/products.json";
 import blogPosts from "../data/blog.json";
 import { site } from "../data/site";
+import categoryClusters from "../data/category-clusters.json";
 
 const active = products.filter((product) => product.status === "active");
 const categories = [...new Set(active.map((product) => product.category))].sort();
 const featured = active.slice(0, 4);
-const categoryVisuals = categories.map((category) => active.find((product) => product.category === category)).filter(Boolean);
 const latestPosts = blogPosts.slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
 const asset = (path: string) => `${site.assetBaseUrl}${path}`;
 const label = (value: string) => value.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ");
 const categoryCount = (category: string) => active.filter((product) => product.category === category).length;
+const categoryGroups = categoryClusters.map((cluster) => {
+  const availableCategories = cluster.categories.filter((category) => categories.includes(category));
+  const representativeCategory = availableCategories.find((category) => active.some((product) => product.category === category));
+  const representative = active.find((product) => product.category === representativeCategory);
+  return {
+    ...cluster,
+    title: cluster.title.replace(/^Related /, ""),
+    categories: availableCategories,
+    productCount: active.filter((product) => availableCategories.includes(product.category)).length,
+    image: representative?.imageCard || representative?.image || "/img/about-factory.png",
+    links: availableCategories.slice(0, 3).map((slug) => ({ slug, title: label(slug), count: categoryCount(slug) })),
+  };
+});
 
 const capabilities = [
   { number: "01", title: "Equipment Discovery", description: "Explore a broad catalogue of arcade and amusement equipment for different venue concepts, audiences and operating models." },
@@ -90,14 +103,27 @@ const applications = [
         <div><span class="home-eyebrow">BROWSE THE RANGE</span><h2>Explore Equipment<br /><em>by Category.</em></h2></div>
         <div class="home-heading-aside"><p>Start with the type of attraction or machine that fits your venue and business model.</p><a class="home-text-link" href="/categories/">All categories <span>↗</span></a></div>
       </div>
-      <div class="home-category-grid">
-        {categories.slice(0, 8).map((category, index) => (
-          <a class="home-category-tile" href={`/categories/${category}/`}>
-            <span class="home-category-photo"><img src={asset(categoryVisuals[index]?.imageCard || categoryVisuals[index]?.image || "/img/about-factory.png")} alt={`${label(category)} amusement equipment`} loading="lazy" /></span>
-            <span class="home-category-number">{String(index + 1).padStart(2, "0")}</span>
-            <strong>{label(category)}</strong>
-            <span class="home-category-meta">{categoryCount(category)} products <b aria-hidden="true">↗</b></span>
-          </a>
+      <div class="home-category-groups">
+        {categoryGroups.map((group, index) => (
+          <article class="home-category-group">
+            <a class="home-category-group-image" href="/categories/">
+              <img src={asset(group.image)} alt={`${group.title} amusement equipment`} loading="lazy" />
+              <span>{String(index + 1).padStart(2, "0")}</span>
+            </a>
+            <div class="home-category-group-body">
+              <div class="home-category-group-heading">
+                <h3>{group.title}</h3>
+                <span>{group.productCount} products</span>
+              </div>
+              <p>{group.description}</p>
+              <div class="home-category-group-links">
+                {group.links.map((category) => (
+                  <a href={`/categories/${category.slug}/`}>{category.title}<span>{category.count}</span></a>
+                ))}
+              </div>
+              <a class="home-category-group-more" href="/categories/">Explore this equipment group <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         ))}
       </div>
     </div>

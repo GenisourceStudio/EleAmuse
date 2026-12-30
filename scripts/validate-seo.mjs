@@ -5,6 +5,7 @@ const dist = path.resolve("dist");
 const errors = [];
 const warnings = [];
 let checkedPages = 0;
+const categoryClusters = JSON.parse(fs.readFileSync(path.resolve("src/data/category-clusters.json"), "utf8"));
 
 function walk(directory) {
   if (!fs.existsSync(directory)) return [];
@@ -64,6 +65,13 @@ else {
     const image = card[1].match(/<img\b[^>]*>/i)?.[0] || "";
     const alt = image.match(/\balt="([^"]*)"/i)?.[1]?.trim() || "";
     if (!image || !alt) errors.push(`Homepage: article insight image ${index + 1} is missing descriptive alt text.`);
+  }
+  const categoryGroupCount = (homepageHtml.match(/class="home-category-group"/g) || []).length;
+  if (categoryGroupCount !== categoryClusters.length) errors.push(`Homepage: expected ${categoryClusters.length} category discovery groups, found ${categoryGroupCount}.`);
+  const homepageCategoryLinks = homepageHtml.split('href="/categories/').slice(1).map((part) => part.split('"')[0].split("/")[0]).filter(Boolean);
+  const expectedHomepageCategories = new Set(categoryClusters.flatMap((cluster) => cluster.categories));
+  for (const slug of homepageCategoryLinks) {
+    if (!expectedHomepageCategories.has(slug)) errors.push(`Homepage: category discovery links to unknown category ${slug}.`);
   }
 }
 
@@ -268,7 +276,6 @@ for (const guide of guidePages) {
 }
 
 // Validate category cluster assignments and generated related-category navigation.
-const categoryClusters = JSON.parse(fs.readFileSync(path.resolve("src/data/category-clusters.json"), "utf8"));
 const clusterAssignments = categoryClusters.flatMap((cluster) => cluster.categories);
 const clusterAssignmentCounts = new Map();
 for (const slug of clusterAssignments) clusterAssignmentCounts.set(slug, (clusterAssignmentCounts.get(slug) || 0) + 1);
