@@ -322,6 +322,22 @@ for (const category of activeCategories) {
   if (!clusterNav || relatedCategoryLinks.length < 1) errors.push(`${relative}: missing related category cluster navigation`);
   if (clusterNav?.[1].includes(`href="/categories/${category}/"`)) errors.push(`${relative}: category cluster navigation links to its own category`);
 }
+const categoryDirectoryPath = path.join(dist, "categories", "index.html");
+if (!fs.existsSync(categoryDirectoryPath)) {
+  errors.push("Missing generated category directory page.");
+} else {
+  const directoryHtml = fs.readFileSync(categoryDirectoryPath, "utf8");
+  const directoryCards = [...directoryHtml.matchAll(/data-category-card[^>]*href="\\/categories\\/([^"]+)\\/"/g)].map((match) => match[1]);
+  const directoryGroups = [...directoryHtml.matchAll(/data-category-group/g)].length;
+  if (directoryCards.length !== activeCategories.length) errors.push(`Category directory must render all ${activeCategories.length} active categories; found ${directoryCards.length}.`);
+  if (new Set(directoryCards).size !== activeCategories.length) errors.push("Category directory contains duplicate or missing category entries.");
+  if (directoryGroups !== categoryClusters.length) errors.push(`Category directory must render ${categoryClusters.length} themed groups; found ${directoryGroups}.`);
+  if (!contactPageSource.includes('categoryGroups.forEach(function(group){group.hidden=!group.querySelector("[data-category-card]:not([hidden])");})')) {
+    // The directory search must collapse empty groups after filtering.
+    const routeSource = fs.readFileSync(path.resolve("src/pages/[...path].astro"), "utf8");
+    if (!routeSource.includes('categoryGroups.forEach(function(group){group.hidden=!group.querySelector("[data-category-card]:not([hidden])");})')) errors.push("Category directory search must hide empty themed groups.");
+  }
+}
 console.log(`Category SEO validation: ${checkedCategories}/${activeCategories.length} category pages checked.`);
 if (checkedCategories !== activeCategories.length) errors.push("Not all active product categories have generated SEO landing pages.");
 
