@@ -65,8 +65,8 @@ else {
     const alt = image.match(/\balt="([^"]*)"/i)?.[1]?.trim() || "";
     if (!image || !alt) errors.push(`Homepage: article insight image ${index + 1} is missing descriptive alt text.`);
   }
-  const categoryGroupCards = [...homepageHtml.matchAll(/<article class="home-category-group">([\\s\\S]*?)<\\/article>/g)];
-  if (categoryGroupCards.length !== categoryClusters.length) errors.push(`Homepage: expected ${categoryClusters.length} category discovery groups, found ${categoryGroupCards.length}.`);
+  const categoryGroupCount = (homepageHtml.match(/class="home-category-group"/g) || []).length;
+  if (categoryGroupCount !== categoryClusters.length) errors.push(`Homepage: expected ${categoryClusters.length} category discovery groups, found ${categoryGroupCount}.`);
   const homepageCategoryLinks = [...homepageHtml.matchAll(/href="\\/categories\\/([^"]+)\\/"/g)].map((match) => match[1]);
   const expectedHomepageCategories = new Set(categoryClusters.flatMap((cluster) => cluster.categories));
   for (const slug of homepageCategoryLinks) {
