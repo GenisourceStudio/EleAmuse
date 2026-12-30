@@ -68,7 +68,7 @@ else {
   }
   const categoryGroupCount = (homepageHtml.match(/class="home-category-group"/g) || []).length;
   if (categoryGroupCount !== categoryClusters.length) errors.push(`Homepage: expected ${categoryClusters.length} category discovery groups, found ${categoryGroupCount}.`);
-  const homepageCategoryLinks = homepageHtml.split('href="/categories/').slice(1).map((part) => part.split('"')[0].replace(/\\/$/, "")).filter(Boolean);
+  const homepageCategoryLinks = homepageHtml.split('href="/categories/').slice(1).map((part) => part.split('"')[0].split("/")[0]).filter(Boolean);
   const expectedHomepageCategories = new Set(categoryClusters.flatMap((cluster) => cluster.categories));
   for (const slug of homepageCategoryLinks) {
     if (!expectedHomepageCategories.has(slug)) errors.push(`Homepage: category discovery links to unknown category ${slug}.`);
