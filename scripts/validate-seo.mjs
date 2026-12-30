@@ -65,6 +65,17 @@ else {
     const alt = image.match(/\balt="([^"]*)"/i)?.[1]?.trim() || "";
     if (!image || !alt) errors.push(`Homepage: article insight image ${index + 1} is missing descriptive alt text.`);
   }
+  const categoryGroupCards = [...homepageHtml.matchAll(/<article class="home-category-group">([\\s\\S]*?)<\\/article>/g)];
+  if (categoryGroupCards.length !== categoryClusters.length) errors.push(`Homepage: expected ${categoryClusters.length} category discovery groups, found ${categoryGroupCards.length}.`);
+  const homepageCategoryLinks = [...homepageHtml.matchAll(/href="\\/categories\\/([^"]+)\\/"/g)].map((match) => match[1]);
+  const expectedHomepageCategories = new Set(categoryClusters.flatMap((cluster) => cluster.categories));
+  for (const slug of homepageCategoryLinks) {
+    if (!expectedHomepageCategories.has(slug)) errors.push(`Homepage: category discovery links to unknown category ${slug}.`);
+  }
+  for (const [index, group] of categoryGroupCards.entries()) {
+    if (!group[1].includes('class="home-category-group-image"')) errors.push(`Homepage: category group ${index + 1} is missing its image link.`);
+    if (!group[1].includes('class="home-category-group-more"')) errors.push(`Homepage: category group ${index + 1} is missing its directory link.`);
+  }
 }
 
 const productData = JSON.parse(fs.readFileSync(path.resolve("src/data/products.json"), "utf8"));
