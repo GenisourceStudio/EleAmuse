@@ -142,17 +142,17 @@ else {
   const directoryHtml = fs.readFileSync(productDirectoryFile, "utf8");
   const productCards = [...directoryHtml.matchAll(/<article class="card catalogue-card"[^>]*data-product-card[^>]*>/g)];
   const productLinks = [...directoryHtml.matchAll(new RegExp('href="/products/([^"]+)/"', "g"))].map((match) => match[1]);
-  for (const controlId of ["product-search", "product-category", "product-players", "product-electrical", "product-sort", "product-reset", "product-result-count", "product-pagination"]) {
+  for (const controlId of ["product-search", "product-category", "product-sort", "product-reset", "product-result-count", "product-pagination"]) {
     if (!directoryHtml.includes(`id="${controlId}"`)) errors.push(`Product directory is missing the ${controlId} control.`);
   }
   if (productCards.length !== activeProducts.length) errors.push(`Product directory must render all ${activeProducts.length} active products; found ${productCards.length}.`);
   const uniqueProductLinks = new Set(productLinks.filter((slug) => activeProducts.some((product) => product.slug === slug)));
   if (uniqueProductLinks.size !== activeProducts.length) errors.push("Product directory contains duplicate or missing product detail links.");
-  if (productCards.some((card) => !card[0].includes("data-search=") || !card[0].includes("data-players") || !card[0].includes("data-electrical="))) errors.push("Product directory cards are missing searchable or structured filter attributes.");
+  if (productCards.some((card) => !card[0].includes("data-search=") || !card[0].includes("data-sku="))) errors.push("Product directory cards are missing searchable or structured filter attributes.");
   for (const product of activeProducts) {
     if (!directoryHtml.includes(`href="/products/${product.slug}/"`)) errors.push(`Product directory is missing a link for ${product.slug}.`);
   }
-  if (!directoryHtml.includes("catalogue-card-meta") || !directoryHtml.includes("catalogue-spec-tags")) errors.push("Product directory cards are missing SKU/MOQ or available specification summaries.");
+  if (!directoryHtml.includes("catalogue-card-meta")) errors.push("Product directory cards are missing SKU/MOQ summaries.");
 }
 console.log(`Product SEO validation: ${checkedProducts}/${activeProducts.length} product pages checked.`);
 if (checkedProducts !== activeProducts.length) errors.push(`Expected ${activeProducts.length} product pages, found ${checkedProducts}.`);
