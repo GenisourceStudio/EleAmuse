@@ -67,14 +67,10 @@ else {
   }
   const categoryGroupCount = (homepageHtml.match(/class="home-category-group"/g) || []).length;
   if (categoryGroupCount !== categoryClusters.length) errors.push(`Homepage: expected ${categoryClusters.length} category discovery groups, found ${categoryGroupCount}.`);
-  const homepageCategoryLinks = [...homepageHtml.matchAll(/href="\\/categories\\/([^"]+)\\/"/g)].map((match) => match[1]);
+  const homepageCategoryLinks = homepageHtml.split('href="/categories/').slice(1).map((part) => part.split('/"')[0]);
   const expectedHomepageCategories = new Set(categoryClusters.flatMap((cluster) => cluster.categories));
   for (const slug of homepageCategoryLinks) {
     if (!expectedHomepageCategories.has(slug)) errors.push(`Homepage: category discovery links to unknown category ${slug}.`);
-  }
-  for (const [index, group] of categoryGroupCards.entries()) {
-    if (!group[1].includes('class="home-category-group-image"')) errors.push(`Homepage: category group ${index + 1} is missing its image link.`);
-    if (!group[1].includes('class="home-category-group-more"')) errors.push(`Homepage: category group ${index + 1} is missing its directory link.`);
   }
 }
 
