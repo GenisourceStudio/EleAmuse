@@ -317,8 +317,8 @@ for (const category of activeCategories) {
   if (!html.includes('href="/contact/') || !html.includes('href="/products/')) {
     errors.push(`${relative}: missing contact or catalogue internal link`);
   }
-  const clusterNav = html.match(/<nav class="category-cluster-nav"[^>]*>([\\s\\S]*?)<\\/nav>/i);
-  const relatedCategoryLinks = clusterNav?.[1].match(/href="\\/categories\\/[^"]+\\/"/g) || [];
+  const clusterNav = html.match(/<nav class="category-cluster-nav"[^>]*>([\s\S]*?)<\/nav>/i);
+  const relatedCategoryLinks = clusterNav?.[1].match(/href="\/categories\/[^"]+\/"/g) || [];
   if (!clusterNav || relatedCategoryLinks.length < 1) errors.push(`${relative}: missing related category cluster navigation`);
   if (clusterNav?.[1].includes(`href="/categories/${category}/"`)) errors.push(`${relative}: category cluster navigation links to its own category`);
 }
