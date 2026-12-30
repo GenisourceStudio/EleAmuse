@@ -144,7 +144,7 @@ const applications = [
         <div class="home-heading-aside"><p>Explore practical guides on equipment selection, importing, venue planning and product considerations.</p><a class="home-text-link" href="/blog/">Visit the blog <span>↗</span></a></div>
       </div>
       <div class="home-insight-grid">
-        {latestPosts.map((post) => <article class="home-insight-card"><a class="home-insight-image" href={`/blog/${post.slug}/`}><img src={asset(post.cover)} alt="" loading="lazy" /></a><div class="home-insight-body"><span>{label(post.category)} · {post.publishedAt}</span><h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3><p>{post.description}</p><a class="home-product-link" href={`/blog/${post.slug}/`}>Read article <span aria-hidden="true">→</span></a></div></article>)}
+        {latestPosts.map((post) => <article class="home-insight-card"><a class="home-insight-image" href={`/blog/${post.slug}/`}><img src={asset(post.cover)} alt={post.title} loading="lazy" /></a><div class="home-insight-body"><span>{label(post.category)} · {post.publishedAt}</span><h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3><p>{post.description}</p><a class="home-product-link" href={`/blog/${post.slug}/`}>Read article <span aria-hidden="true">→</span></a></div></article>)}
       </div>
     </div>
   </section>
