@@ -3,6 +3,7 @@ import Base from "../layouts/BaseLayout.astro";
 import products from "../data/products.json";
 import { site } from "../data/site";
 import { categorySeo } from "../data/category-seo";
+import categoryClusters from "../data/category-clusters.json";
 import { buildProductSeo, buildProductSchema } from "../data/product-seo";
 
 const active = products.filter((product) => product.status === "active");
@@ -29,6 +30,10 @@ const { kind, product, category } = Astro.props;
 const listing = kind === "category" ? active.filter((item) => item.category === category) : active;
 const pageTitle = kind === "category" ? label(category) : kind === "product" ? product.name : kind === "products" ? "Arcade & Amusement Machines" : "Product Categories";
 const categoryContent = kind === "category" ? categorySeo[category] : undefined;
+const categoryCluster = kind === "category" ? categoryClusters.find((cluster) => cluster.categories.includes(category)) : undefined;
+const relatedClusterCategories = categoryCluster
+  ? categoryCluster.categories.filter((slug) => slug !== category && cats.includes(slug)).slice(0, 6)
+  : [];
 const productSeo = kind === "product" ? buildProductSeo(product, label(product.category)) : undefined;
 const relatedProducts = kind === "product" ? active.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0, 4) : [];
 const categoryKeyword = categoryContent?.keyword || pageTitle.toLowerCase();
@@ -100,6 +105,7 @@ const socialImage = kind === "about"
       <div class="category-products-heading"><div><span class="eyebrow">AVAILABLE MODELS</span><h2>{kind === "category" ? `${listing.length} ${pageTitle} models` : "Explore our products"}</h2></div><p>Request specifications, wholesale pricing and shipping information for the models that fit your project.</p></div>
       <div class="catalogue-toolbar product-toolbar"><label class="catalogue-search">Search equipment<input type="search" id="product-search" placeholder="Search by product name or keyword..." autocomplete="off"/></label>{kind === "products" && <label class="catalogue-filter">Category<select id="product-category"><option value="">All categories</option>{cats.map(categoryName=><option value={categoryName}>{label(categoryName)}</option>)}</select></label>}<label class="catalogue-sort">Sort by<select id="product-sort"><option value="featured">Featured order</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option></select></label><span class="catalogue-result-count" id="product-result-count">{listing.length} products</span></div><div class="grid catalogue-grid" id="product-directory">{listing.map((productItem,index)=><article class="card catalogue-card" data-product-card data-name={productItem.name.toLowerCase()} data-category={productItem.category} data-order={index}><a class="photo" href={`/products/${productItem.slug}/`}><img src={asset(productItem.imageCard||productItem.image)} alt={productItem.name} loading="lazy"/></a><div class="cardbody"><span class="tag">{label(productItem.category)}</span><h3><a href={`/products/${productItem.slug}/`}>{productItem.name}</a></h3><p>{productItem.shortDesc}</p><a class="link" href={`/products/${productItem.slug}/`}>View product <span aria-hidden="true">↗</span></a></div></article>)}</div><p class="catalogue-empty" id="product-empty" hidden>No products match your search. Try a different keyword or category.</p><nav class="catalogue-pagination" id="product-pagination" aria-label="Product pages"></nav>
       {kind === "category" && categoryContent && <section class="category-buying"><span class="eyebrow">BUYING GUIDE</span><h2>Choosing the right {categoryKeyword}</h2><p>Start with the role this attraction will play in your venue: the audience you want to serve, the available floor area and the expected daily usage. Then compare models using the following checklist:</p><ul><li><strong>Venue fit:</strong> Confirm dimensions, access routes, installation conditions and the space needed for safe operation.</li><li><strong>Guest experience:</strong> Match player capacity, age suitability, game format and session length to your customer profile.</li><li><strong>Operating requirements:</strong> Check power, payment, consumables, cleaning and routine maintenance before ordering.</li><li><strong>After-sales support:</strong> Ask about spare parts, troubleshooting information, warranty terms and technical assistance.</li></ul><p>Ele-Amuse can help you review product specifications and prepare an equipment shortlist for your project. Share your target quantity and destination country to receive a relevant quotation.</p><div class="category-cta"><a class="btn dark" href={`/contact/?category=${encodeURIComponent(pageTitle)}`}>Request a Wholesale Quote ↗</a><a class="link" href="/products/">View all arcade machines ↗</a></div></section>}
+      {kind === "category" && categoryCluster && relatedClusterCategories.length > 0 && <nav class="category-cluster-nav" aria-label="Related equipment categories"><div class="category-cluster-heading"><span class="eyebrow">EXPLORE RELATED EQUIPMENT</span><h2>{categoryCluster.title}</h2><p>{categoryCluster.description}</p></div><div class="category-cluster-links">{relatedClusterCategories.map((relatedCategory) => <a class="category-cluster-link" href={`/categories/${relatedCategory}/`}><span>{label(relatedCategory)}</span><small>{active.filter((item) => item.category === relatedCategory).length} models <span aria-hidden="true">↗</span></small></a>)}</div></nav>}
     </div>}</div></section>
   </div>}
 </Base>
@@ -193,7 +199,7 @@ const socialImage = kind === "about"
 .whatsapp-product{background:#e8f7ee;color:#116b3a}
 .whatsapp-product:hover{background:#d3f0df}
 @media(max-width:600px){.product-inquiry-actions{display:grid}.product-inquiry-actions .btn{text-align:center}}
-</style>
+\n.category-cluster-nav{margin:34px 0 8px;padding:28px;border:1px solid #dce5eb;border-radius:14px;background:#f7fafc;color:#233747}\n.category-cluster-heading{max-width:720px;margin-bottom:18px}\n.category-cluster-heading h2{margin:7px 0 8px;color:#102b3f;font-size:clamp(22px,3vw,30px)}\n.category-cluster-heading p{margin:0;line-height:1.65;color:#526574}\n.category-cluster-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}\n.category-cluster-link{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:76px;padding:14px 15px;border:1px solid #dce5eb;border-radius:8px;background:#fff;color:#18384b;text-decoration:none;transition:border-color .2s,transform .2s}\n.category-cluster-link:hover{border-color:#5a9da6;transform:translateY(-2px)}\n.category-cluster-link span{font-weight:650;line-height:1.35}\n.category-cluster-link small{color:#718097;font-size:11px}\n@media(max-width:760px){.category-cluster-nav{padding:20px}.category-cluster-links{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:420px){.category-cluster-links{grid-template-columns:1fr}}\n</style>
 
 <script>
   const mainImage=document.querySelector<HTMLImageElement>("[data-gallery-main]");

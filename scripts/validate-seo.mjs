@@ -267,6 +267,20 @@ for (const guide of guidePages) {
   if (guide.schemaType === "CollectionPage" && mainSchema?.mainEntity?.itemListElement?.length !== 6) errors.push("Buyer resources index does not list all six resources.");
 }
 
+// Validate category cluster assignments and generated related-category navigation.
+const categoryClusters = JSON.parse(fs.readFileSync(path.resolve("src/data/category-clusters.json"), "utf8"));
+const clusterAssignments = categoryClusters.flatMap((cluster) => cluster.categories);
+const clusterAssignmentCounts = new Map();
+for (const slug of clusterAssignments) clusterAssignmentCounts.set(slug, (clusterAssignmentCounts.get(slug) || 0) + 1);
+const knownCategorySet = new Set([...new Set(activeProducts.map((product) => product.category))]);
+for (const category of knownCategorySet) {
+  if (clusterAssignmentCounts.get(category) !== 1) errors.push(`Category cluster mapping for ${category} must appear exactly once.`);
+}
+for (const slug of clusterAssignmentCounts.keys()) {
+  if (!knownCategorySet.has(slug)) errors.push(`Category cluster mapping contains unknown category ${slug}.`);
+}
+if (clusterAssignments.length !== knownCategorySet.size) errors.push("Category cluster mapping does not cover every active category exactly once.");
+
 // Validate every active product category has dedicated buyer-intent SEO content.
 const categorySeoSource = fs.readFileSync(path.resolve("src/data/category-seo.ts"), "utf8");
 const categorySeoKeys = new Set([...categorySeoSource.matchAll(/^\s*"([^"]+)":\s*\{/gm)].map((match) => match[1]));
@@ -303,6 +317,10 @@ for (const category of activeCategories) {
   if (!html.includes('href="/contact/') || !html.includes('href="/products/')) {
     errors.push(`${relative}: missing contact or catalogue internal link`);
   }
+  const clusterNav = html.match(/<nav class="category-cluster-nav"[^>]*>([\s\S]*?)<\/nav>/i);
+  const relatedCategoryLinks = clusterNav?.[1].match(/href="\/categories\/[^"]+\/"/g) || [];
+  if (!clusterNav || relatedCategoryLinks.length < 1) errors.push(`${relative}: missing related category cluster navigation`);
+  if (clusterNav?.[1].includes(`href="/categories/${category}/"`)) errors.push(`${relative}: category cluster navigation links to its own category`);
 }
 console.log(`Category SEO validation: ${checkedCategories}/${activeCategories.length} category pages checked.`);
 if (checkedCategories !== activeCategories.length) errors.push("Not all active product categories have generated SEO landing pages.");
