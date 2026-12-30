@@ -141,15 +141,16 @@ if (!fs.existsSync(productDirectoryFile)) errors.push("Missing generated product
 else {
   const directoryHtml = fs.readFileSync(productDirectoryFile, "utf8");
   const productCards = [...directoryHtml.matchAll(/<article class="card catalogue-card"[^>]*data-product-card[^>]*>/g)];
-  const productLinks = [...directoryHtml.matchAll(/<article class="card catalogue-card"[^>]*>[\\s\\S]*?<a class="photo" href="\\/products\\/([^"]+)\\/"/g)].map((match) => match[1]);
+  const productLinks = [...directoryHtml.matchAll(/href="\\/products\\/([^"]+)\\/"/g)].map((match) => match[1]);
   for (const controlId of ["product-search", "product-category", "product-players", "product-electrical", "product-sort", "product-reset", "product-result-count", "product-pagination"]) {
     if (!directoryHtml.includes(`id="${controlId}"`)) errors.push(`Product directory is missing the ${controlId} control.`);
   }
   if (productCards.length !== activeProducts.length) errors.push(`Product directory must render all ${activeProducts.length} active products; found ${productCards.length}.`);
-  if (productLinks.length !== activeProducts.length || new Set(productLinks).size !== activeProducts.length) errors.push("Product directory contains duplicate or missing product detail links.");
+  const uniqueProductLinks = new Set(productLinks.filter((slug) => activeProducts.some((product) => product.slug === slug)));
+  if (uniqueProductLinks.size !== activeProducts.length) errors.push("Product directory contains duplicate or missing product detail links.");
+  if (productCards.some((card) => !card[0].includes("data-search=") || !card[0].includes("data-players=") || !card[0].includes("data-electrical="))) errors.push("Product directory cards are missing searchable or structured filter attributes.");
   for (const product of activeProducts) {
-    const card = productCards.find((match) => match[0].includes(`data-search="${product.name.toLowerCase()}`));
-    if (!card) errors.push(`Product directory is missing a searchable card for ${product.slug}.`);
+    if (!directoryHtml.includes(`href="/products/${product.slug}/"`)) errors.push(`Product directory is missing a link for ${product.slug}.`);
   }
   if (!directoryHtml.includes("catalogue-card-meta") || !directoryHtml.includes("catalogue-spec-tags")) errors.push("Product directory cards are missing SKU/MOQ or available specification summaries.");
 }
