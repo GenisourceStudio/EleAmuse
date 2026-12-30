@@ -320,6 +320,9 @@ if (!contactPageSource.includes('data-ga-form="contact"')) errors.push("Contact 
 for (const token of ["new URLSearchParams(window.location.search)", 'name="product"', 'name="sku"', 'name="category"', "data-contact-whatsapp", 'form[data-ga-form="contact"] [name="message"]']) {
   if (!contactPageSource.includes(token)) errors.push(`Contact enquiry runtime prefill is missing ${token}.`);
 }
+for (const token of ['else if (category)', 'Estimated quantity: [please advise]', 'Please recommend suitable models', 'if (whatsapp && (product || category))']) {
+  if (!contactPageSource.includes(token)) errors.push(`Category enquiry runtime prefill is missing ${token}.`);
+}
 if (!thankYouPageSource.includes('"generate_lead"') || !thankYouPageSource.includes('"contact_form_success"')) errors.push("Confirmed lead analytics are missing from the contact thank-you route.");
 if (baseLayoutSource.includes('"generate_lead"') || baseLayoutSource.includes('"contact_form_success"')) errors.push("Confirmed lead analytics must only fire from the dedicated thank-you route to prevent duplicate conversions.");
 if (!thankYouPageSource.includes('eleamuse_lead_conversion_sent')) errors.push("Confirmed lead analytics are missing session-level duplicate suppression.");
