@@ -1,0 +1,95 @@
+[
+  {
+    "id": "prize-redemption",
+    "title": "Related Prize & Redemption Equipment",
+    "description": "Explore prize cranes, redemption games and capsule attractions for arcades, malls and family entertainment venues.",
+    "categories": [
+      "claw-machine",
+      "human-claw-machine",
+      "coin-pusher-arcade-machine",
+      "redemption-arcade-game-machine",
+      "redemption-game",
+      "other-prize-vending-machine",
+      "cut-your-prize-machine",
+      "gachapon-machine",
+      "carnival-games"
+    ]
+  },
+  {
+    "id": "vending-food",
+    "title": "Related Vending Equipment",
+    "description": "Compare self-service vending formats for food, beverages and retail locations.",
+    "categories": [
+      "coffee-vending-machine",
+      "ice-cream-vending-machine",
+      "popcorn-vending-machine",
+      "cotton-candy-vending-machine",
+      "candy-vending-machine",
+      "other-vending-machine"
+    ]
+  },
+  {
+    "id": "sports-skill",
+    "title": "Related Sports & Skill Games",
+    "description": "Discover competitive arcade formats for sports, target play and skill-based entertainment.",
+    "categories": [
+      "basketball-arcade-machine",
+      "air-hockey-table",
+      "bowling-arcade-game-machine",
+      "ball-throwing-arcade-game",
+      "ball-shooting-arcade",
+      "electronic-dart-machine",
+      "foosball-table",
+      "boxing-punch-machine",
+      "hammer-game-arcade",
+      "shooting-arcade-game-machine",
+      "water-shooting-arcade-game",
+      "whac-a-mole-arcade-game",
+      "sport-arcade"
+    ]
+  },
+  {
+    "id": "racing-rides",
+    "title": "Related Racing & Ride-On Attractions",
+    "description": "Compare arcade racing cabinets, driving simulators and physical ride-on attractions by venue and operating format.",
+    "categories": [
+      "racing-arcade-game-machine",
+      "motorcycle-arcade-game-machine",
+      "racing-simulator",
+      "kids-racing-arcade-machine",
+      "kids-motorcycle-arcade-machine",
+      "go-kart",
+      "electric-car",
+      "amusement-park-electric-car",
+      "360-rolling-car",
+      "kiddie-ride",
+      "ride-on-robot",
+      "robot-ride"
+    ]
+  },
+  {
+    "id": "music-social",
+    "title": "Related Music & Social Entertainment",
+    "description": "Explore music, rhythm and social-play equipment for arcades and family entertainment spaces.",
+    "categories": [
+      "dance-arcade-machine",
+      "kids-dance-arcade-machine",
+      "arcade-drum-game",
+      "mini-karaoke-booth",
+      "photo-booth",
+      "classic-arcade-game-machine"
+    ]
+  },
+  {
+    "id": "immersive-simulators",
+    "title": "Related Simulators & Immersive Attractions",
+    "description": "Compare VR, simulator and interactive projection formats for dedicated entertainment zones.",
+    "categories": [
+      "9d-virtual-reality-simulator",
+      "flight-simulator-arcade",
+      "golf-simulator",
+      "interactive-floor-projector-game",
+      "bicycle-arcade-game-machine"
+    ]
+  }
+]
