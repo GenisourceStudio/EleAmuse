@@ -54,6 +54,19 @@ for (const file of htmlFiles) {
   if (/<img\b(?![^>]*\balt=)[^>]*>/i.test(html)) warnings.push(`${relative}: image without alt attribute`);
 }
 
+const homepageFile = path.join(dist, "index.html");
+if (!fs.existsSync(homepageFile)) errors.push("Missing homepage index.html for image-alt validation.");
+else {
+  const homepageHtml = fs.readFileSync(homepageFile, "utf8");
+  const insightCards = [...homepageHtml.matchAll(/<a\\b(?=[^>]*class="[^"]*home-insight-image[^"]*")[^>]*>([\\s\\S]*?)<\\/a>/g)];
+  if (insightCards.length !== 3) errors.push(`Homepage: expected 3 article insight image links, found ${insightCards.length}.`);
+  for (const [index, card] of insightCards.entries()) {
+    const image = card[1].match(/<img\\b[^>]*>/i)?.[0] || "";
+    const alt = image.match(/\\balt="([^"]*)"/i)?.[1]?.trim() || "";
+    if (!image || !alt) errors.push(`Homepage: article insight image ${index + 1} is missing descriptive alt text.`);
+  }
+}
+
 const productData = JSON.parse(fs.readFileSync(path.resolve("src/data/products.json"), "utf8"));
 const activeProducts = productData.filter((product) => product.status === "active");
 const productTitles = new Set();
