@@ -116,18 +116,30 @@ const socialImage = kind === "about"
     if (productField && product) productField.value = product;
     if (skuField && sku) skuField.value = sku;
     if (categoryField && category) categoryField.value = category;
-    if (messageField && product && !messageField.value) {
-      messageField.value = [
-        "I am interested in " + product + (sku ? " (SKU: " + sku + ")" : "") + ". Please share the quotation, available configuration, production lead time and shipping options.",
-        "",
-        "Quantity: [please advise]",
-        "Destination country: [please advise]",
-        "Project / venue: [please describe]"
-      ].join("\n");
+    if (messageField && !messageField.value) {
+      if (product) {
+        messageField.value = [
+          "I am interested in " + product + (sku ? " (SKU: " + sku + ")" : "") + ". Please share the quotation, available configuration, production lead time and shipping options.",
+          "",
+          "Quantity: [please advise]",
+          "Destination country: [please advise]",
+          "Project / venue: [please describe]"
+        ].join("\n");
+      } else if (category) {
+        messageField.value = [
+          "I am interested in arcade and amusement equipment in the " + category + " category. Please recommend suitable models and share wholesale quotation, minimum order, production lead time and shipping options.",
+          "",
+          "Estimated quantity: [please advise]",
+          "Destination country: [please advise]",
+          "Project / venue: [please describe]"
+        ].join("\n");
+      }
     }
     var whatsapp = document.querySelector("[data-contact-whatsapp]");
-    if (whatsapp && product) {
-      var text = "Hello Ele-Amuse, I would like to discuss " + product + (sku ? " (SKU: " + sku + ")" : "") + (category ? " in the " + category + " category" : "") + ".";
+    if (whatsapp && (product || category)) {
+      var text = product
+        ? "Hello Ele-Amuse, I would like to discuss " + product + (sku ? " (SKU: " + sku + ")" : "") + (category ? " in the " + category + " category" : "") + "."
+        : "Hello Ele-Amuse, I am looking for arcade and amusement equipment in the " + category + " category. Please recommend suitable models and share wholesale quotation details.";
       whatsapp.href = "https://wa.me/85251360671?text=" + encodeURIComponent(text);
     }
   })();
