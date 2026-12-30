@@ -7,6 +7,7 @@ import { site } from "../data/site";
 const active = products.filter((product) => product.status === "active");
 const categories = [...new Set(active.map((product) => product.category))].sort();
 const featured = active.slice(0, 4);
+const categoryVisuals = categories.map((category) => active.find((product) => product.category === category)).filter(Boolean);
 const latestPosts = blogPosts.slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
 const asset = (path: string) => `${site.assetBaseUrl}${path}`;
 const label = (value: string) => value.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ");
@@ -65,6 +66,7 @@ const applications = [
       <div class="home-category-grid">
         {categories.slice(0, 8).map((category, index) => (
           <a class="home-category-tile" href={`/categories/${category}/`}>
+            <span class="home-category-photo"><img src={asset(categoryVisuals[index]?.imageCard || categoryVisuals[index]?.image)} alt={`${label(category)} amusement equipment`} loading="lazy" /></span>
             <span class="home-category-number">{String(index + 1).padStart(2, "0")}</span>
             <strong>{label(category)}</strong>
             <span class="home-category-meta">{categoryCount(category)} products <b aria-hidden="true">↗</b></span>
@@ -122,11 +124,7 @@ const applications = [
   </section>
 
   <section class="home-partner section">
-    <div class="wrap home-partner-grid">
-      <div class="home-partner-image">
-        <img src={asset("/img/about-factory.png")} alt="Amusement equipment production and sourcing environment" loading="lazy" />
-        <span>YOUR AMUSEMENT EQUIPMENT PARTNER</span>
-      </div>
+    <div class="wrap home-partner-grid home-partner-grid-no-image">
       <div class="home-partner-copy">
         <span class="home-eyebrow">GET TO KNOW ELE-AMUSE</span>
         <h2>Practical Support<br /><em>for Your Next Project.</em></h2>
