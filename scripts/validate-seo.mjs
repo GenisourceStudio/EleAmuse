@@ -82,7 +82,7 @@ else {
   if (!productDirectoryHtml.includes('id="product-group"')) errors.push("Products directory: missing equipment-group filter.");
   if (!productDirectoryHtml.includes('id="product-category"')) errors.push("Products directory: missing category filter.");
   if (!productDirectoryHtml.includes('id="product-reset"')) errors.push("Products directory: missing clear-filters control.");
-  if ((productDirectoryHtml.match(/<optgroup\\b/g) || []).length !== categoryClusters.length) errors.push("Products directory: category filters are not grouped across all equipment collections.");
+  if ((productDirectoryHtml.match(/<optgroup\b/g) || []).length !== categoryClusters.length) errors.push("Products directory: category filters are not grouped across all equipment collections.");
   if (!productDirectoryHtml.includes("groupCategories.indexOf(card.dataset.category)")) errors.push("Products directory: equipment-group filtering logic is missing.");
   if (!productDirectoryHtml.includes('reset.addEventListener("click"')) errors.push("Products directory: clear-filters behavior is missing.");
 }
