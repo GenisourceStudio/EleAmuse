@@ -141,7 +141,7 @@ if (!fs.existsSync(productDirectoryFile)) errors.push("Missing generated product
 else {
   const directoryHtml = fs.readFileSync(productDirectoryFile, "utf8");
   const productCards = [...directoryHtml.matchAll(/<article class="card catalogue-card"[^>]*data-product-card[^>]*>/g)];
-  const productLinks = [...directoryHtml.matchAll(/href="\\/products\\/([^"]+)\\/"/g)].map((match) => match[1]);
+  const productLinks = [...directoryHtml.matchAll(new RegExp('href="/products/([^"]+)/"', "g"))].map((match) => match[1]);
   for (const controlId of ["product-search", "product-category", "product-players", "product-electrical", "product-sort", "product-reset", "product-result-count", "product-pagination"]) {
     if (!directoryHtml.includes(`id="${controlId}"`)) errors.push(`Product directory is missing the ${controlId} control.`);
   }
