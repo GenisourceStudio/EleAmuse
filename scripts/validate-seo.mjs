@@ -329,9 +329,9 @@ if (!fs.existsSync(categoryDirectoryPath)) {
   const directoryHtml = fs.readFileSync(categoryDirectoryPath, "utf8");
   const directoryCards = [...directoryHtml.matchAll(/data-category-card[^>]*href="\/categories\/([^"]+)\/"/g)].map((match) => match[1]);
   const directoryGroups = [...directoryHtml.matchAll(/data-category-group/g)].length;
-  if (directoryCards.length !== activeCategories.length) errors.push(\`Category directory must render all \${activeCategories.length} active categories; found \${directoryCards.length}.\`);
+  if (directoryCards.length !== activeCategories.length) errors.push("Category directory must render all " + activeCategories.length + " active categories; found " + directoryCards.length + ".");
   if (new Set(directoryCards).size !== activeCategories.length) errors.push("Category directory contains duplicate or missing category entries.");
-  if (directoryGroups !== categoryClusters.length) errors.push(\`Category directory must render \${categoryClusters.length} themed groups; found \${directoryGroups}.\`);
+  if (directoryGroups !== categoryClusters.length) errors.push("Category directory must render " + categoryClusters.length + " themed groups; found " + directoryGroups + ".");
   const routeSource = fs.readFileSync(path.resolve("src/pages/[...path].astro"), "utf8");
   if (!routeSource.includes('categoryGroups.forEach(function(group){group.hidden=!group.querySelector("[data-category-card]:not([hidden])");})')) errors.push("Category directory search must hide empty themed groups.");
 }
