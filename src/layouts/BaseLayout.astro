@@ -126,10 +126,6 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.
             else if (url.pathname === "/contact/" || url.pathname === "/contact") eventName = url.searchParams.has("product") ? "product_inquiry_click" : "contact_cta_click";
             if (eventName) window.gtag("event", eventName, { link_url: url.href, link_text: (link.textContent || "").trim().slice(0, 100), page_path: window.location.pathname });
           });
-          // Count a lead only after the visitor reaches the form provider's configured thank-you redirect.
-          if (window.location.pathname === "/contact/thank-you/" && typeof window.gtag === "function") {
-            window.gtag("event", "generate_lead", { form_name: "contact", page_path: window.location.pathname });
-          }
 `}
         </script>
       </>

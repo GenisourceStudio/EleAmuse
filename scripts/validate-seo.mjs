@@ -308,6 +308,8 @@ for (const token of ["new URLSearchParams(window.location.search)", 'name="produ
   if (!contactPageSource.includes(token)) errors.push(`Contact enquiry runtime prefill is missing ${token}.`);
 }
 if (!thankYouPageSource.includes('"generate_lead"') || !thankYouPageSource.includes('"contact_form_success"')) errors.push("Confirmed lead analytics are missing from the contact thank-you route.");
+if (baseLayoutSource.includes('"generate_lead"') || baseLayoutSource.includes('"contact_form_success"')) errors.push("Confirmed lead analytics must only fire from the dedicated thank-you route to prevent duplicate conversions.");
+if (!thankYouPageSource.includes('eleamuse_lead_conversion_sent')) errors.push("Confirmed lead analytics are missing session-level duplicate suppression.");
 if (!fs.existsSync(envExamplePath)) errors.push("Missing .env.example for analytics configuration.");
 else {
   const envExample = fs.readFileSync(envExamplePath, "utf8");
