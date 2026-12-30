@@ -5,6 +5,7 @@ const dist = path.resolve("dist");
 const errors = [];
 const warnings = [];
 let checkedPages = 0;
+const categoryClusters = JSON.parse(fs.readFileSync(path.resolve("src/data/category-clusters.json"), "utf8"));
 
 function walk(directory) {
   if (!fs.existsSync(directory)) return [];
@@ -275,7 +276,6 @@ for (const guide of guidePages) {
 }
 
 // Validate category cluster assignments and generated related-category navigation.
-const categoryClusters = JSON.parse(fs.readFileSync(path.resolve("src/data/category-clusters.json"), "utf8"));
 const clusterAssignments = categoryClusters.flatMap((cluster) => cluster.categories);
 const clusterAssignmentCounts = new Map();
 for (const slug of clusterAssignments) clusterAssignmentCounts.set(slug, (clusterAssignmentCounts.get(slug) || 0) + 1);
