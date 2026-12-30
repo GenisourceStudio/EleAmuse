@@ -53,8 +53,7 @@ const galleryImages = kind === "product" ? [...new Set([product.image, ...(produ
 const inquiryProduct = Astro.url.searchParams.get("product") || "";
 const inquirySku = Astro.url.searchParams.get("sku") || "";
 const inquiryCategory = Astro.url.searchParams.get("category") || "";
-const inquiryMessage = inquiryProduct ? ["I am interested in " + inquiryProduct + (inquirySku ? " (SKU: " + inquirySku + ")" : "") + ". Please share the quotation, available configuration, production lead time and shipping options.", "", "Quantity: [please advise]", "Destination country: [please advise]", "Project / venue: [please describe]"].join("
-") : "";
+const inquiryMessage = inquiryProduct ? ["I am interested in " + inquiryProduct + (inquirySku ? " (SKU: " + inquirySku + ")" : "") + ". Please share the quotation, available configuration, production lead time and shipping options.", "", "Quantity: [please advise]", "Destination country: [please advise]", "Project / venue: [please describe]"].join("\\n") : "";
 const productSchema = kind === "product"
   ? buildProductSchema(product, label(product.category), asset, site.url)
   : undefined;
@@ -131,8 +130,7 @@ const socialImage = kind === "about"
           "Quantity: [please advise]",
           "Destination country: [please advise]",
           "Project / venue: [please describe]"
-        ].join("
-");
+        ].join("\\n");
       } else if (category) {
         messageField.value = [
           "I am interested in arcade and amusement equipment in the " + category + " category. Please recommend suitable models and share wholesale quotation, minimum order, production lead time and shipping options.",
@@ -140,8 +138,7 @@ const socialImage = kind === "about"
           "Estimated quantity: [please advise]",
           "Destination country: [please advise]",
           "Project / venue: [please describe]"
-        ].join("
-");
+        ].join("\\n");
       }
     }
     var whatsapp = document.querySelector("[data-contact-whatsapp]");
