@@ -328,7 +328,7 @@ if (!fs.existsSync(categoryDirectoryPath)) {
 } else {
   const directoryHtml = fs.readFileSync(categoryDirectoryPath, "utf8");
   const directoryCards = [...directoryHtml.matchAll(/data-category-card[^>]*href="\/categories\/([^"]+)\/"/g)].map((match) => match[1]);
-  const directoryGroups = [...directoryHtml.matchAll(/data-category-group/g)].length;
+  const directoryGroups = [...directoryHtml.matchAll(/<section class="category-directory-group" data-category-group/g)].length;
   if (directoryCards.length !== activeCategories.length) errors.push("Category directory must render all " + activeCategories.length + " active categories; found " + directoryCards.length + ".");
   if (new Set(directoryCards).size !== activeCategories.length) errors.push("Category directory contains duplicate or missing category entries.");
   if (directoryGroups !== categoryClusters.length) errors.push("Category directory must render " + categoryClusters.length + " themed groups; found " + directoryGroups + ".");
