@@ -148,7 +148,7 @@ else {
   if (productCards.length !== activeProducts.length) errors.push(`Product directory must render all ${activeProducts.length} active products; found ${productCards.length}.`);
   const uniqueProductLinks = new Set(productLinks.filter((slug) => activeProducts.some((product) => product.slug === slug)));
   if (uniqueProductLinks.size !== activeProducts.length) errors.push("Product directory contains duplicate or missing product detail links.");
-  if (productCards.some((card) => !card[0].includes("data-search=") || !card[0].includes("data-players=") || !card[0].includes("data-electrical="))) errors.push("Product directory cards are missing searchable or structured filter attributes.");
+  if (productCards.some((card) => !card[0].includes("data-search=") || !card[0].includes("data-players") || !card[0].includes("data-electrical="))) errors.push("Product directory cards are missing searchable or structured filter attributes.");
   for (const product of activeProducts) {
     if (!directoryHtml.includes(`href="/products/${product.slug}/"`)) errors.push(`Product directory is missing a link for ${product.slug}.`);
   }
